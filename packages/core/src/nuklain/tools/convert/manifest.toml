@@ -1,0 +1,23 @@
+id = "convert"
+cli_name = "convert"
+version = "0.1.0"
+category = "io"
+summary = "Bidirectional sequence format converter across .nkl, SnapGene, GenBank, EMBL, FASTA, GFF3, OpenCloning, and TSV/CSV."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "json"
+
+[[scientific_sources]]
+title = "INSDC GenBank/EMBL/DDBJ Feature Table Definition (Version 11.3)"
+url = "https://www.insdc.org/submitting-standards/feature-table/"
+year = 2024
+
+[[scientific_sources]]
+title = "SnapGene File Format Specification & sgffp Parser"
+url = "https://www.snapgene.com"
+year = 2024
+
+[[scientific_sources]]
+title = "OpenCloning LinkML Provenance Schema"
+url = "https://github.com/manulera/OpenCloning_LinkML"
+year = 2024

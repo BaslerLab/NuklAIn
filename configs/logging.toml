@@ -1,0 +1,13 @@
+# Structured execution & error log settings for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+backend = "jsonl"           # jsonl | sqlite
+workspace_dir = ".nuklain"
+jsonl_filename = "execution.jsonl"
+sqlite_filename = "logs.sqlite"
+max_mb = 10
+backup_count = 5
+max_rows = 50000
+max_age_days = 30
+vacuum_on_prune = true
+redact_keys = ["api_key", "apikey", "authorization", "token", "secret", "password"]

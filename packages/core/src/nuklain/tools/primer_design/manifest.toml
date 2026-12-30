@@ -1,0 +1,33 @@
+id = "primer_design"
+cli_name = "primers"
+version = "0.1.0"
+category = "cloning"
+summary = "Nearest-neighbor primer design across pair, overhang, and site-directed mutagenesis (SDM) modes with Primer3 hairpin, homodimer, heterodimer, and 3'-end stability QC."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+
+[[scientific_sources]]
+title = "SantaLucia J. Jr. — A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics (PNAS 95:1460-1465)"
+doi = "10.1073/pnas.95.4.1460"
+year = 1998
+
+[[scientific_sources]]
+title = "Owczarzy R., You Y., Moreira B.G., Manthey J.A., Huang L., Behlke M.A., Walder J.A. — Effects of sodium ions on DNA duplex oligomers: improved predictions of melting temperatures (Biochemistry 43:3537-3554)"
+doi = "10.1021/bi034621r"
+year = 2004
+
+[[scientific_sources]]
+title = "Owczarzy R., Moreira B.G., You Y., Behlke M.A., Walder J.A. — Predicting stability of DNA duplexes in solutions containing magnesium and monovalent cations (Biochemistry 47:5336-5353)"
+doi = "10.1021/bi702363u"
+year = 2008
+
+[[scientific_sources]]
+title = "Breslauer K.J., Frank R., Blocker H., Marky L.A. — Predicting DNA duplex stability from the base sequence (PNAS 83:3746-3750)"
+doi = "10.1073/pnas.83.11.3746"
+year = 1986
+
+[[scientific_sources]]
+title = "Untergasser A., Cutcutache I., Koressaar T., Ye J., Faircloth B.C., Remm M., Rozen S.G. — Primer3 — new capabilities and interfaces (Nucleic Acids Research 40:e115)"
+doi = "10.1093/nar/gks596"
+year = 2012

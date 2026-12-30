@@ -1,0 +1,36 @@
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+schema = "nkltool/1.0"
+id = "cloning_strategy"
+cli_name = "strategy"
+version = "0.1.0"
+category = "cloning"
+summary = "Compare Direct 1-Stage cloning, 2-Stage Reusable Type IIS Entry Vectors, and Hierarchical Sub-Assembly across oligo synthesis tiers, break-even variant count N*, failure risk, and vendor-ready oligo order sheets."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+tags = ["cloning_strategy", "entry_vector", "multistage", "oligo_cost", "breakeven", "type_iis", "gibson", "soe_pcr"]
+
+[[scientific_sources]]
+title = "Gibson D.G., Young L., Chuang R.Y., Venter J.C., Hutchison C.A. III, Smith H.O. — Enzymatic assembly of DNA molecules up to several hundred kilobases (Nature Methods 6:343-345)"
+doi = "10.1038/nmeth.1318"
+year = 2009
+
+[[scientific_sources]]
+title = "Weber E., Engler C., Gruetzner R., Werner S., Marillonnet S. — A modular cloning system for standardized assembly of multigene constructs (PLoS ONE 6(2):e16765)"
+doi = "10.1371/journal.pone.0016765"
+year = 2011
+
+[[scientific_sources]]
+title = "Pryor J.M., Potapov V., Kucera R.B., Bilotti K., Cantor E.J., Lohman G.J.S. — Enabling one-pot Golden Gate assemblies of unprecedented complexity using data-optimized assembly design (PLoS ONE 15(9):e0238592)"
+doi = "10.1371/journal.pone.0238592"
+year = 2020
+
+[[scientific_sources]]
+title = "Horton R.M., Hunt H.D., Ho S.N., Pullen J.K., Pease L.R. — Engineering hybrid genes without the use of restriction enzymes: gene splicing by overlap extension (Gene 77(1):61-68)"
+doi = "10.1016/0378-1119(89)90359-4"
+year = 1989
+
+[[scientific_sources]]
+title = "SantaLucia J. Jr. — A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics (PNAS 95:1460-1465)"
+doi = "10.1073/pnas.95.4.1460"
+year = 1998

@@ -1,0 +1,13 @@
+# Default settings for NuklAIn wizard 'crispr_hdr'
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+cas_system = "SpCas9_NGG"
+cloning_enzyme = "BbsI"
+left_arm_bp = 36
+right_arm_bp = 91
+gc_min = 0.3
+gc_max = 0.8
+avoid_poly_t = true
+max_mismatches = 3
+max_candidates = 20
+genetic_code = 1

@@ -1,0 +1,23 @@
+# Tool manifest for declarative molecular-biology wizard execution utility.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+id = "wizard_run"
+cli_name = "wizard-run"
+version = "0.1.0"
+category = "workflows"
+summary = "Discover, inspect, configure, and execute declarative NuklAIn cloning and verification wizards."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "json"
+
+[[scientific_sources]]
+title = "Reproducible Computational Workflows and Deterministic Pipelines (Sandve et al., PLOS Computational Biology)"
+doi = "10.1371/journal.pcbi.1003285"
+url = "https://doi.org/10.1371/journal.pcbi.1003285"
+year = 2013
+
+[[scientific_sources]]
+title = "Modular Cloning Standards and Hierarchical Assembly Verification (Weber et al., PLOS ONE)"
+doi = "10.1371/journal.pone.0016765"
+url = "https://doi.org/10.1371/journal.pone.0016765"
+year = 2011

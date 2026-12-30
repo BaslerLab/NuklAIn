@@ -1,0 +1,13 @@
+# Rare 8+ bp & Homing-Like Cutters (10 Enzymes)
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+NotI
+AscI
+PacI
+PmeI
+SbfI
+SfiI
+SwaI
+FseI
+SgrAI
+AsiSI

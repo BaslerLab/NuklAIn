@@ -1,0 +1,147 @@
+# Tag-triggered cross-platform release workflow for NuklAIn (PyPI wheel/sdist + Win11 MSI/EXE + Linux AppImage/DEB).
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: latest
+          cache: true
+      - name: Verify static gates and tests before packaging
+        run: |
+          pixi run check
+          pixi run test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build core Python wheel and sdist
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build packages/core --outdir dist/python
+          python -B -c "import hashlib, pathlib; out = pathlib.Path('dist/python'); lines = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}' for p in sorted(out.iterdir()) if p.is_file() and p.name != 'SHA256SUMS-python.txt']; (out / 'SHA256SUMS-python.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: dist/python/*
+
+  build-desktop:
+    needs: build-python
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            platform_tag: linux-x86_64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            platform_tag: windows-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux Tauri v2 system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libssl-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Install Tauri v2 CLI
+        run: cargo install tauri-cli --version "^2" --locked
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: latest
+          cache: true
+      - name: Install PyInstaller for standalone sidecar binary
+        run: |
+          pixi run python -m ensurepip --upgrade
+          pixi run python -m pip install pyinstaller
+      - name: Build UI bundle, stage sidecar, and compile Tauri v2 installers
+        shell: bash
+        run: |
+          pixi run build-ui
+          pixi run python -B packages/desktop/scripts/build_sidecar.py --mode pyinstaller --target "${{ matrix.target }}"
+          pixi run python -B packages/desktop/scripts/bundle_desktop.py --build --target "${{ matrix.target }}"
+      - name: Collect desktop installers and generate SHA-256 checksums
+        shell: bash
+        run: |
+          python -B -c "
+          import hashlib, pathlib, shutil
+          bundle_root = pathlib.Path('packages/desktop/src-tauri/target')
+          out = pathlib.Path('dist/desktop')
+          out.mkdir(parents=True, exist_ok=True)
+          exts = {'.AppImage', '.deb', '.msi', '.exe'}
+          copied = []
+          for p in sorted(bundle_root.rglob('*')):
+              if p.is_file() and 'bundle' in p.parts and p.suffix in exts:
+                  dest = out / p.name
+                  shutil.copy2(p, dest)
+                  copied.append(dest)
+          if not copied:
+              raise SystemExit('No desktop bundle artifacts were found.')
+          sums = [f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}' for p in sorted(copied)]
+          (out / 'SHA256SUMS-${{ matrix.platform_tag }}.txt').write_text('\n'.join(sums) + '\n', encoding='utf-8')
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform_tag }}
+          path: dist/desktop/*
+
+  publish-release:
+    needs: [build-python, build-desktop]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: Combine SHA-256 checksums
+        run: |
+          mkdir -p release-assets
+          python -B -c "
+          import hashlib, pathlib, shutil
+          src = pathlib.Path('release-artifacts')
+          dst = pathlib.Path('release-assets')
+          sums = []
+          for p in sorted(src.iterdir()):
+              if not p.is_file() or p.name.startswith('SHA256SUMS'):
+                  continue
+              target = dst / p.name
+              shutil.copy2(p, target)
+              sums.append(f'{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}')
+          (dst / 'SHA256SUMS.txt').write_text('\n'.join(sums) + '\n', encoding='utf-8')
+          "
+      - name: Upload release assets to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true

@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn — Wave 6 Smart Wet-Lab Cloning, Multi-Stage Entry Vectors, Sanger/Alignment, Bio-Connectors, Calibrated Fred Skills &amp; UI Polish Plan</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/dev_history/wave6_plan.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-wave-6-smart-wet-lab-cloning-multi-stage-entry-vectors-sangeralignment-bio-connectors-calibrated-fred-skills-ui-polish-plan">NuklAIn — Wave 6 Smart Wet-Lab Cloning, Multi-Stage Entry Vectors, Sanger/Alignment, Bio-Connectors, Calibrated Fred Skills &amp; UI Polish Plan</a></li>
+      <li class="toc-item toc-level-2"><a href="#1-executive-summary-scope-cutline-six-unified-pillars">1. Executive Summary, Scope Cutline &amp; Six Unified Pillars</a></li>
+      <li class="toc-item toc-level-3"><a href="#explicit-scope-cutline-what-is-included-vs-excluded">Explicit Scope Cutline (What Is Included vs. Excluded)</a></li>
+      <li class="toc-item toc-level-2"><a href="#2-empirical-root-cause-post-mortem-w6-diag-01-w6-diag-10">2. Empirical Root-Cause Post-Mortem (W6-DIAG-01 – W6-DIAG-10)</a></li>
+      <li class="toc-item toc-level-2"><a href="#3-pillar-1-wet-lab-cloning-engine-pcr-tmta-bench-hacks-multi-stage-entry-vectors-quantitative-protocols">3. Pillar 1 — Wet-Lab Cloning Engine, PCR Tm/Ta, Bench Hacks, Multi-Stage Entry Vectors &amp; Quantitative Protocols</a></li>
+      <li class="toc-item toc-level-3"><a href="#31-authoritative-rebase-catalog-enzymeinfo-5-file-tool-apienzymes">3.1 Authoritative REBASE Catalog (enzyme_info 5-File Tool + /api/enzymes)</a></li>
+      <li class="toc-item toc-level-3"><a href="#32-overlap-extension-pcr-soepcr-5-file-tool-configswizardssoepcr">3.2 Overlap Extension PCR (soe_pcr 5-File Tool + configs/wizards/soe_pcr/)</a></li>
+      <li class="toc-item toc-level-3"><a href="#33-multi-fragment-gibson-nebuilder-hifi-gibson-configswizardsgibsonhifi-28-fragments">3.3 Multi-Fragment Gibson / NEBuilder HiFi (gibson + configs/wizards/gibson_hifi/, 2–8 Fragments)</a></li>
+      <li class="toc-item toc-level-3"><a href="#34-complete-pcr-melting-annealing-temperature-tm-ta-settings">3.4 Complete PCR Melting &amp; Annealing Temperature (Tm / Ta) Settings</a></li>
+      <li class="toc-item toc-level-3"><a href="#35-clever-bench-hacks-end-compatibility-physics-silent-site-engineering">3.5 Clever Bench Hacks, End-Compatibility Physics &amp; Silent Site Engineering</a></li>
+      <li class="toc-item toc-level-3"><a href="#36-multi-stage-entry-vector-intelligence-all-4-options-dedicated-documentation">3.6 Multi-Stage / Entry-Vector Intelligence (All 4 Options + Dedicated Documentation)</a></li>
+      <li class="toc-item toc-level-3"><a href="#37-diagnostic-digest-planner-digestactionsuggestdiagnostic-quantitative-protocols-oligo-sheet">3.7 Diagnostic Digest Planner (digest(action=&quot;suggest_diagnostic&quot;)), Quantitative Protocols &amp; Oligo Sheet</a></li>
+      <li class="toc-item toc-level-2"><a href="#4-pillar-2-primer-design-v2-primerdesign-specificity-3-g-primer3core-pool-qc">4. Pillar 2 — Primer Design v2 (primer_design Specificity, 3&#x27; ΔG, primer3_core &amp; Pool QC)</a></li>
+      <li class="toc-item toc-level-2"><a href="#5-pillar-3-sequence-alignment-align-classic-sanger-ab1-nanopore-qc-bio-connectors">5. Pillar 3 — Sequence Alignment (align), Classic Sanger .ab1 + Nanopore QC &amp; Bio-Connectors</a></li>
+      <li class="toc-item toc-level-3"><a href="#51-standalone-align-5-file-tool-packagescoresrcnuklaintoolsalign-cli-nkl-align">5.1 Standalone align 5-File Tool (packages/core/src/nuklain/tools/align/ · CLI nkl align)</a></li>
+      <li class="toc-item toc-level-3"><a href="#52-classic-sanger-ab1-binary-parser-packagescoresrcnuklainioabifpy">5.2 Classic Sanger .ab1 Binary Parser (packages/core/src/nuklain/io/abif.py)</a></li>
+      <li class="toc-item toc-level-3"><a href="#53-combined-bio-connectors-configsvectors-packagescoresrcnuklaintoolsconnectors">5.3 Combined Bio-Connectors (configs/vectors/ + packages/core/src/nuklain/tools/connectors/)</a></li>
+      <li class="toc-item toc-level-2"><a href="#6-pillar-4-workbench-ui-polish-map-contrast-selection-gestures-mini-hud-fit-10bp-wrap-enzymes-context-menus">6. Pillar 4 — Workbench UI Polish (Map Contrast, Selection Gestures, Mini-HUD, Fit-10bp Wrap, Enzymes &amp; Context Menus)</a></li>
+      <li class="toc-item toc-level-2"><a href="#7-pillar-5-fred-architecture-progressive-disclosure-skills-calibrated-guards-qwen-profiles">7. Pillar 5 — Fred Architecture: Progressive-Disclosure Skills, Calibrated Guards &amp; Qwen Profiles</a></li>
+      <li class="toc-item toc-level-3"><a href="#71-modular-fred-skills-configsskillsskillmd-loadskill-tool">7.1 Modular Fred Skills (configs/skills/*/SKILL.md + load_skill Tool)</a></li>
+      <li class="toc-item toc-level-3"><a href="#72-calibrated-guards-anti-stall-architecture-agentguardspy-agentfredpy">7.2 Calibrated Guards &amp; Anti-Stall Architecture (agent/guards.py &amp; agent/fred.py)</a></li>
+      <li class="toc-item toc-level-3"><a href="#73-tuned-qwen-sampling-presets-llmprofile-configsllmprofilestoml">7.3 Tuned Qwen Sampling Presets (LLMProfile + configs/llm_profiles.toml)</a></li>
+      <li class="toc-item toc-level-2"><a href="#8-pillar-6-external-cli-agents-opencode-agy-mcp-attachment-streaming-auth-doctor">8. Pillar 6 — External CLI Agents (opencode &amp; agy MCP Attachment, Streaming &amp; Auth Doctor)</a></li>
+      <li class="toc-item toc-level-3"><a href="#81-opencode-live-tool-attachment-clean-formatting">8.1 opencode Live Tool Attachment &amp; Clean Formatting</a></li>
+      <li class="toc-item toc-level-3"><a href="#82-agy-auth-wizard-credential-forwarding-mcp-path-fix-streaming">8.2 agy Auth Wizard / Credential Forwarding, MCP Path Fix &amp; Streaming</a></li>
+      <li class="toc-item toc-level-2"><a href="#9-comprehensive-multi-layer-verification-test-matrix-knowing-things-work">9. Comprehensive Multi-Layer Verification &amp; Test Matrix (&quot;Knowing Things Work&quot;)</a></li>
+      <li class="toc-item toc-level-3"><a href="#91-cloning-physics-enzyme-rebase-pcr-tmta-primer-v2-soe-pcr-protocols">9.1 Cloning Physics, Enzyme REBASE, PCR Tm/Ta, Primer v2, SOE-PCR &amp; Protocols</a></li>
+      <li class="toc-item toc-level-3"><a href="#92-multi-stage-entry-vector-cost-break-even-wizard-docs">9.2 Multi-Stage / Entry-Vector Cost Break-Even, Wizard &amp; Docs</a></li>
+      <li class="toc-item toc-level-3"><a href="#93-classic-sanger-ab1-nanopore-circular-verification-align-tool">9.3 Classic Sanger .ab1, Nanopore Circular Verification &amp; align Tool</a></li>
+      <li class="toc-item toc-level-3"><a href="#94-combined-bio-connectors-offline-vectors-addgene-ncbi-searchlocus-ensembl-local-blast">9.4 Combined Bio-Connectors (Offline Vectors, Addgene, NCBI Search/Locus, Ensembl &amp; Local BLAST)</a></li>
+      <li class="toc-item toc-level-3"><a href="#95-fred-skills-calibrated-guards-qwen-profiles-opencodeagy-harness">9.5 Fred Skills, Calibrated Guards, Qwen Profiles &amp; opencode/agy Harness</a></li>
+      <li class="toc-item toc-level-3"><a href="#96-ui-contrast-wcag-gate-selection-gestures-b16b22-e2e-workflows">9.6 UI Contrast WCAG Gate, Selection Gestures &amp; B16–B22 E2E Workflows</a></li>
+      <li class="toc-item toc-level-2"><a href="#10-phased-execution-roadmap-tracking-checklist-phase-60-phase-66">10. Phased Execution Roadmap &amp; Tracking Checklist (Phase 6.0 – Phase 6.6)</a></li>
+      <li class="toc-item toc-level-3"><a href="#phase-60-enzyme-registry-linkers-bundled-vectors-core-schemas-foundation">Phase 6.0 — Enzyme Registry, Linkers, Bundled Vectors &amp; Core Schemas (foundation)</a></li>
+      <li class="toc-item toc-level-3"><a href="#phase-61-wet-lab-cloning-engine-pcr-tmta-primer-v2-silent-site-engineering-cloning-core">Phase 6.1 — Wet-Lab Cloning Engine, PCR Tm/Ta, Primer v2 &amp; Silent Site Engineering (cloning-core)</a></li>
+      <li class="toc-item toc-level-3"><a href="#phase-62-multi-stage-entry-vector-intelligence-quantitative-bench-protocols-strategy-protocols">Phase 6.2 — Multi-Stage Entry-Vector Intelligence &amp; Quantitative Bench Protocols (strategy-protocols)</a></li>
+      <li class="toc-item toc-level-3"><a href="#phase-63-alignment-align-classic-sanger-ab1-nanopore-qc-combined-connectors-align-connectors">Phase 6.3 — Alignment (align), Classic Sanger .ab1, Nanopore QC &amp; Combined Connectors (align-connectors)</a></li>
+      <li class="toc-item toc-level-3"><a href="#phase-64-fred-skills-calibrated-guards-qwen-profiles-opencodeagy-fixes-agents-fred">Phase 6.4 — Fred Skills, Calibrated Guards, Qwen Profiles &amp; opencode/agy Fixes (agents-fred)</a></li>
+      <li class="toc-item toc-level-3"><a href="#phase-65-workbench-ui-polish-chromatogram-strip-bug-fixes-ui-workbench">Phase 6.5 — Workbench UI Polish, Chromatogram Strip &amp; Bug Fixes (ui-workbench)</a></li>
+      <li class="toc-item toc-level-3"><a href="#phase-66-verification-gates-visual-wcag-audit-b16b22-e2e-html-docs-sync-qa-e2e">Phase 6.6 — Verification Gates, Visual WCAG Audit, B16–B22 E2E &amp; HTML Docs Sync (qa-e2e)</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-wave-6-smart-wet-lab-cloning-multi-stage-entry-vectors-sangeralignment-bio-connectors-calibrated-fred-skills-ui-polish-plan">NuklAIn — Wave 6 Smart Wet-Lab Cloning, Multi-Stage Entry Vectors, Sanger/Alignment, Bio-Connectors, Calibrated Fred Skills &amp; UI Polish Plan<a class="header-anchor" href="#nuklain-wave-6-smart-wet-lab-cloning-multi-stage-entry-vectors-sangeralignment-bio-connectors-calibrated-fred-skills-ui-polish-plan" aria-hidden="true">#</a></h1>
+<p><a href="plan.html">Architecture &amp; Swarm Plan</a> · <a href="ui_plan.html">Wave 4 UI &amp; Wizards Plan</a> · <a href="wave5_plan.html">Wave 5 Plan</a> · <a href="progress.html">Development Progress &amp; Wave Log</a> · <a href="../../README.html">Repository README</a> · <a href="../waves/wave_0.html">Wave 0</a> · <a href="../waves/wave_1.html">Wave 1</a> · <a href="../waves/wave_2.html">Wave 2</a> · <a href="../waves/wave_3.html">Wave 3</a> · <a href="../waves/wave_4_ui.html">Wave 4</a> · <a href="../waves/wave_5.html">Wave 5</a> · <a href="../waves/wave_6.html">Wave 6 Record</a></p>
+<div class="alert alert-note" role="note">
+  <div class="alert-title">Note</div>
+  <div class="alert-body"><p><strong>Document Status:</strong> <code>COMPLETED</code> (<code>[Wave 6 Verified]</code>) — All 6 pillars (<code>Phase 6.0</code> – <code>Phase 6.6</code>) are implemented and verified across <strong>41</strong> Wave 6 unit/E2E (<code>B16</code>–<code>B22</code>) tests, <strong>31</strong> UI tests, <code>nkl ui audit</code>, and <strong>380</strong> total repository tests. See <a href="../waves/wave_6.html">Wave 6 Completion Record</a> and <a href="progress.html">progress.html</a>.</p>
+</div>
+</div>
+<hr />
+<h2 id="1-executive-summary-scope-cutline-six-unified-pillars">1. Executive Summary, Scope Cutline &amp; Six Unified Pillars<a class="header-anchor" href="#1-executive-summary-scope-cutline-six-unified-pillars" aria-hidden="true">#</a></h2>
+<p>Live testing of Wave 5 exposed concrete friction across wet-lab cloning design, restriction enzyme lookup, PCR melting/annealing control, multi-fragment/multi-stage planning, plasmid map legibility, sequence selection ergonomics, Qwen <code>&lt;think&gt;</code> loop guards, and external <code>opencode</code> / <code>agy</code> MCP agent attachment. <strong>Wave 6</strong> resolves every root cause and extends NuklAIn's cloning, alignment, sequencing QC, and autonomous agent stack in one unified wave across <strong>six integrated pillars</strong>:</p>
+<ol>
+<li><strong>Smart Wet-Lab Cloning, PCR <code>Tm</code>/<code>Ta</code> Controls &amp; Zero-Hallucination REBASE DB (<code>enzyme_info</code>, <code>soe_pcr</code>, <code>cloning_strategy</code>, <code>pcr</code>/<code>gibson</code>/<code>digest</code>/<code>ligation</code> upgrades):</strong> Authoritative Biopython <code>Bio.Restriction</code> (~600+ commercial enzymes) catalog + <code>/api/enzymes</code> bridge; 2–8 fragment Overlap Extension PCR (<code>soe_pcr</code>); 2–8 fragment Gibson UI + ssDNA overhang hairpin checks; full PCR <code>Tm</code>/<code>Ta</code>/ion/DMSO parameters across <code>polymerases.toml</code>, <code>pcr</code>, and UI; 5'-flank cleavage clamps &amp; 5'-OH PCR phosphorylation physics; silent restriction site domestication &amp; SDM watermarks; <strong>complete Multi-Stage / Entry-Vector Intelligence</strong> (<code>cloning_strategy</code> tool + <code>multistage_entry_vector</code> 4-step wizard + <code>multistage_cloning</code> Fred skill + <code>docs/multistage_cloning_guide.{md,html}</code>); diagnostic control-digest ranker (<code>Positive</code>, <code>Parental (-)</code>, <code>Wrong Orientation (-)</code>, <code>Uncut</code>); quantitative <code>history/protocol.py</code> bench sheets; Fusion Linkers &amp; Tags library; and vendor-ready Oligo Order Sheet <code>.tsv</code>/<code>.csv</code> export.</li>
+<li><strong>Primer Design v2 (<code>primer_design</code> Specificity, 3' ΔG, <code>primer3_core</code> &amp; Pool QC):</strong> Template-wide off-target mispriming screen inside candidate scoring, 3'-pentamer <code>end_stability_dg</code> thresholds + 3'-end snapback check on chimeric tails, selectable <code>&quot;nuklain_thal&quot; | &quot;primer3_core&quot;</code> (<code>primer3.bindings.design_primers</code>) engines, and N×N <code>check_pool</code> cross-dimer QC.</li>
+<li><strong>Sequence Alignment, Classic Sanger <code>.ab1</code> + Nanopore QC &amp; Combined Bio-Connectors (<code>align</code>, <code>io/abif.py</code>, <code>connectors</code>):</strong> Circular/strand-aware pairwise + MSA tool (<code>align</code>), whole-plasmid Nanopore circular permutation verification, classic <code>.ab1</code>/<code>.abi</code>/<code>.scf</code>/<code>.fastq</code> loader with <code>FWO_1</code> 4-channel trace curves (<code>DATA9–12</code>), Phred trim, and <code>&gt;=25%</code> double-peak detection, plus ~36 bundled offline lab vectors (<code>configs/vectors/</code>), <code>addgene</code> connector, <code>ncbi</code> <code>esearch</code>/<code>esummary</code>/sub-locus <code>efetch</code>, <code>ensembl</code> REST, and <code>&lt;1 s</code> local <code>local_blast</code> alongside remote <code>ncbi_blast</code>.</li>
+<li><strong>Workbench UI Contrast, Selection Gestures, Auto-Fit Wrapping, Enzyme Track &amp; Context Menus:</strong> WCAG <code>&gt;=4.5:1</code> luminance auto-contrast &amp; <code>#ffffff</code> SnapGene feature borders/tints + curved/leader map labels; container pointer-capture drag + Feature-to-Feature + Primer-to-Primer + <code>Click</code>/<code>Shift+Click</code> selection + Live Selection Mini-HUD (<code>bp</code>, <code>aa</code>, <code>GC%</code>, <code>Tm</code>) + rich Fred selection context chip; <code>Map -&gt; Sequence</code> auto-scroll; responsive <code>&quot;Auto Fit (10 bp)&quot;</code> <code>ResizeObserver</code> wrapping; interactive clickable restriction enzyme lane above <code>site_start..site_end</code>; PCR <code>Tm</code>/<code>Ta</code> bar controls; classic synchronized Chromatogram Strip viewer; and fixed, action-rich context menus.</li>
+<li><strong>Progressive-Disclosure Fred Skills, Calibrated Loop Guards &amp; Qwen Precision Profiles:</strong> Modular <code>configs/skills/*/SKILL.md</code> playbooks via <code>load_skill</code>; sliding-window 48-char n-gram + consecutive-sentence Jaccard <code>ReasoningLoopGuard</code> across <code>&lt;think&gt;</code>, visible prose, and <code>synthesis</code>, plus <code>ToolCycleGuard</code> and inter-chunk stall timeout; and <code>LLMProfile</code> sampling fields (<code>top_p</code>, <code>presence_penalty</code>, <code>frequency_penalty</code>, <code>extra_body</code>) tuned for Qwen3.6/Qwen3.8.</li>
+<li><strong>External CLI Agent Fixes (<code>opencode</code> &amp; <code>agy</code>), MCP <code>2025-03-26</code> Streamable HTTP &amp; <code>nkl agent doctor</code>:</strong> Spec-compliant <code>/mcp</code> (<code>GET</code> SSE/<code>405</code> + <code>Mcp-Session-Id</code>) + stdio <code>--attach-ui</code>, named-subagent <code>OPENCODE_CONFIG_CONTENT</code> <code>permission</code>/<code>tools</code> allowlists + <code>--format json</code> NDJSON parsing, <code>nkl-agy-bwrap.sh</code> <code>~/.gemini/config/mcp_config.json</code> staging + D-Bus keyring / writable OAuth + <code>--output-format stream-json</code> parsing, and interactive 1-click CLI Auth &amp; Connection Doctor.</li>
+</ol>
+<pre><code class="language-mermaid">flowchart LR
+  UI[&quot;Workbench UI (Map Contrast, Pointer Gestures, 10bp Auto-Fit, Enzyme Track, Trace Strip)&quot;]
+  WS[&quot;WebSocket /ws/fred &amp; Rich SelectionContext&quot;]
+  FRED[&quot;Fred Copilot (configs/skills/*.md, Windowed Loop/Cycle Guards, Qwen Profiles)&quot;]
+  AGENTS[&quot;External CLI Agents (opencode --format json, agy stream-json, nkl agent doctor)&quot;]
+  MCP[&quot;Daemon Streamable HTTP /mcp &amp; nkl mcp --attach-ui&quot;]
+  TOOLS[&quot;Biology Core (enzyme_info, soe_pcr, cloning_strategy, align, pcr Tm/Ta, primer_design v2, gibson, digest, ligation, seq_edit, seq_inspect)&quot;]
+  DATA[&quot;Bio Data &amp; I/O (Bio.Restriction REBASE, ABIF .ab1, configs/vectors/, Addgene, NCBI esearch/locus, Ensembl, local_blast)&quot;]
+
+  UI &lt;--&gt;|&quot;Sync State, Selection, Live Mini-HUD, Enzyme/Primer Bars&quot;| WS
+  WS &lt;--&gt; FRED
+  AGENTS &lt;--&gt;|&quot;JSON-RPC 2.0 + Bearer/Session&quot;| MCP
+  MCP &lt;--&gt; TOOLS
+  FRED &lt;--&gt; TOOLS
+  TOOLS &lt;--&gt; DATA
+</code></pre>
+<h3 id="explicit-scope-cutline-what-is-included-vs-excluded">Explicit Scope Cutline (What Is Included vs. Excluded)<a class="header-anchor" href="#explicit-scope-cutline-what-is-included-vs-excluded" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Included (All in Unified Wave 6):</strong> Every user requirement above, all 5 approved bonus upgrades (whole-plasmid Nanopore circular verification, silent restriction domestication/watermarks, live selection <code>Tm</code>/GC/AA Mini-HUD, <code>configs/features/linkers_tags.toml</code> fusion guardrails, vendor Oligo Order Sheet <code>.tsv</code>/<code>.csv</code> export), PCR <code>Tm</code>/<code>Ta</code> settings, classic read-only Sanger <code>.ab1</code> chromatogram visualization + double-peak caller, complete Multi-Stage/Entry-Vector tool + wizard + skill + guide, and combined offline vector library + Addgene + NCBI <code>esearch</code>/locus + Ensembl + local/remote BLAST.</li>
+<li><strong>Out of Scope / Excluded by Design:</strong>
+<ul>
+<li><strong>Lab Freezer Inventory (<code>configs/lab_inventory.toml</code>):</strong> Explicitly <strong>excluded</strong> per user decision — <code>enzyme_info</code> and <code>digest(action=&quot;suggest_diagnostic&quot;)</code> rank across the commercial REBASE catalog (<code>Bio.Restriction</code>) and existing workspace files without requiring a freezer stock database.</li>
+<li><strong>Destructive / Manual Trace Base-Overwriting Editor:</strong> Sanger support uses the classic read-only chromatogram trace + automated Phred trimming + <code>&gt;=25%</code> double-peak heterozygous/mixed-colony caller + discrepancy jumper without manual chromatogram curve/base painting bloat.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="2-empirical-root-cause-post-mortem-w6-diag-01-w6-diag-10">2. Empirical Root-Cause Post-Mortem (<code>W6-DIAG-01</code> – <code>W6-DIAG-10</code>)<a class="header-anchor" href="#2-empirical-root-cause-post-mortem-w6-diag-01-w6-diag-10" aria-hidden="true">#</a></h2>
+<p>Inspecting the live Wave 5 codebase pinpointed the exact mechanical causes behind every symptom observed during interactive testing:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">ID</th>
+<th style="text-align:left">Observed Live-Test Symptom</th>
+<th style="text-align:left">Verified Codebase Root Cause</th>
+<th style="text-align:left">Wave 6 Permanent Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-01</code></strong></td>
+<td style="text-align:left"><strong>Local/SciCORE Qwen models loop in <code>&lt;think&gt;</code></strong></td>
+<td style="text-align:left"><code>configs/llm_profiles.toml:10,19</code> sets <code>temperature = 0.0</code> on <code>Qwen/Qwen3.6-35B-A3B-FP8</code> and <code>Qwen3.8-Flash-Next-FP8</code>; <code>LLMProfile</code> (<code>fred.py:52-64</code>) omits <code>top_p</code>, <code>presence_penalty</code>, <code>frequency_penalty</code>, and <code>extra_body</code> (<code>top_k</code>, <code>min_p</code>, <code>repetition_penalty</code>, <code>chat_template_kwargs</code>).</td>
+<td style="text-align:left">Add sampling &amp; <code>extra_body</code> fields to <code>LLMProfile</code>; ship tuned Qwen presets (<code>temperature = 0.6</code>, <code>top_p = 0.95</code>, <code>top_k = 20</code>, <code>presence_penalty = 0.0</code> for thinking; <code>enable_thinking = false</code> optional synthesis/fast profile).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-02</code></strong></td>
+<td style="text-align:left"><strong>Loop guard false-positives OR misses real stalls</strong></td>
+<td style="text-align:left"><code>ReasoningLoopGuard</code> (<code>guards.py:582-651</code>) counts <em>global</em> 24-char n-grams (<code>max_repeats = 5</code>), tripping on normal construct/enzyme repetition across 10k+ chars, while visible prose (<code>fred.py:1406</code>), <code>fred.synthesis</code> (<code>1714</code>), and repeating non-error tool calls (<code>A -&gt; B -&gt; A -&gt; B</code>) are unguarded.</td>
+<td style="text-align:left">Switch to sliding-window (<code>3,000</code>-char) 48-char n-gram + consecutive-sentence Jaccard similarity across <code>&lt;think&gt;</code>, visible prose, and <code>synthesis</code>; add <code>ToolCycleGuard</code> and <code>chunk_stall_timeout_s</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-03</code></strong></td>
+<td style="text-align:left"><strong>Map labels unreadable (&quot;white on white&quot;)</strong></td>
+<td style="text-align:left"><code>circular_map.ts:1260,1268</code> and <code>linear_map.ts:1060,1068</code> hardcode <code>#FFFFFF</code> text, spill unrotated labels beyond 14 px arcs, ignore <code>label_style = &quot;leader&quot;</code> for features, and inherit <code>#ffffff</code>/<code>#ffff00</code> SnapGene colors (<code>sequence_editor.ts:119-125</code>).</td>
+<td style="text-align:left">Compute WCAG sRGB luminance per feature background (<code>#0F172A</code> vs <code>#FFFFFF</code> + halo), replace <code>#ffffff</code>/pale fills on light canvases with soft tinted fill + slate border, add curved arc text + external feature <code>leader</code> callouts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-04</code></strong></td>
+<td style="text-align:left"><strong>Fred cannot see dragged selection; cannot drag features/primers or <code>Shift+Click</code></strong></td>
+<td style="text-align:left"><code>sequence_editor.ts:1982-2005,2084</code> wipes <code>viewportEl.innerHTML = &quot;&quot;</code> inside <code>renderRows()</code> on every <code>mousemove</code>; <code>circular_map.ts:1723-1755</code> &amp; <code>linear_map.ts:1356-1382</code> hijack <code>Shift</code> for rotation/pan and exit early on features/primers; <code>WorkspaceContext</code> (<code>fred.py:87</code>) sends only bare <code>[start, end]</code> ints.</td>
+<td style="text-align:left">Container-level pointer-capture selection drag + lightweight highlight paint; Feature-to-Feature &amp; Primer-to-Primer drag; universal <code>Click</code> + <code>Shift+Click</code> (<code>Alt+Drag</code> map rotation); inject DNA slice <code>&lt;=250 bp</code>, strand, and selected feature/primer names into <code>WorkspaceContext</code> + Fred selection chip.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-05</code></strong></td>
+<td style="text-align:left"><strong>Switching <code>Map -&gt; Sequence</code> doesn't jump to selection; wrapping fixed at 60/80/100/120</strong></td>
+<td style="text-align:left"><code>dock_workspace.ts:374-376</code> recreates <code>SequenceEditorViewer</code> on tab switch, and its constructor (<code>sequence_editor.ts:1439-1468</code>) never calls <code>scrollToBp</code>; <code>estFeatureLanes = 1</code> (<code>1814</code>) causes variable-row scroll drift; <code>colsSelect</code> (<code>1539-1557</code>) hardcodes multiples of 20.</td>
+<td style="text-align:left">Scroll smoothly to active <code>selection[0]</code> on Sequence viewer mount and selection jumps; track variable per-row height sums; add <code>&quot;Auto Fit (10 bp)&quot;</code> <code>ResizeObserver</code> wrapping to the widest 10-bp multiple without clipping.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-06</code></strong></td>
+<td style="text-align:left"><strong>Enzymes only cover 18 sites; <code>Sequence</code> cut selection off; ASCII track unclickable</strong></td>
+<td style="text-align:left"><code>sequence_editor.ts:41-60</code> hardcodes 18 enzymes (while installed <code>Bio.Restriction</code> goes unused); line <code>1916</code> selects <code>[bp, bp + site.length)</code> using <code>cut_bp</code> instead of <code>site_start</code>; <code>.nkl-seq-cut-line</code> (<code>1958-1964</code>) is static text with no click/right-click handlers.</td>
+<td style="text-align:left">Hydrate UI enzyme list from <code>/api/enzymes</code> (<code>Bio.Restriction</code> + TOML metadata); render clickable enzyme pills directly over <code>[site_start, site_end)</code> with staggered <code>5' ▼</code> / <code>3' ▲</code> cut ticks; select exact <code>[site_start, site_end)</code> on click.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-07</code></strong></td>
+<td style="text-align:left"><strong>Context menu &amp; PCR bar silent bugs</strong></td>
+<td style="text-align:left"><code>context_menu.ts:828</code> reads <code>.amino_acids</code> instead of <code>.protein</code>; <code>961,977</code> call <code>setActivePane(&quot;primer_pcr&quot;)</code> instead of <code>&quot;primers&quot;</code>; <code>683</code> and <code>primer_pcr_bar.ts:357</code> check <code>t.id</code> instead of <code>t.tool_id</code> on <code>ToolManifestSummaryTS</code>.</td>
+<td style="text-align:left">Fix all three property names in <code>context_menu.ts</code> &amp; <code>primer_pcr_bar.ts</code>, add regression assertions, and expand context menus with PCR, cloning, BLAST, alignment, and enzyme-removal actions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-08</code></strong></td>
+<td style="text-align:left"><strong>PCR lacks <code>Tm</code>/<code>Ta</code> settings; unmodified PCR ends falsely 5'-P &amp; unpadded ends cut</strong></td>
+<td style="text-align:left"><code>pcr/schema.py:80-109</code> has no <code>Tm</code>/<code>Ta</code>/ion/DMSO parameters; <code>pcr/tool.py:785-800</code> &amp; <code>digest/tool.py:141-144</code> default missing terminal features to <code>phosphorylated=True</code>; <code>digest/enzymes.py:345-360</code> ignores proximity to linear DNA ends.</td>
+<td style="text-align:left">Add complete <code>Tm</code>/<code>Ta</code>/DMSO/5'-P settings to <code>pcr</code> &amp; UI; attach <code>TerminalEnd(overhang_type=&quot;blunt&quot;|&quot;3prime_A&quot;, phosphorylated=False)</code> to PCR amplicons; model <code>min_5prime_flank_bp</code> cleavage penalties and auto leader clamps.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-09</code></strong></td>
+<td style="text-align:left"><strong><code>opencode</code> connects without usable tools &amp; streams raw formatting artifacts</strong></td>
+<td style="text-align:left"><code>server.py:2259</code> <code>GET /mcp</code> returns JSON instead of SSE/<code>405</code> (expected by MCP <code>2025-03-26</code>); <code>runner.py:52-72</code> sets top-level <code>mcp.nuklain</code> without named-agent <code>permission: {&quot;nuklain*&quot;: &quot;allow&quot;}</code> or <code>tools</code>; CLI wrapper lacks <code>--format json</code> event parsing.</td>
+<td style="text-align:left">Implement Streamable HTTP <code>Mcp-Session-Id</code> + <code>GET /mcp</code> SSE/<code>405</code> + stdio <code>--attach-ui</code>, inject <code>permission</code>/<code>tools</code> per agent in <code>OPENCODE_CONFIG_CONTENT</code>, and parse <code>opencode run --format json</code> NDJSON into clean tool cards &amp; prose.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>W6-DIAG-10</code></strong></td>
+<td style="text-align:left"><strong><code>agy</code> asks for console login inside daemon &amp; misplaces <code>mcp_config.json</code></strong></td>
+<td style="text-align:left"><code>nkl-agy-bwrap.sh:100-185</code> writes <code>.agents/mcp_config.json</code> instead of <code>~/.gemini/config/mcp_config.json</code>, drops <code>/run/user/$UID/bus</code> D-Bus keyring access via <code>--clearenv</code>, and mounts OAuth token files read-only.</td>
+<td style="text-align:left">Write <code>${SANDBOX_HOME}/.gemini/config/mcp_config.json</code>, forward D-Bus session socket / staged writable OAuth state (plus <code>GEMINI_API_KEY</code> mode), parse <code>--output-format stream-json</code>, and add <code>nkl agent doctor</code> + UI login setup wizard.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-pillar-1-wet-lab-cloning-engine-pcr-tmta-bench-hacks-multi-stage-entry-vectors-quantitative-protocols">3. Pillar 1 — Wet-Lab Cloning Engine, PCR <code>Tm</code>/<code>Ta</code>, Bench Hacks, Multi-Stage Entry Vectors &amp; Quantitative Protocols<a class="header-anchor" href="#3-pillar-1-wet-lab-cloning-engine-pcr-tmta-bench-hacks-multi-stage-entry-vectors-quantitative-protocols" aria-hidden="true">#</a></h2>
+<h3 id="31-authoritative-rebase-catalog-enzymeinfo-5-file-tool-apienzymes">3.1 Authoritative REBASE Catalog (<code>enzyme_info</code> 5-File Tool + <code>/api/enzymes</code>)<a class="header-anchor" href="#31-authoritative-rebase-catalog-enzymeinfo-5-file-tool-apienzymes" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Single Source of Truth (<code>packages/core/src/nuklain/tools/digest/enzymes.py</code> + <code>configs/enzymes/rebase_commercial.toml</code>):</strong>
+<ul>
+<li>Merge <code>Bio.Restriction.CommOnly</code> (~600+ publicly documented REBASE Type II &amp; Type IIS enzymes already available offline via <code>biopython&gt;=1.84</code>) with curated metadata overrides from <code>configs/enzymes/rebase_commercial.toml</code> (<code>min_5prime_flank_bp</code>, <code>recommended_clamp_seq</code>, <code>rcutsmart_activity_pct</code>, <code>heat_inactivation_temp_c</code>, <code>heat_inactivation_min</code>, <code>opt_temp_c</code>, <code>dam_blocked</code>, <code>dcm_blocked</code>, <code>cpg_blocked</code>, <code>methylation_required</code>, <code>star_activity_notes</code>, <code>compatible_cohesive_enzymes</code>, <code>isoschizomers</code>).</li>
+<li>Cache the merged enzyme registry in memory with deterministic sorting and <code>sha256</code> catalog versioning; expose <code>GET /api/enzymes</code> (with <code>preset=common|unique|six_cutters|type_iis|all</code> filtering) so frontend viewers replace their hardcoded 18-enzyme array (<code>COMMON_RESTRICTION_ENZYMES</code>).</li>
+</ul>
+</li>
+<li><strong>New 5-File Tool <code>enzyme_info</code> (<code>packages/core/src/nuklain/tools/enzyme_info/</code> · CLI <code>nkl enzyme-info</code>):</strong>
+<ul>
+<li>Actions:
+<ol>
+<li><code>lookup</code>: Exact recognition site (5'→3'), top/bottom cut indices, overhang type &amp; sticky bases, methylation sensitivity, heat inactivation, optimal temperature, buffer activity, and minimum 5' flanking cleavage bases.</li>
+<li><code>search_motif</code>: Find all commercial REBASE enzymes matching a given overhang (<code>GATC</code>), scar (<code>GGATCT</code>), or subsequence.</li>
+<li><code>compatible_ends</code>: Given enzyme <code>X</code> (e.g. <code>BamHI</code>), list all compatible cohesive-end partners (<code>BglII</code>, <code>BclI</code>, <code>MboI</code>) noting whether cross-ligation destroys (<code>GGATCT</code>) or preserves the site.</li>
+<li><code>isoschizomers</code>: List same-site/same-cut vs neoschizomer alternatives (useful for Dam/Dcm bypass or heat-inactivatable swaps like <code>Sau3AI</code> vs <code>MboI</code>).</li>
+<li><code>non_cutters</code> / <code>unique_cutters</code>: Filter commercial enzymes with <code>0</code> or <code>1</code> cuts across one or more open <code>construct_id</code>s (or inside/outside specified CDS regions).</li>
+<li><code>flank_check</code>: Check whether a linear construct's terminal restriction sites meet <code>min_5prime_flank_bp</code> and suggest minimal low-dimer 5' leader bases if not.</li>
+</ol>
+</li>
+<li><strong>Zero-Hallucination Rule:</strong> Fred's prompt and skills explicitly instruct Fred to <strong>always</strong> query <code>enzyme_info</code> or <code>digest</code> rather than recalling recognition sequences or compatible overhangs from weights.</li>
+</ul>
+</li>
+</ul>
+<h3 id="32-overlap-extension-pcr-soepcr-5-file-tool-configswizardssoepcr">3.2 Overlap Extension PCR (<code>soe_pcr</code> 5-File Tool + <code>configs/wizards/soe_pcr/</code>)<a class="header-anchor" href="#32-overlap-extension-pcr-soepcr-5-file-tool-configswizardssoepcr" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Tool (<code>packages/core/src/nuklain/tools/soe_pcr/</code> · CLI <code>nkl soe-pcr</code>):</strong> Supports <strong>2–8 fragments</strong> (<code>FragmentSpec</code>: <code>construct_id</code> / <code>record</code> / <code>input_path</code>, optional <code>[start, end)</code> extraction interval, <code>strand</code>, optional <code>linker_id</code> or <code>spacer_seq</code> inserted in-frame between adjacent parts).</li>
+<li><strong>2-Stage Chimeric Primer &amp; Extension Solver:</strong>
+<ol>
+<li>Computes outer primers (<code>F_1</code>, <code>R_N</code>) using <code>primer_design</code> v2 with polymerase-matched <code>target_tm</code>.</li>
+<li>At each internal junction $(k, k+1)$, optimizes overlap length (<code>18–36 bp</code> by default, split symmetrically across left/right halves) to equalize overlap duplex <code>Tm</code> (<code>target_overlap_tm = 60.0 °C ± 2.5 °C</code>), match template-annealing core <code>Tm</code>s, enforce 3' GC clamps where available, avoid junction hairpins (<code>max_hairpin_tm</code>), and check $2N$-primer cross-dimers (<code>min_dimer_dg &gt;= -6.0 kcal/mol</code>).</li>
+<li><strong>In-Silico Two-Stage Simulation:</strong> Simulates Stage 1 individual amplicons (<code>F_k + R_k</code>) -&gt; denature/re-anneal junction overlaps (<code>overlap_tm</code> QC) -&gt; Stage 2 overlap extension + outer-primer (<code>F_1 + R_N</code>) full-length amplification.</li>
+<li><strong>Lineage &amp; QC Outputs:</strong> Produces intermediate Stage 1 fragment records (optional), the spliced linear final product (<code>topology=&quot;linear&quot;</code>, full multi-parent <code>AncestorRef</code> + <code>HistoryNode(tool=&quot;soe_pcr&quot;)</code> DAG), predicted agarose gel lanes (<strong>Ladder + Stage 1 fragments + Stage 2 spliced product</strong>), reading-frame / stop-codon check across fused CDS junctions, and a complete 2-stage thermocycler protocol.</li>
+</ol>
+</li>
+<li><strong>Wizard (<code>configs/wizards/soe_pcr/</code>):</strong> 4-step UI/CLI wizard for assembling 2–8 amplicons/linkers (domain fusions, scarless swaps, multi-fragment inserts) with live junction-translation preview, Stage 1/2 primer table, and gel preview.</li>
+</ul>
+<h3 id="33-multi-fragment-gibson-nebuilder-hifi-gibson-configswizardsgibsonhifi-28-fragments">3.3 Multi-Fragment Gibson / NEBuilder HiFi (<code>gibson</code> + <code>configs/wizards/gibson_hifi/</code>, 2–8 Fragments)<a class="header-anchor" href="#33-multi-fragment-gibson-nebuilder-hifi-gibson-configswizardsgibsonhifi-28-fragments" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Tool Upgrades (<code>packages/core/src/nuklain/tools/gibson/</code>):</strong>
+<ul>
+<li>Keep existing <code>2..N</code> bitmask DFS overlap graph solver and add explicit support for <strong>bridged ssDNA oligo / dsDNA gBlock inserts</strong> mixed with linearized vector backbones and PCR fragments (<code>2–8+</code> parts).</li>
+<li>Add <strong>single-stranded 5'-exonuclease chewed-back overhang folding (<code>calc_hairpin</code> at reaction <code>50.0 °C</code>)</strong>: warn when an engineered overlap forms a stable hairpin (<code>ΔG &lt; -4.0 kcal/mol</code>) that stalls annealed strand invasion!</li>
+<li>Screen against <strong>internal homologous repeat collisions</strong> (&gt;= 16 bp shared homology elsewhere in the pool that can cause deletion/misassembly) and auto-apply NEB fragment-count kinetics (<code>2–3</code> fragments: <code>20 bp</code> overlap, <code>15 min</code> at <code>50 °C</code>; <code>4–8</code> fragments: <code>25–40 bp</code> overlap, <code>60 min</code> at <code>50 °C</code>, recommended <code>1:1</code> vector:insert molar ratio for 4+ parts vs <code>1:2</code> for 2–3 parts).</li>
+</ul>
+</li>
+<li><strong>Wizard Upgrade (<code>configs/wizards/gibson_hifi/</code>):</strong> Replace the 2-slot vector+insert form with an <strong>ordered 2–8 fragment builder</strong> (add/reorder/reverse parts, pick whole construct or extracted feature/interval per slot, inspect each junction overlap length/Tm/hairpin/frame before assembly).</li>
+</ul>
+<h3 id="34-complete-pcr-melting-annealing-temperature-tm-ta-settings">3.4 Complete PCR Melting &amp; Annealing Temperature (<code>Tm</code> / <code>Ta</code>) Settings<a class="header-anchor" href="#34-complete-pcr-melting-annealing-temperature-tm-ta-settings" aria-hidden="true">#</a></h3>
+<p>Every PCR calculation and UI surface gains explicit, consistent thermodynamic and cycling controls:</p>
+<ol>
+<li><strong><code>configs/cloning_standards/polymerases.toml</code>:</strong> Add per-polymerase cycling rules (<code>denat_temp_c</code>, <code>initial_denat_sec</code>, <code>cycle_denat_sec</code>, <code>extension_temp_c</code>, <code>final_extension_min</code>, <code>ta_rule</code>: <code>&quot;neb_q5_lower_plus_3_cap_72&quot;</code> | <code>&quot;phusion_lower_plus_3_cap_72&quot;</code> | <code>&quot;taq_lower_minus_5&quot;</code>, <code>default_dmso_pct</code>, <code>fidelity_relative_taq</code>).</li>
+<li><strong><code>packages/core/src/nuklain/tools/pcr/schema.py</code> &amp; <code>tool.py</code>:</strong>
+<ul>
+<li>Extend <code>SettingsModel</code> with: <code>target_tm_c: float = 60.0</code>, <code>annealing_temp_c: float | None = None</code> (manual override; <code>None</code> = auto-compute polymerase-specific <code>recommended_ta_c</code>), <code>min_binding_tm_c: float = 48.0</code>, <code>max_tm_diff_c: float = 5.0</code>, <code>tm_tolerance_c: float = 5.0</code>, <code>tm_method</code> (<code>&quot;santalucia1998&quot;</code> | <code>&quot;breslauer1986&quot;</code>), <code>salt_correction</code> (<code>&quot;owczarzy2008&quot;</code> | <code>&quot;owczarzy2004&quot;</code> | <code>&quot;santalucia1998&quot;</code>), <code>na_mm: float = 50.0</code>, <code>mg_mm: float = 2.0</code>, <code>dntp_mm: float = 0.2</code>, <code>primer_conc_nm: float = 500.0</code>, <code>dmso_pct: float = 0.0</code> (with NEB <code>−0.6 °C / % DMSO</code> adjustment), <code>cycles: int = 30</code>, and <code>phosphorylate_primers: bool = False</code>.</li>
+<li>Extend <code>OutputModel</code> with <code>fwd_binding.tm</code>, <code>rev_binding.tm</code>, <code>recommended_ta_c</code>, <code>effective_ta_c</code>, <code>tm_diff_c</code>, <code>thermocycler_program</code> (initial denaturation, 30–35 cycles <code>[denat °C / anneal °C / ext °C &amp; s]</code>, final extension, hold <code>4 °C</code>), and pass/warn flags when <code>abs(effective_ta_c - min(fwd_tm, rev_tm)) &gt; tm_tolerance_c</code>.</li>
+</ul>
+</li>
+<li><strong>UI (<code>configs/ui_settings.toml</code> <code>[pcr]</code>, <code>primer_pcr_bar.ts</code>, <code>Primers</code> dock pane, <code>pcr_primer</code> &amp; <code>soe_pcr</code> wizards):</strong>
+<ul>
+<li>Expose polymerase dropdown (<code>Q5</code>, <code>Phusion</code>, <code>Taq</code>, <code>Platinum_II</code>), target/annealing <code>Ta (°C)</code> numeric input (with <code>Auto</code> badge showing polymerase formula), <code>ΔTm</code> tolerance, and <code>[Na+]</code>/<code>[Mg2+]</code>/<code>DMSO %</code> advanced popover directly on the <code>PrimerPcrBar</code>, <code>Primers</code> pane, and Settings modal!</li>
+</ul>
+</li>
+</ol>
+<h3 id="35-clever-bench-hacks-end-compatibility-physics-silent-site-engineering">3.5 Clever Bench Hacks, End-Compatibility Physics &amp; Silent Site Engineering<a class="header-anchor" href="#35-clever-bench-hacks-end-compatibility-physics-silent-site-engineering" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Fix PCR Terminal Phosphorylation &amp; Sticky/Blunt Physics (<code>pcr/tool.py</code>, <code>digest/tool.py</code>, <code>ligation/tool.py</code>):</strong>
+<ul>
+<li>Unmodified synthetic PCR primers carry <strong>5'-OH</strong>, not 5'-P! Attach <code>__nkl_left_end</code> / <code>__nkl_right_end</code> (<code>TerminalEnd(overhang_type=&quot;blunt&quot;|&quot;3prime_A&quot;, overhang_seq=&quot;A&quot;|&quot;&quot;, phosphorylated=settings.phosphorylate_primers, enzyme=None)</code>) on every <code>pcr</code> output record.</li>
+<li>When attempting <code>ligation</code> between an unphosphorylated PCR amplicon and a <strong>rSAP/CIP-dephosphorylated</strong> vector, <code>ends_compatible</code> properly rejects ligation and explains: <em>&quot;Both fragment ends lack 5'-phosphate — digest PCR product to expose 5'-P overhangs OR treat PCR/vector with T4 PNK&quot;</em>.</li>
+</ul>
+</li>
+<li><strong>NEB 5'-Flanking Base Enforcement &amp; Auto Leader Clamps:</strong>
+<ul>
+<li><code>digest/enzymes.py</code> checks linear terminal proximity against <code>min_5prime_flank_bp</code>: cutting within <code>&lt; min_5prime_flank_bp</code> of a linear DNA end emits a high-severity cleavage-efficiency warning (e.g. <code>NdeI</code> at <code>pos = 0..6</code> cuts <code>&lt; 10%</code> without <code>&gt;= 6–8 bp</code> 5' extra bases!).</li>
+<li><code>primer_design</code> gains optional <code>fwd_enzyme</code> / <code>rev_enzyme</code> inputs that look up <code>enzyme_info</code>, prepend the recognition motif + minimal non-hairpin 5' leader clamp (<code>recommended_clamp_seq</code>), and optionally preserve translation frame across the restriction site (<code>in_frame = True</code>).</li>
+</ul>
+</li>
+<li><strong>Compatible-End Directionality &amp; Bench Tricks (<code>digest</code> / <code>ligation</code> / Fred skill):</strong>
+<ul>
+<li>Auto-highlight directional non-compatible double digests (<code>e.g. NcoI + XhoI</code>) vs single-cutter/compatible-end swaps (<code>BamHI</code> + <code>BglII</code> -&gt; <code>GGATCT</code> hybrid scar resistant to both enzymes, plus <strong><code>DpnI</code> digest</strong> reminder after PCR from a Dam+ plasmid template to destroy methylated parental vector!).</li>
+</ul>
+</li>
+<li><strong>Silent Restriction Site Engineering (<code>seq_edit(operation=&quot;silent_site&quot;)</code> + <code>primer_design</code>):</strong>
+<ul>
+<li>Given a CDS feature, exhaustively evaluates single-codon synonymous substitutions to either <strong>(a) Domesticate</strong> (silently destroy an unwanted internal <code>BsaI</code>/<code>BsmBI</code>/<code>BamHI</code>/<code>EcoRI</code> site blocking Golden Gate or restriction cloning), or <strong>(b) Watermark</strong> (silently introduce or remove a diagnostic restriction site within 1–2 nt for cheap digest screening of SDM/assemblies), scoring E. coli / user-specified codon usage weights (<code>configs/features/</code> codon tables).</li>
+</ul>
+</li>
+<li><strong>Fusion Linkers &amp; Tags Guardrail Library (<code>configs/features/linkers_tags.toml</code>):</strong>
+<ul>
+<li>Curated DNA + amino-acid sequences for flexible/rigid linkers (<code>(GGGGS)1..3</code>, <code>EAAAK2</code>, <code>GSG</code>), protease cleavage sites (<code>TEV</code>, <code>HRV-3C</code>, <code>Factor Xa</code>), and terminal tags (<code>His6</code>, <code>His8</code>, <code>Strep-II</code>, <code>3xFLAG</code>, <code>HA</code>, <code>Myc</code>, <code>sfGFP</code>, <code>mCherry</code>), used by <code>soe_pcr</code>, <code>gibson</code>, and Fred to check junction reading frame, stop-codon stripping/preservation, and steric-linker recommendations.</li>
+</ul>
+</li>
+</ul>
+<h3 id="36-multi-stage-entry-vector-intelligence-all-4-options-dedicated-documentation">3.6 Multi-Stage / Entry-Vector Intelligence (All 4 Options + Dedicated Documentation)<a class="header-anchor" href="#36-multi-stage-entry-vector-intelligence-all-4-options-dedicated-documentation" aria-hidden="true">#</a></h3>
+<p>Implemented across <strong>all four complementary layers</strong> as requested:</p>
+<ol>
+<li><strong><code>cloning_strategy</code> 5-File Tool (<code>packages/core/src/nuklain/tools/cloning_strategy/</code> · CLI <code>nkl strategy</code>):</strong>
+<ul>
+<li>Accepts destination vector(s), insert part(s), optional linker/tag IDs, planned variant count <code>n_variants</code> (<code>&gt;=1</code>), and oligo pricing model (desalt <code>&lt;=60 nt</code> ~<code>\$0.25/nt</code>, PAGE/purified <code>61–90 nt</code> ~<code>\$0.75/nt</code>, Ultramer <code>91–200 nt</code> ~<code>\$1.40/nt</code>, synthetic gene fragment <code>&gt;200 bp</code> ~<code>\$0.08/bp</code>).</li>
+<li>Compares up to 3 candidate architectures:
+<ul>
+<li><strong>Route A — Direct 1-Stage Assembly (Gibson / SOE-PCR / RE):</strong> Total oligo nt, synthesis tier upgrades (&gt;60 nt overhang penalty), bench steps, turnaround time, and failure risks (long overhang hairpins/SNPs).</li>
+<li><strong>Route B — 2-Stage Entry Vector -&gt; Type IIS Destination (<code>BsaI</code> / <code>SapI</code> Dropout Cassette):</strong> Designs a reusable <strong>Entry Vector</strong> carrying common promoter/tag/linker/terminator elements + Type IIS <code>lacZ</code>/<code>sfGFP</code> dropout cassette once, reducing per-variant insert primers to short <code>&lt;=35 nt</code> universal overhangs.</li>
+<li><strong>Route C — Hierarchical 2-Stage Sub-Assembly:</strong> Splits 5–8+ fragment constructs or toxic/repetitive parts into two clean 3–4 fragment assemblies before final integration.</li>
+</ul>
+</li>
+<li>Outputs structured comparison matrix + exact break-even <code>breakeven_variants</code> $N^*$, total cost curve, and ready-to-execute sub-plans (never mutating constructs automatically until executed).</li>
+</ul>
+</li>
+<li><strong>Dedicated <code>multistage_entry_vector</code> 4-Step Wizard (<code>configs/wizards/multistage_entry_vector/</code>):</strong>
+<ul>
+<li>Step 1: Select destination backbone + common flanking tags/linkers/promoters + target cloning method (<code>BsaI</code> MoClo, <code>SapI</code>, or Gibson-to-Entry).</li>
+<li>Step 2: Provide initial insert + <code>planned_variants</code> count (<code>1..96</code>) and compare Route A vs Route B cost/oligo-tier dashboard live.</li>
+<li>Step 3: Preview <strong>Stage 1 Entry Vector</strong> map (showing dropout marker &amp; Type IIS overhangs) + <strong>Stage 2 Recombined Construct</strong> + junction translations.</li>
+<li>Step 4: Generate both constructs in the workspace with full linked <code>AncestorRef</code>/<code>HistoryNode</code> pedigree + two-stage wet-lab protocol + oligo order sheet.</li>
+</ul>
+</li>
+<li><strong>Fred <code>multistage_cloning</code> Skill (<code>configs/skills/multistage_cloning/SKILL.md</code>):</strong>
+<ul>
+<li>Teaches Fred when long chimeric primers (<code>&gt;60 nt</code>) or iterative cloning series (<code>&gt;=3</code> variants / multi-domain sweeps) trigger <code>cloning_strategy</code> analysis and how to present the trade-off transparently.</li>
+</ul>
+</li>
+<li><strong>Thorough Documentation (<code>docs/multistage_cloning_guide.{md,html}</code> + Tool/Wizard <code>README.{md,html}</code>):</strong>
+<ul>
+<li>Dedicated user &amp; protocol guide covering break-even math, Type IIS entry-vector cassette architecture, golden-gate dropout screening, two-stage DAG pedigree, and worked examples (<code>nkl strategy</code>, wizard, and Fred).</li>
+</ul>
+</li>
+</ol>
+<h3 id="37-diagnostic-digest-planner-digestactionsuggestdiagnostic-quantitative-protocols-oligo-sheet">3.7 Diagnostic Digest Planner (<code>digest(action=&quot;suggest_diagnostic&quot;)</code>), Quantitative Protocols &amp; Oligo Sheet<a class="header-anchor" href="#37-diagnostic-digest-planner-digestactionsuggestdiagnostic-quantitative-protocols-oligo-sheet" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Diagnostic Digest Planner (<code>packages/core/src/nuklain/tools/digest/tool.py</code>):</strong>
+<ul>
+<li>Compares <code>assembled_record</code> against <code>parental_records</code> (empty/parental vector, single-insert wrong-orientation isomer, and <code>uncut</code> reference; optional multi-enzyme single/double cuts).</li>
+<li>Scores candidate enzyme sets across: <strong>(1) minimum band size <code>&gt;= 180 bp</code></strong>, <strong>(2) pairwise band separation ratio <code>&gt;= 1.25x</code></strong>, <strong>(3) minimum unique diagnostic delta vs negative/wrong-orientation controls (<code>&gt;= 100 bp</code> or distinct band count)</strong>, and <strong>(4) compatible buffer &amp; optimal temperature match</strong>.</li>
+<li>Returns top-5 ranked combinations with all <strong>control lanes pre-populated</strong> (<code>Ladder | Uncut | Parental/Empty (-) | Wrong-Orientation (-) | Positive Clone (+)</code>) ready to push to <code>gel_viewer</code> and <code>history/protocol.py</code>.</li>
+</ul>
+</li>
+<li><strong>Quantitative Bench Protocol Overhaul (<code>packages/core/src/nuklain/history/protocol.py</code>):</strong>
+<ul>
+<li>Replaces static boilerplate with:
+<ul>
+<li>Exact <strong>PCR Thermocycler Table</strong>: Initial denaturation, cycles (<code>denat °C</code>, polymerase-computed <code>anneal °C</code> with DMSO offset, exact <code>ceil(kb * extension_sec_per_kb)</code>), final extension.</li>
+<li>Exact <strong>Digestion Conditions</strong>: Actual <code>opt_temp_c</code> (<code>25 °C</code> <code>SmaI</code>, <code>55 °C</code> <code>BsmBI</code>, <code>37 °C</code> standard), <code>DpnI</code> template removal step when parental vector is methylated plasmid DNA, and <code>heat_inactivation_temp_c</code> / column cleanup.</li>
+<li><strong>Molar Mass &amp; DNA Stock Pipetting Table</strong>: Converts <code>pmol</code> targets (<code>100 ng</code> backbone + <code>1:2</code> / <code>1:3</code> molar ratio insert masses computed from exact construct lengths) and optional user stock concentrations (<code>ng/µL</code>) into <code>µL</code> volumes.</li>
+<li><strong>Virtual Gel &amp; Control Bands</strong>: Selects <code>0.8%</code> (<code>&gt;3 kb</code>), <code>1.2%</code>, or <code>1.8%</code> (<code>&lt;500 bp</code>) agarose + DNA ladder, lists <strong>all</strong> digest bands (both desired backbone/insert AND excised stuffer/byproduct fragments!), and appends a mandatory <strong>Wet-Lab Controls Box</strong> (<code>PCR Water NTC</code>, <code>Vector-Only Self-Ligation / Uncut Control</code>, <code>Parental Digest (-)</code> vs <code>Positive Clone (+)</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Vendor-Ready Oligo Order Sheet Export (<code>primer_design</code> / <code>soe_pcr</code> / <code>cloning_strategy</code> / UI Export):</strong>
+<ul>
+<li>Exports standardized <code>.tsv</code>/<code>.csv</code> order sheets formatted for <strong>IDT</strong>, <strong>Eurofins</strong>, <strong>Microsynth</strong>, or <strong>Twist</strong> (<code>Name</code>, <code>Sequence_5_to_3</code>, <code>Length_nt</code>, <code>Scale_nmol</code>, <code>Purification</code>, <code>5prime_Mod</code>, <code>Notes/Cost_Tier_Warning</code>), flagging any oligo <code>&gt;60 nt</code> (ultramer/PAGE upgrade warning).</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="4-pillar-2-primer-design-v2-primerdesign-specificity-3-g-primer3core-pool-qc">4. Pillar 2 — Primer Design v2 (<code>primer_design</code> Specificity, 3' ΔG, <code>primer3_core</code> &amp; Pool QC)<a class="header-anchor" href="#4-pillar-2-primer-design-v2-primerdesign-specificity-3-g-primer3core-pool-qc" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Template-Wide Off-Target Mispriming Screen (<code>primer_design/tool.py</code>):</strong>
+<ul>
+<li>Indexes the template (plus optional <code>background_construct_ids</code> such as host/vector backbone) on both strands using a fast 8-bp 3'-anchor k-mer index (<code>&lt;= 2</code> mismatches allowed across body, strict 3'-pentamer duplex check via <code>calc_end_stability</code>).</li>
+<li>Secondary 3'-anchored matches inject a heavy penalty (<code>+40.0</code>) and <code>qc_passed = False</code> warning listing off-target coordinates, preventing mispriming primers <em>during</em> selection rather than only warning later in <code>pcr</code>.</li>
+</ul>
+</li>
+<li><strong>3'-End Stability &amp; Chimeric 3' Snapback Scoring (<code>thermo.py</code> &amp; <code>tool.py</code>):</strong>
+<ul>
+<li>Actively weights existing <code>end_stability_dg</code> in <code>_score_candidate</code>: penalizes 3' pentamer <code>ΔG &lt; -9.5 kcal/mol</code> (3' GC clamp mispriming risk) and <code>&gt; -5.0 kcal/mol</code> (weak 3' A/T priming failure).</li>
+<li>For overhang / Gibson / SOE primers (<code>tail_len &gt; 0</code>), evaluates <strong>full-primer intramolecular folding (<code>full_hairpin_tm</code>, <code>full_hairpin_dg</code>)</strong> specifically catching 3'-terminal bases base-pairing back onto their own 5' homology/restriction tail!</li>
+</ul>
+</li>
+<li><strong>Selectable Design Engine &amp; N×N Pool QC (<code>primer_design/schema.py</code> &amp; <code>tool.py</code>):</strong>
+<ul>
+<li>Add <code>SettingsModel.engine: Literal[&quot;nuklain_thal&quot;, &quot;primer3_core&quot;] = &quot;nuklain_thal&quot;</code>:
+<ul>
+<li><code>&quot;nuklain_thal&quot;</code>: Enhanced sliding-window + Thal thermodynamic scanner (best for exact fixed junctions like SDM/Gibson/overhang clamping).</li>
+<li><code>&quot;primer3_core&quot;</code>: Delegates unconstrained regions to <code>primer3.bindings.design_primers</code> directly with NuklAIn salt/buffer parameters, then validates with unified off-target &amp; QC reports.</li>
+</ul>
+</li>
+<li>Add <code>mode = &quot;check_pool&quot;</code>: Computes pairwise <code>calc_heterodimer</code> and homodimer matrices across <code>2..32</code> existing primers (<code>PrimerPoolMatrix</code>) before multiplex PCR, colony pooling, or multi-fragment SOE-PCR.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="5-pillar-3-sequence-alignment-align-classic-sanger-ab1-nanopore-qc-bio-connectors">5. Pillar 3 — Sequence Alignment (<code>align</code>), Classic Sanger <code>.ab1</code> + Nanopore QC &amp; Bio-Connectors<a class="header-anchor" href="#5-pillar-3-sequence-alignment-align-classic-sanger-ab1-nanopore-qc-bio-connectors" aria-hidden="true">#</a></h2>
+<h3 id="51-standalone-align-5-file-tool-packagescoresrcnuklaintoolsalign-cli-nkl-align">5.1 Standalone <code>align</code> 5-File Tool (<code>packages/core/src/nuklain/tools/align/</code> · CLI <code>nkl align</code>)<a class="header-anchor" href="#51-standalone-align-5-file-tool-packagescoresrcnuklaintoolsalign-cli-nkl-align" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Mode 1 — <code>pairwise</code> (Circular &amp; Strand-Aware Read/Construct Alignment):</strong>
+<ul>
+<li>Automatically handles circular templates (<code>ref + ref</code> doubling across <code>origin = 0</code>) and tests both <code>+1</code> / <code>-1</code> strands via <code>Bio.Align.PairwiseAligner</code> (semi-global or global/local).</li>
+<li>Reports alignment identity %, coverage, orientation, mapped <code>[ref_start, ref_end)</code>, full CIGAR/variant list (<code>SNP</code>, <code>ins</code>, <code>del</code>, homopolymer), and <strong>amino-acid / frame impact</strong> on every overlapping CDS feature (<code>synonymous</code>, <code>missense</code>, <code>nonsense</code>, <code>frameshift</code>).</li>
+</ul>
+</li>
+<li><strong>Mode 2 — <code>msa</code> (Multi-Sequence Alignment &amp; Consensus, 2–50 Sequences):</strong>
+<ul>
+<li>Progressive center-star / pairwise-guided multiple alignment over <code>Bio.Align</code> producing gapped aligned rows, per-column conservation score, gap-aware IUPAC consensus <code>SequenceRecord</code>, and pairwise identity matrix.</li>
+</ul>
+</li>
+<li><strong>Mode 3 — <code>verify_plasmid</code> (Classic Sanger Multi-Read + Nanopore Whole-Plasmid Permutation Verifier):</strong>
+<ul>
+<li><strong>Sanger contig assembly:</strong> Aligns multiple <code>.ab1</code>/<code>.fasta</code>/<code>.fastq</code> forward + reverse reads against active plasmid reference, builds per-base coverage &amp; quality tracks, surfaces ABIF secondary-peak alerts, and highlights unverified gaps (<code>coverage == 0</code>).</li>
+<li><strong>Whole-plasmid Nanopore (<code>Plasmidsaurus</code> <code>.fastq</code>/<code>.fasta</code>):</strong> Finds anchor rotation offset &amp; strand automatically (<code>circularly permuted</code>), rotates the de-novo plasmid assembly onto the reference coordinate system without breaking, and reports exact SNP/indel/insertion-element diffs + overall <code>PASS / FAIL</code> verdict.</li>
+</ul>
+</li>
+</ul>
+<h3 id="52-classic-sanger-ab1-binary-parser-packagescoresrcnuklainioabifpy">5.2 Classic Sanger <code>.ab1</code> Binary Parser (<code>packages/core/src/nuklain/io/abif.py</code>)<a class="header-anchor" href="#52-classic-sanger-ab1-binary-parser-packagescoresrcnuklainioabifpy" aria-hidden="true">#</a></h3>
+<ul>
+<li>Uses <code>Bio.SeqIO.read(path, &quot;abi&quot;)</code> + ABIF tag parser for:
+<ul>
+<li>Basecalls (<code>PBAS2</code> / <code>PBAS1</code>) &amp; per-base Phred quality (<code>PCON2</code> / <code>PCON1</code>).</li>
+<li>Channel filter wheel order (<code>FWO_1</code>, dynamically mapping <code>DATA9..12</code> to <code>G</code>, <code>A</code>, <code>T</code>, <code>C</code> regardless of instrument dye order!).</li>
+<li>Peak trace positions (<code>PLOC2</code> / <code>PLOC1</code>), downsampled normalized chromatogram arrays (<code>trace_a</code>, <code>trace_c</code>, <code>trace_g</code>, <code>trace_t</code>) cached compactly on <code>SequenceRecord</code> trace sidecar JSON (so trace files never bloat LLM prompts!).</li>
+<li>Automated Mott/running-mean quality trimming bounds (<code>trim_start</code>, <code>trim_end</code>) and <strong>heterozygous / mixed-colony secondary peak detector</strong>: flags bases where <code>(second_highest_peak / primary_peak) &gt;= secondary_peak_ratio</code> (default <code>0.25</code>) within trimmed high-signal regions as IUPAC ambiguity calls (<code>R/Y/S/W/K/M</code>) in QC reports.</li>
+</ul>
+</li>
+<li>Registers <code>.ab1</code>, <code>.abi</code>, <code>.scf</code>, and <code>.fastq</code> in <code>io/dispatch.py</code> and <code>/api/sequences/open</code> + drag-and-drop file explorer (auto-pairing with active plasmid construct if a reference is open).</li>
+</ul>
+<h3 id="53-combined-bio-connectors-configsvectors-packagescoresrcnuklaintoolsconnectors">5.3 Combined Bio-Connectors (<code>configs/vectors/</code> + <code>packages/core/src/nuklain/tools/connectors/</code>)<a class="header-anchor" href="#53-combined-bio-connectors-configsvectors-packagescoresrcnuklaintoolsconnectors" aria-hidden="true">#</a></h3>
+<p>Combines all four sources under unified <code>connectors</code> (<code>nkl fetch</code>, <code>nkl blast</code>) with disk SHA-256 caching and offline test fixtures:</p>
+<ol>
+<li><strong>Bundled Standard Vector Library (~36 Curated Offline Backbones in <code>configs/vectors/</code>):</strong>
+<ul>
+<li>Curated GenBank/NKL plasmid library + <code>vectors_index.toml</code> (<code>provider = &quot;vector_library&quot;</code>, search by name/origin/resistance/promoter/tag) spanning ~36 permissive standard lab vectors (<code>pUC19</code>, <code>pBR322</code>, <code>pET-28a(+)</code>, <code>pET-21b(+)</code>, <code>pGEX-4T-1</code>, <code>pACYC184</code>, <code>pBluescript II SK(+)</code>, <code>pGEM-T Easy</code>, <code>pCold I</code>, <code>pMAL-c5X</code>, <code>pcDNA3.1(+)</code>, <code>pLentiCRISPR v2</code>, <code>pX330</code>, <code>pBabe-puro</code>, <code>pRS316</code>, <code>pRS426</code>, yeast/bacterial shuttle &amp; fluorescent backbone series).</li>
+</ul>
+</li>
+<li><strong><code>addgene</code> Connector:</strong>
+<ul>
+<li>Supports Addgene plasmid IDs (e.g. <code>&quot;50005&quot;</code>) via public Addgene plasmid sequence/GenBank endpoints (respecting optional <code>ADDGENE_API_KEY</code> env var if configured for full REST v1 JSON metadata/features), auto-converting into annotated <code>SequenceRecord</code> tabs with attribution/origin URL stored cleanly in qualifiers/provenance.</li>
+</ul>
+</li>
+<li><strong><code>ncbi</code> Search + Locus + <code>ensembl</code> Upgrade:</strong>
+<ul>
+<li><strong>NCBI <code>esearch</code> + <code>esummary</code></strong>: Search genes, coding regions, or bacterial/eukaryotic genomes by organism + keyword/gene symbol (<code>connectors(provider=&quot;ncbi&quot;, action=&quot;search&quot;, query=&quot;Vibrio cholerae recA&quot;)</code>), then <code>fetch</code> either full accession or <strong>targeted chromosomal locus slice</strong> (<code>seq_start</code>, <code>seq_stop</code>, <code>flank_bp</code>) with intact GenBank features (<code>gbwithparts</code> / <code>ft</code>).</li>
+<li><strong>Ensembl REST (<code>provider=&quot;ensembl&quot;</code>):</strong> Gene/transcript/coding/protein sequence &amp; GFF feature fetch (<code>lookup/symbol</code>, <code>sequence/id</code>, <code>overlap/id</code>), matching what <code>fred_system.md</code> already advertises!</li>
+</ul>
+</li>
+<li><strong>Dual <code>local_blast</code> + <code>ncbi_blast</code> Workflow:</strong>
+<ul>
+<li>Keep remote NCBI QBlast (<code>provider=&quot;ncbi_blast&quot;</code>) for web homology searches (with explicit network-approval / offline-cache handling).</li>
+<li>Add <strong><code>provider=&quot;local_blast&quot;</code></strong> (<code>&lt; 1 s</code>, zero internet needed): Uses local <code>blastn</code>/<code>tblastn</code>/<code>blastp</code> when installed OR deterministic Python translated/nucleotide k-mer seed + <code>Bio.Align.PairwiseAligner</code> smith-waterman fallback against any downloaded chromosome/genome <code>.gb</code>/<code>.fa</code> in the workspace — returning exact coordinates <code>(hit_start, hit_end, strand, evalue_est, pct_identity)</code> so Fred can chain <em>&quot;find ortholog of gene X in genome Y -&gt; extract ±1 kb flanking locus -&gt; design primers -&gt; clone into vector&quot;</em> in seconds!</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="6-pillar-4-workbench-ui-polish-map-contrast-selection-gestures-mini-hud-fit-10bp-wrap-enzymes-context-menus">6. Pillar 4 — Workbench UI Polish (Map Contrast, Selection Gestures, Mini-HUD, Fit-10bp Wrap, Enzymes &amp; Context Menus)<a class="header-anchor" href="#6-pillar-4-workbench-ui-polish-map-contrast-selection-gestures-mini-hud-fit-10bp-wrap-enzymes-context-menus" aria-hidden="true">#</a></h2>
+<ol>
+<li><strong>Readable Plasmid &amp; Linear Map Typography (<code>circular_map.ts</code>, <code>linear_map.ts</code>, <code>sequence_editor.ts</code>):</strong>
+<ul>
+<li>Implement <code>pickContrastingTextColor(bgHex)</code> using WCAG sRGB relative luminance ($L &gt; 0.42 \to$ <code>#0F172A</code>, else <code>#FFFFFF</code>) + thin matching outline halo on all map canvas &amp; SVG feature labels and <code>.nkl-seq-feat-bar</code> sequence pills.</li>
+<li>Normalize pale/white feature fills (<code>#ffffff</code>, <code>#ffffcc</code>, luminance $&gt; 0.88$) on light canvases into a high-visibility tinted fill (<code>alpha 0.16</code> over <code>#e2e8f0</code> or <code>stroke = #334155</code>) so imported SnapGene <code>#ffffff</code> promoters/terminators remain legible!</li>
+<li>Render curved arc-aligned text inside wide features (<code>sweep * rMid &gt;= textWidth + 10 px</code>) and implement collision-free <strong>external <code>leader</code> callouts</strong> (<code>label_style = &quot;leader&quot;</code>) for short circular/linear features (replacing raw overflow and truncated labels).</li>
+<li>Sync Linear Map enzyme pill collision rows so no pill overlaps fallback coordinates (<code>showPillLabel = false</code> when every lane collides unless explicitly hovered/armed, rather than stamping overlapping pills!).</li>
+</ul>
+</li>
+<li><strong>Continuous Drag, Feature-to-Feature, Primer-to-Primer &amp; Universal <code>Shift+Click</code> (<code>sequence_editor.ts</code>, <code>circular_map.ts</code>, <code>linear_map.ts</code>, <code>store.ts</code>):</strong>
+<ul>
+<li><strong>Sequence drag stability:</strong> Attach <code>pointermove</code> / <code>pointerup</code> with <code>setPointerCapture</code> on <code>scrollEl</code>/<code>fwdLine</code>, compute base coordinate cleanly across rows, and apply lightweight <code>.is-selected</code> highlight updates without tearing down active DOM nodes mid-drag (<code>requestAnimationFrame</code> coalesced).</li>
+<li><strong>Feature-to-Feature &amp; Primer-to-Primer Selection:</strong>
+<ul>
+<li>Mousedown on feature $A$ and dragging to feature $B$ selects the spanned genomic union <code>[min(A.start, B.start), max(A.end, B.end))</code> (respecting shortest/oriented circular wrap across origin!).</li>
+<li>Mousedown/dragging or clicking forward primer $P_+$ and reverse primer $P_-$ sets BOTH <code>selectedPrimers</code> AND selects the oriented PCR amplicon <code>[P_+.start, P_-.end)</code> cleanly.</li>
+</ul>
+</li>
+<li><strong>Universal <code>Click</code> + <code>Shift+Click</code>:</strong> Clicking anchor point/feature/primer $A$, then <code>Shift+Click</code> on point/feature/primer $B$ extends <code>selection</code> from <code>anchor -&gt; B</code> consistently across <strong>Map</strong>, <strong>Linear</strong>, and <strong>Sequence</strong> viewers. Move Circular Map manual ring rotation cleanly to <code>Alt+Drag</code> (or toolbar rotation knob), freeing <code>Shift+Click</code> for biology selection!</li>
+</ul>
+</li>
+<li><strong><code>Map -&gt; Sequence</code> Auto-Scroll &amp; Live Selection Mini-HUD (<code>dock_workspace.ts</code>, <code>sequence_editor.ts</code>, <code>fred_dock.ts</code>):</strong>
+<ul>
+<li>Track exact cumulative per-row Y offsets (<code>rowOffsets[]</code>) in <code>SequenceEditorViewer</code> (fixing <code>estFeatureLanes = 1</code> drift when <code>packFeatureLanes</code> stacks 2–3 lanes). When <code>SequenceEditorViewer</code> mounts or handles <code>Jump to Selection</code> / <code>Jump to Cut</code>, automatically scroll to <code>state.selection[0]</code> centered comfortably in the viewport.</li>
+<li>Add a <strong>Live Selection Mini-HUD</strong> in the workbench sub-status bar showing active selection <code>start..end</code>, <code>length bp</code> (<code>length/3 aa</code> if divisible by 3 or inside CDS), <code>GC%</code>, and SantaLucia <code>Tm °C</code> (for <code>12–60 bp</code> primer-length spans) plus 1-click <code>+ Primer</code>, <code>PCR</code>, <code>BLAST</code>, and <code>Ask Fred</code> buttons.</li>
+<li>Enrich <code>WorkspaceContext</code> (<code>store.toWorkspaceContext()</code> -&gt; <code>fred.py:WorkspaceContext</code>) with <code>selection_strand</code>, structured <code>selection_summary</code> (<code>1-based coords</code>, <code>length_bp</code>, <code>gc_pct</code>, <code>dna_preview</code> capped <code>&lt;= 250 bp</code>, <code>overlapping_features</code>), and resolved <code>selected_primer_details</code>, and display a dismissible <code>&quot;Active Selection: 1,241..1,285 (45 bp)&quot;</code> context pill above Fred's input box.</li>
+</ul>
+</li>
+<li><strong>Responsive <code>&quot;Auto Fit (10 bp)&quot;</code> Sequence Wrapping (<code>sequence_editor.ts</code>, <code>store.ts</code>, <code>ui_settings.toml</code>):</strong>
+<ul>
+<li>Add <code>basesPerRowMode: &quot;auto_fit_10&quot; | &quot;fixed&quot;</code> and change default <code>bases_per_row</code> wrapping to <code>&quot;auto_fit_10&quot;</code>: <code>ResizeObserver</code> on <code>.nkl-seq-scroll</code> measures content width minus gutter/padding, divides by monospace glyph width (<code>charWidthPx</code>), and snaps down cleanly to <code>Math.max(20, Math.floor(cols / 10) * 10)</code> (e.g. <code>50</code>, <code>70</code>, <code>90</code>, <code>110</code>, <code>130 bp/row</code> — fitting left-to-right cleanly in 10-bp columns!), while keeping <code>60 / 80 / 100 / 120</code> manual overrides in the dropdown.</li>
+</ul>
+</li>
+<li><strong>Interactive Restriction Enzyme Track Directly Above Cut Sequence &amp; Expanded Context Menus (<code>sequence_editor.ts</code>, <code>context_menu.ts</code>):</strong>
+<ul>
+<li>Replace the static plain-text <code>✂</code> line with an interactive DOM lane directly above the <code>5'</code> sequence line: each enzyme badge sits horizontally aligned over <code>[site_start, site_end)</code>, draws staggered top (<code>5' ▼</code>) and bottom (<code>3' ▲</code>) cleavage ticks accurately over the sequence bases, and highlights/arms on click — selecting the <strong>exact recognition motif <code>[site_start, site_end)</code></strong> (fixing the <code>cut_bp</code> bug!).</li>
+<li>Right-clicking an enzyme pill on Map or Sequence opens the <code>enzyme</code> context menu (<code>Select Recognition Site</code>, <code>Arm 2-Click Digest</code>, <code>Find Compatible-End Enzymes</code>, <code>Use in Diagnostic Digest</code>, <code>Lookup in enzyme_info</code>, <code>Silently Mutate Out (SDM)</code>).</li>
+<li>Fix all 3 context-menu bugs (<code>translate_region</code> <code>.protein</code>, <code>&quot;primers&quot;</code> pane ID, <code>tool_id</code> check on <code>digest</code>) and add workflow actions across <code>sequence</code>, <code>feature</code>, <code>primer</code>, <code>enzyme</code>, <code>gel_band</code>, and <code>construct_tab</code>: <code>PCR Amplify Selection</code>, <code>Design Overlapping Primer</code>, <code>Start Gibson / SOE-PCR Wizard</code>, <code>Start Entry-Vector Check</code>, <code>BLAST Selection (Local / NCBI)</code>, <code>Align Read / .ab1 Trace</code>, <code>Convert Strand / Silent Mutate</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="7-pillar-5-fred-architecture-progressive-disclosure-skills-calibrated-guards-qwen-profiles">7. Pillar 5 — Fred Architecture: Progressive-Disclosure Skills, Calibrated Guards &amp; Qwen Profiles<a class="header-anchor" href="#7-pillar-5-fred-architecture-progressive-disclosure-skills-calibrated-guards-qwen-profiles" aria-hidden="true">#</a></h2>
+<h3 id="71-modular-fred-skills-configsskillsskillmd-loadskill-tool">7.1 Modular Fred Skills (<code>configs/skills/*/SKILL.md</code> + <code>load_skill</code> Tool)<a class="header-anchor" href="#71-modular-fred-skills-configsskillsskillmd-loadskill-tool" aria-hidden="true">#</a></h3>
+<ul>
+<li>Keep <a href="../../configs/prompts/fred_system.html">configs/prompts/fred_system.md</a> lean (<code>&lt; 1,200</code> tokens): tool routing summary + injected Skills index <code>(name, 1-line description)</code>.</li>
+<li>Add 8 curated Markdown skills under <code>configs/skills/&lt;skill_id&gt;/SKILL.md</code> (with mandatory attribution banner &amp; <code>.html</code> companions) + built-in <code>load_skill(skill_id)</code> tool (and optional intent pre-hint):
+<ol>
+<li><code>soe_and_gibson_design</code> — 2–8 fragment SOE-PCR &amp; Gibson assembly playbook (hairpins, linkers, extension temperatures).</li>
+<li><code>multistage_cloning</code> — Direct vs Entry-Vector cost/oligo threshold decision rules (<code>&gt;60 nt</code> or <code>&gt;=3</code> variants -&gt; <code>cloning_strategy</code>).</li>
+<li><code>restriction_end_hacks</code> — Compatible-end pairs (<code>BamHI</code>+<code>BglII</code>), <code>DpnI</code>, rSAP/T4 PNK phosphorylation rules, and 5'-flanking cleavage clamps (<code>enzyme_info</code>).</li>
+<li><code>diagnostic_digest_and_controls</code> — Choosing separating diagnostic enzymes and mandatory bench controls (<code>Uncut</code>, <code>Parental (-)</code>, <code>Wrong-Orientation</code>, <code>NTC</code>).</li>
+<li><code>wetlab_protocol_writer</code> — Writing quantitative cycling tables (<code>Ta °C</code>, stock <code>µL</code> mixes, gel %, controls) grounded strictly in <code>seq_inspect(action=&quot;export_protocol&quot;)</code>.</li>
+<li><code>homolog_blast_to_clone</code> — End-to-end genome mining (<code>ncbi</code> <code>esearch</code>/locus or <code>local_blast</code> -&gt; extract CDS -&gt; <code>align</code> -&gt; design primers with clamps -&gt; assemble).</li>
+<li><code>sanger_and_nanopore_qc</code> — Diagnosing <code>.ab1</code> mixed peaks, frameshifts, coverage holes, and rotated Plasmidsaurus Nanopore consensus diffs.</li>
+<li><code>primer_qc_and_mutagenesis</code> — Q5 back-to-back vs QuikChange SDM, silent diagnostic watermarks, and off-target / 3' ΔG screening.</li>
+</ol>
+</li>
+</ul>
+<h3 id="72-calibrated-guards-anti-stall-architecture-agentguardspy-agentfredpy">7.2 Calibrated Guards &amp; Anti-Stall Architecture (<code>agent/guards.py</code> &amp; <code>agent/fred.py</code>)<a class="header-anchor" href="#72-calibrated-guards-anti-stall-architecture-agentguardspy-agentfredpy" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Replace Global 24-Char Trigger with Sliding-Window Loop Guard:</strong>
+<ul>
+<li><code>ReasoningLoopGuard</code>: Keep a <code>3,000</code>-char rolling window, raise default n-gram size to <code>ngram_len = 48</code>, require <code>max_repeats = 4</code> <em>within that local window</em> (eliminating long-trace false positives!), and add <strong>consecutive-sentence / clause Jaccard similarity (<code>&gt;= 0.85</code> across 3 consecutive turns/sentences)</strong> so paraphrased model loops (e.g. <code>&quot;Wait, let me re-check X... Wait, I should re-verify X...&quot;</code>) are caught cleanly even when exact characters vary!</li>
+<li>Apply the calibrated loop guard consistently to <strong>three</strong> currently unguarded streams: (1) <code>&lt;think&gt;</code> / <code>reasoning_delta</code>, (2) visible <code>ThinkingDeltaEvent</code> assistant prose, and (3) the final <code>fred.synthesis</code> pass!</li>
+</ul>
+</li>
+<li><strong>Add <code>ToolCycleGuard</code> &amp; Stream Stall Timeout:</strong>
+<ul>
+<li>Tracks normalized <code>(tool_id, canonical_args)</code> across steps inside a turn: after 2 identical non-error calls OR an <code>A -&gt; B -&gt; A -&gt; B</code> 2-step oscillation cycle (<code>&gt;= 3</code> repeats), injects a one-shot remediation hint directing Fred to change strategy (<code>read_tool_docs</code>, different arguments, or synthesize); if it still repeats, stops cleanly before hitting <code>max_steps</code>.</li>
+<li>Add per-chunk <code>chunk_stall_timeout_s</code> (configurable in <code>configs/ui_settings.toml</code> <code>[fred_guards]</code>, default <code>45.0s</code>) on <code>__anext__()</code> so hung inference servers abort cleanly with user-visible recovery rather than hanging indefinitely.</li>
+</ul>
+</li>
+</ul>
+<h3 id="73-tuned-qwen-sampling-presets-llmprofile-configsllmprofilestoml">7.3 Tuned Qwen Sampling Presets (<code>LLMProfile</code> + <code>configs/llm_profiles.toml</code>)<a class="header-anchor" href="#73-tuned-qwen-sampling-presets-llmprofile-configsllmprofilestoml" aria-hidden="true">#</a></h3>
+<ul>
+<li>Extend <code>LLMProfile</code> (<code>agent/fred.py:52-64</code>) with <code>top_p: float | None = None</code>, <code>presence_penalty: float | None = None</code>, <code>frequency_penalty: float | None = None</code>, <code>seed: int | None = None</code>, <code>synthesis_enable_thinking: bool | None = None</code>, and <code>extra_body: dict[str, Any] = Field(default_factory=dict)</code> (forwarded selectively via <code>extra_body</code> to OpenAI-compatible vLLM/SGLang endpoints for <code>top_k</code>, <code>min_p</code>, <code>repetition_penalty</code>, and <code>chat_template_kwargs</code>, while keeping standard <code>openai</code> / <code>gemini</code> / <code>openrouter</code> requests clean).</li>
+<li>Update <code>configs/llm_profiles.toml</code> examples:
+<ul>
+<li><code>local_openai_compat</code> (<code>Qwen/Qwen3.6-35B-A3B-FP8</code>): <code>temperature = 0.6</code>, <code>top_p = 0.95</code>, <code>presence_penalty = 0.0</code>, <code>extra_body = { top_k = 20, min_p = 0.0, repetition_penalty = 1.0 }</code>.</li>
+<li><code>scicore_openai_compat</code> (<code>Qwen3.8-Flash-Next-FP8</code>): <code>temperature = 0.6</code>, <code>top_p = 0.95</code>, <code>presence_penalty = 0.0</code>, <code>extra_body = { top_k = 20, min_p = 0.0, repetition_penalty = 1.0 }</code>.</li>
+<li>Add documented example profile <code>local_qwen_fast_tools</code>: <code>temperature = 0.2</code>, <code>top_p = 0.85</code>, <code>presence_penalty = 0.0</code>, <code>extra_body = { top_k = 20, chat_template_kwargs = { enable_thinking = false } }</code> for ultra-fast deterministic tool calls without thinking overhead.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="8-pillar-6-external-cli-agents-opencode-agy-mcp-attachment-streaming-auth-doctor">8. Pillar 6 — External CLI Agents (<code>opencode</code> &amp; <code>agy</code> MCP Attachment, Streaming &amp; Auth Doctor)<a class="header-anchor" href="#8-pillar-6-external-cli-agents-opencode-agy-mcp-attachment-streaming-auth-doctor" aria-hidden="true">#</a></h2>
+<h3 id="81-opencode-live-tool-attachment-clean-formatting">8.1 <code>opencode</code> Live Tool Attachment &amp; Clean Formatting<a class="header-anchor" href="#81-opencode-live-tool-attachment-clean-formatting" aria-hidden="true">#</a></h3>
+<ol>
+<li><strong>Spec-Compliant Streamable HTTP <code>/mcp</code> (<code>daemon/server.py</code>):</strong>
+<ul>
+<li>Return <code>Mcp-Session-Id</code> header on <code>POST /mcp</code> (<code>initialize</code> and subsequent calls) and update <code>GET /mcp</code> to honor <code>Accept: text/event-stream</code> with an open SSE heartbeat stream (or return <code>405 Method Not Allowed</code> with <code>Allow: POST</code> when non-SSE JSON probe is not expected by modern OpenCode 1.x/2.x clients), plus accept both <code>/mcp</code> and <code>/mcp/</code>.</li>
+<li><strong>Stdio Bridge Option:</strong> Allow <code>OPENCODE_CONFIG_CONTENT</code> / <code>opencode</code> to alternatively attach via <code>type: &quot;local&quot;</code> running <code>.pixi/envs/default/bin/nkl mcp --attach-ui --workspace &lt;ws&gt;</code> if HTTP transport is restricted in a given environment.</li>
+</ul>
+</li>
+<li><strong>Named-Agent MCP Permissions (<code>agents/runner.py:build_opencode_config_content</code>):</strong>
+<ul>
+<li>Emit both MCP server keys compatible with OpenCode (<code>mcp.nuklain</code> with <code>&quot;type&quot;: &quot;remote&quot;</code> + <code>&quot;timeout&quot;: 15000</code>), top-level <code>&quot;permission&quot;: {&quot;nuklain*&quot;: &quot;allow&quot;}</code>, <strong>and</strong> <code>&quot;agent&quot;: {agent_arg: {&quot;permission&quot;: {&quot;nuklain*&quot;: &quot;allow&quot;}, &quot;tools&quot;: {&quot;nuklain*&quot;: true}}}</code> so subagents like <code>opencode-local</code> and <code>opencode-scicore</code> inherit NuklAIn MCP tools even when custom agent <code>.md</code> definitions restrict default tools!</li>
+<li>Also auto-generate a scoped workspace system addendum pointing the subagent explicitly to <code>nuklain_seq_inspect</code>, <code>nuklain_enzyme_info</code>, <code>nuklain_ui_control</code>, etc.</li>
+</ul>
+</li>
+<li><strong>Clean Event Parsing (<code>agents/runner.py</code> + <code>nkl-opencode-bwrap.sh</code>):</strong>
+<ul>
+<li>Append <code>--format json</code> to <code>opencode run</code> when streaming back to Fred; parse OpenCode NDJSON events (<code>tool_use</code>, <code>tool_result</code>, <code>text</code>, <code>reasoning</code>, <code>error</code>) cleanly into <code>ToolCallStartedEvent</code>, <code>ToolCallFinishedEvent</code>, <code>ReasoningDeltaEvent</code>, and clean <code>ThinkingDeltaEvent</code> Markdown (stripping raw ANSI escape codes and box-drawing TUI borders!).</li>
+</ul>
+</li>
+</ol>
+<h3 id="82-agy-auth-wizard-credential-forwarding-mcp-path-fix-streaming">8.2 <code>agy</code> Auth Wizard / Credential Forwarding, MCP Path Fix &amp; Streaming<a class="header-anchor" href="#82-agy-auth-wizard-credential-forwarding-mcp-path-fix-streaming" aria-hidden="true">#</a></h3>
+<ol>
+<li><strong>Fix <code>mcp_config.json</code> Destination (<code>scripts/agents/nkl-agy-bwrap.sh</code>):</strong>
+<ul>
+<li>Merge active NuklAIn <code>/mcp</code> entry into <strong><code>${SANDBOX_HOME}/.gemini/config/mcp_config.json</code></strong> (and keep workspace <code>.agents/mcp_config.json</code> synced), preserving existing user servers inside the sandbox tmpfs without mutating host <code>~/.gemini/config/mcp_config.json</code>! Notice Antigravity CLI docs specify <code>&quot;url&quot;</code> (Streamable HTTP) and <code>&quot;headers&quot;: {&quot;Authorization&quot;: &quot;Bearer ...&quot;}</code> without putting tokens only in URL query strings.</li>
+</ul>
+</li>
+<li><strong>Credential &amp; Auth Handling in Bwrap:</strong>
+<ul>
+<li>When <code>sandbox = &quot;bwrap&quot;</code>, forward <code>DBUS_SESSION_BUS_ADDRESS</code> + bind <code>/run/user/$(id -u)/bus</code> (or <code>/run/user/$UID/keyring</code>) when present and <code>allow_dbus_keyring = true</code> (or copy host <code>.gemini/antigravity-cli</code> auth state into a writable sandbox tmpfs overlay rather than read-only bind so OAuth token refresh doesn't fail with <code>EROFS</code>!), <strong>AND</strong> forward <code>GEMINI_API_KEY</code> cleanly when configured for headless API-key mode!</li>
+<li>Use <code>--output-format stream-json</code> inside <code>nkl-agy-bwrap.sh</code> and parse Antigravity CLI NDJSON events into NuklAIn tool cards and Markdown inside <code>FredAgent.stream_turn</code>.</li>
+<li>Set a clear non-hanging auth timeout/detector: if <code>agy</code> outputs an interactive login prompt (<code>&quot;Please login&quot;</code> / <code>&quot;Visit https://&quot;</code> / non-TTY OAuth prompt), terminate immediately with a structured <code>AgentAuthRequired</code> message rather than waiting 180s for timeout!</li>
+</ul>
+</li>
+<li><strong><code>nkl agent doctor</code> &amp; UI &quot;Agent Auth &amp; Connection Setup&quot; Modal:</strong>
+<ul>
+<li>Add <code>nkl agent doctor [name] --json</code> + <code>POST /api/agents/{name}/doctor</code> endpoint checking: (1) binary path resolved, (2) credentials present (OAuth files / D-Bus keyring reachability / <code>LLM_PLATFORM_API_KEY</code> / <code>GEMINI_API_KEY</code>), (3) dry-run <code>bwrap</code> check, and (4) live <code>/mcp</code> handshake.</li>
+<li>Surface a <strong>&quot;Connection / Login Setup&quot;</strong> wizard modal in Fred's Dock whenever <code>agy-flash</code> / <code>agy-pro</code> / <code>opencode-*</code> isn't ready: gives exact copy-paste host terminal setup commands (<code>agy</code> login or <code>GEMINI_API_KEY</code> / <code>~/.opencode-secrets</code> / Linux credential staging steps), explains why interactive login cannot run inside headless bwrap, and offers a 1-click <strong>&quot;Re-check Agent&quot;</strong> probe.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="9-comprehensive-multi-layer-verification-test-matrix-knowing-things-work">9. Comprehensive Multi-Layer Verification &amp; Test Matrix (&quot;Knowing Things Work&quot;)<a class="header-anchor" href="#9-comprehensive-multi-layer-verification-test-matrix-knowing-things-work" aria-hidden="true">#</a></h2>
+<p>Every Wave 6 capability requires automated, deterministic verification beyond static lint:</p>
+<h3 id="91-cloning-physics-enzyme-rebase-pcr-tmta-primer-v2-soe-pcr-protocols">9.1 Cloning Physics, Enzyme REBASE, PCR <code>Tm</code>/<code>Ta</code>, Primer v2, SOE-PCR &amp; Protocols<a class="header-anchor" href="#91-cloning-physics-enzyme-rebase-pcr-tmta-primer-v2-soe-pcr-protocols" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>tests/unit/test_wave6_enzymes_pcr_primers.py</code>:
+<ul>
+<li><strong><code>enzyme_info</code> &amp; REBASE truth:</strong> Verify <code>EcoRI</code>, <code>BamHI</code>, <code>BglII</code>, <code>NdeI</code>, <code>NotI</code>, <code>BsaI</code>, <code>BsmBI</code>, <code>SmaI</code> match <code>Bio.Restriction</code> canonical recognition sites, cut offsets, <code>min_5prime_flank_bp</code>, compatible overhangs (<code>BamHI</code> &lt;-&gt; <code>BglII</code>), and non-cutters on a test plasmid. Verify Fred prompt integration never allows enzyme guesses without calling <code>enzyme_info</code>/<code>digest</code>.</li>
+<li><strong>PCR <code>Tm</code>/<code>Ta</code> &amp; 5'-OH physics:</strong> Verify Q5 vs Phusion vs Taq <code>recommended_ta_c</code> calculations, <code>−0.6 °C / % DMSO</code> shift, <code>tm_tolerance_c</code> warning when user sets mismatched <code>annealing_temp_c</code>, and that unmodified <code>pcr</code> products carry <code>phosphorylated=False</code> (failing vector ligation with rSAP vector until T4 PNK or RE cleavage).</li>
+<li><strong>Cleavage near linear ends:</strong> Assert <code>digest</code> warns on an unpadded terminal <code>NdeI</code> (<code>pos=0</code>) site and passes after <code>primer_design</code> prepends <code>recommended_clamp_seq</code>.</li>
+<li><strong>Primer Design v2:</strong> Construct a plasmid containing a homologous repeat near <code>target_start</code> -&gt; verify <code>primer_design</code> v2 (<code>nuklain_thal</code> and <code>primer3_core</code>) rejects off-target candidates, rejects 3' tail snapback hairpins (<code>hairpin_tm &gt; max_hairpin_tm</code>), enforces <code>end_stability_dg</code> bounds, and detects cross-dimers in <code>mode=&quot;check_pool&quot;</code>.</li>
+<li><strong>SOE-PCR (2, 4, 8 fragments) &amp; Silent Sites:</strong> Assemble 2-fragment, 4-fragment, and 8-fragment SOE-PCR constructs (with <code>configs/features/linkers_tags.toml</code> <code>(GGGGS)3</code> linker), verify exact reading-frame preservation, multi-parent <code>HistoryNode</code> DAG, intermediate + spliced gel bands; test <code>silent_site</code> CDS domestication removing <code>BsaI</code> without changing a single translated amino acid!</li>
+<li><strong>Diagnostic Digest &amp; Quantitative Protocols:</strong> Rank diagnostic enzymes distinguishing Positive vs Empty/Parental vs Wrong-Orientation isomers (<code>min spacing &gt;= 1.25x</code>), verify <code>export_protocol</code> outputs numeric <code>Ta °C</code>, fragment <code>ng</code> from <code>pmol</code>, actual enzyme <code>opt_temp_c</code> (<code>25 °C</code> <code>SmaI</code>), all excised byproduct bands, NTC + parental controls, and vendor Oligo Order <code>.tsv</code> flagging <code>&gt;60 nt</code> primers.</li>
+</ul>
+</li>
+</ul>
+<h3 id="92-multi-stage-entry-vector-cost-break-even-wizard-docs">9.2 Multi-Stage / Entry-Vector Cost Break-Even, Wizard &amp; Docs<a class="header-anchor" href="#92-multi-stage-entry-vector-cost-break-even-wizard-docs" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>tests/unit/test_wave6_multistage_cloning.py</code>:
+<ul>
+<li>Assert <code>cloning_strategy</code> computes exact total nt, <code>&gt;60 nt</code> synthesis tier jump, and break-even $N^*$ where Direct 1-Stage (<code>85 nt</code> Ultramer tails × $N$ inserts) becomes more expensive than a 2-Stage <code>BsaI</code> Entry Vector (<code>N &lt;= 2</code> prefers Direct; <code>N &gt;= 4</code> prefers 2-Stage Entry Vector).</li>
+<li>Run <code>multistage_entry_vector</code> wizard end-to-end creating Stage 1 Entry Vector + Stage 2 Recombined Construct, verifying full linked pedigree DAG, 2-stage protocol, and <code>docs/multistage_cloning_guide.{md,html}</code> contract checks.</li>
+</ul>
+</li>
+</ul>
+<h3 id="93-classic-sanger-ab1-nanopore-circular-verification-align-tool">9.3 Classic Sanger <code>.ab1</code>, Nanopore Circular Verification &amp; <code>align</code> Tool<a class="header-anchor" href="#93-classic-sanger-ab1-nanopore-circular-verification-align-tool" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>tests/unit/test_wave6_align_sanger_nanopore.py</code>:
+<ul>
+<li><strong>Synthetic binary ABIF <code>.ab1</code> generator fixture:</strong> Construct valid binary ABIF records with permuted <code>FWO_1</code> (<code>&quot;CGAT&quot;</code> vs <code>&quot;GATC&quot;</code>), <code>DATA9–12</code> Gaussian trace peaks, <code>PLOC2</code>, and <code>PCON2</code> Phred profiles; test low-Q end trimming, <strong>mixed/heterozygous secondary peak (<code>30%</code> second channel -&gt; ambiguous call alert; <code>15%</code> noise -&gt; ignored)</strong>, and <code>+1</code>/<code>-1</code> circular alignment across <code>origin = 0</code> discovering SNPs/1-bp indels/frameshifts.</li>
+<li><strong>Whole-plasmid Nanopore:</strong> Permute a 6 kb synthetic plasmid sequence cyclically by <code>+1,847 bp</code>, reverse-complement it, inject 1 SNP + 1 transposon-like 12 bp insertion, export as <code>.fastq</code>, and assert <code>align(mode=&quot;verify_plasmid&quot;)</code> recovers rotation offset <code>1847</code>, <code>-1</code> strand, and both exact mutations on native reference coordinates.</li>
+<li><strong>MSA consensus:</strong> Align 5 orthologous variants with gaps and assert conserved consensus and pairwise identity matrix.</li>
+</ul>
+</li>
+</ul>
+<h3 id="94-combined-bio-connectors-offline-vectors-addgene-ncbi-searchlocus-ensembl-local-blast">9.4 Combined Bio-Connectors (Offline Vectors, Addgene, NCBI Search/Locus, Ensembl &amp; Local BLAST)<a class="header-anchor" href="#94-combined-bio-connectors-offline-vectors-addgene-ncbi-searchlocus-ensembl-local-blast" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>tests/unit/test_wave6_connectors.py</code>:
+<ul>
+<li>Query <code>configs/vectors/</code> (~36 standard plasmids) by resistance, origin, and promoter and open into <code>SequenceRecord</code> with intact features.</li>
+<li>Mock <code>httpx.MockTransport</code> fixtures testing <code>addgene</code> (with and without <code>ADDGENE_API_KEY</code>), <code>ncbi</code> (<code>esearch</code> + <code>esummary</code> + <code>seq_start..seq_stop</code> locus extraction preserving offset features), <code>ensembl</code> gene/sequence/annotation fetch, and offline <code>&lt;1 s</code> <code>local_blast</code> finding a homologous protein ortholog (<code>tblastn</code>) inside a 200 kb multi-contig bacterial chromosome fixture and chaining directly to <code>primer_design</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="95-fred-skills-calibrated-guards-qwen-profiles-opencodeagy-harness">9.5 Fred Skills, Calibrated Guards, Qwen Profiles &amp; <code>opencode</code>/<code>agy</code> Harness<a class="header-anchor" href="#95-fred-skills-calibrated-guards-qwen-profiles-opencodeagy-harness" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>tests/unit/test_wave6_fred_guards_skills_agents.py</code>:
+<ul>
+<li><strong>Guard Calibration Matrix:</strong> Replay 10 benign <code>25,000</code>-char complex cloning <code>&lt;think&gt;</code> traces containing valid plasmid/enzyme repetition -&gt; assert <strong><code>0</code> false-positive loop breaks</strong>; replay <code>&lt;think&gt;</code> repetition, visible prose repetition, <code>synthesis</code> repetition, <code>A &lt;-&gt; B</code> oscillating tool cycles, and stalled async stream iterators -&gt; assert <strong><code>100%</code> catch within configured window</strong>.</li>
+<li><strong>Qwen Sampling Params &amp; <code>load_skill</code>:</strong> Inspect mocked <code>AsyncOpenAI</code> request kwargs confirming <code>temperature=0.6</code>, <code>top_p=0.95</code>, <code>presence_penalty=0.0</code>, and <code>extra_body={&quot;top_k&quot;: 20, ...}</code> on Qwen profiles; verify compact base prompt stays small while <code>load_skill(&quot;multistage_cloning&quot;)</code> hydrates detailed skill guidance on demand.</li>
+<li><strong>Live <code>/mcp</code> + <code>opencode</code> / <code>agy</code> Runner:</strong> Assert <code>GET /mcp</code> SSE/<code>405</code> + <code>Mcp-Session-Id</code>, <code>build_opencode_config_content</code> sets named-agent <code>permission</code> + <code>tools</code>, NDJSON parsers extract clean Markdown &amp; tool cards from <code>opencode --format json</code> and <code>agy --output-format stream-json</code>, auth prompt early-abort works in <code>&lt; 1 s</code>, and <code>nkl agent doctor --json</code> diagnoses missing vs ready setups accurately.</li>
+</ul>
+</li>
+</ul>
+<h3 id="96-ui-contrast-wcag-gate-selection-gestures-b16b22-e2e-workflows">9.6 UI Contrast WCAG Gate, Selection Gestures &amp; <code>B16</code>–<code>B22</code> E2E Workflows<a class="header-anchor" href="#96-ui-contrast-wcag-gate-selection-gestures-b16b22-e2e-workflows" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Node UI Unit Tests (<code>packages/ui/tests/ui_wave6_*.test.ts</code>):</strong>
+<ul>
+<li><code>pickContrastingTextColor</code> WCAG <code>&gt;= 4.5:1</code> ratio across <code>#ffffff</code>, <code>#ffff00</code>, <code>#ccffcc</code>, <code>#0f172a</code>, <code>#0284c7</code>, <code>#e11d48</code>.</li>
+<li>Feature-to-Feature drag, Primer-to-Primer amplicon selection, <code>Click</code> + <code>Shift+Click</code> across Map/Linear/Sequence (<code>Alt+Drag</code> rotation), pointer drag without DOM tear-down loss, <code>Map -&gt; Sequence</code> auto-scroll offset math with multi-lane features, <code>&quot;Auto Fit (10 bp)&quot;</code> responsive resize math, enzyme <code>[site_start, site_end)</code> click selection, live selection Mini-HUD (<code>Tm</code>/<code>GC%</code>), Fred <code>SelectionContext</code> enrichment, and 4-color ABIF chromatogram strip canvas rendering.</li>
+</ul>
+</li>
+<li><strong>Upgraded <code>nkl ui audit</code> (<code>scripts/ui_visual_cycle.py</code>):</strong>
+<ul>
+<li>Load a construct containing <code>#ffffff</code> and <code>#ffff00</code> SnapGene features and assert every rendered feature label pill/arc &amp; sequence badge passes computed foreground/background contrast <code>&gt;= 4.5:1</code> (<code>white-on-white == 0</code>) alongside zero clipped/offscreen controls at <code>1024x768</code>, <code>1280x720</code>, and <code>1920x1080</code>.</li>
+</ul>
+</li>
+<li><strong>7 New End-to-End Biologist Workflows (<code>tests/e2e/test_wave6_workflows_b16_b22.py</code>):</strong>
+<ul>
+<li><strong><code>B16</code></strong>: 4-fragment SOE-PCR with <code>(GGGGS)3</code> linker -&gt; Stage 1 &amp; Stage 2 simulation -&gt; quantitative protocol + Microsynth oligo order TSV export.</li>
+<li><strong><code>B17</code></strong>: 5-fragment Gibson vs 2-Stage Type IIS Entry Vector (<code>cloning_strategy</code>) -&gt; execute <code>multistage_entry_vector</code> for 5 variants -&gt; verify linked pedigree &amp; oligo cost savings.</li>
+<li><strong><code>B18</code></strong>: <code>local_blast</code> bacterial homolog hunt -&gt; extract ±500 bp locus -&gt; silent CDS internal <code>BsaI</code> domestication -&gt; Q5 PCR (<code>Ta</code> with 3% DMSO, <code>phosphorylate_primers=False</code>) -&gt; directional digest with 5' leader clamps -&gt; <code>suggest_diagnostic</code> gel with <code>Uncut</code>, <code>Parental (-)</code>, <code>Wrong-Orientation (-)</code>, and <code>Positive (+)</code> lanes.</li>
+<li><strong><code>B19</code></strong>: Classic <code>.ab1</code> forward/reverse trace verification flagging a synthetic 30% mixed-colony peak + circularly permuted Nanopore <code>.fastq</code> plasmid QC catching 1 SNP + 1 indel.</li>
+<li><strong><code>B20</code></strong>: Full UI workbench flow (render plasmid with <code>#ffffff</code> SnapGene features -&gt; verify contrast -&gt; Feature-&gt;Feature &amp; <code>Shift+Click</code> selection -&gt; switch to <code>Sequence</code> verifying auto-scroll &amp; <code>Auto Fit 10 bp</code> wrap -&gt; click interactive enzyme lane selecting motif -&gt; simulate PCR via <code>PrimerPcrBar</code> <code>Ta</code> setting -&gt; inspect Chromatogram strip).</li>
+<li><strong><code>B21</code></strong>: Mocked Qwen Fred turn with active dragged selection -&gt; verifies <code>SelectionContext</code> arrives -&gt; loads skill via <code>load_skill</code> -&gt; survives benign long thinking trace without false positive -&gt; trips cleanly on <code>A &lt;-&gt; B</code> tool cycle -&gt; sends expected <code>extra_body</code> params.</li>
+<li><strong><code>B22</code></strong>: Full daemon <code>/mcp</code> Streamable HTTP + mock <code>opencode</code> (<code>--format json</code>) and <code>agy</code> (<code>--output-format stream-json</code>) subagents inspecting/modifying an active construct live + <code>nkl agent doctor --json</code>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="10-phased-execution-roadmap-tracking-checklist-phase-60-phase-66">10. Phased Execution Roadmap &amp; Tracking Checklist (<code>Phase 6.0</code> – <code>Phase 6.6</code>)<a class="header-anchor" href="#10-phased-execution-roadmap-tracking-checklist-phase-60-phase-66" aria-hidden="true">#</a></h2>
+<h3 id="phase-60-enzyme-registry-linkers-bundled-vectors-core-schemas-foundation">Phase 6.0 — Enzyme Registry, Linkers, Bundled Vectors &amp; Core Schemas (<code>foundation</code>)<a class="header-anchor" href="#phase-60-enzyme-registry-linkers-bundled-vectors-core-schemas-foundation" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Merge <code>Bio.Restriction.CommOnly</code> (~600+ REBASE commercial enzymes) + <code>configs/enzymes/rebase_commercial.toml</code> metadata (<code>min_5prime_flank_bp</code>, <code>recommended_clamp_seq</code>, buffer %, compatibility, heat inactivation).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Build <code>enzyme_info</code> 5-file tool (<code>packages/core/src/nuklain/tools/enzyme_info/</code>) + <code>GET /api/enzymes</code> daemon endpoint.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Create <code>configs/features/linkers_tags.toml</code> curated fusion linkers/tags + E. coli/universal codon usage table.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Curate ~36 standard permissive plasmids under <code>configs/vectors/</code> (<code>vectors_index.toml</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Extend <code>LLMProfile</code>, <code>WorkspaceContext</code> (<code>selection_strand</code>, <code>selection_summary</code>, <code>selected_primer_details</code>), and <code>pcr/schema.py</code> (<code>Tm</code>/<code>Ta</code>/ion/DMSO/5'-P/thermocycler settings) + regenerate <code>packages/ui/src/generated/schemas.ts</code>.</li>
+</ul>
+<h3 id="phase-61-wet-lab-cloning-engine-pcr-tmta-primer-v2-silent-site-engineering-cloning-core">Phase 6.1 — Wet-Lab Cloning Engine, PCR <code>Tm</code>/<code>Ta</code>, Primer v2 &amp; Silent Site Engineering (<code>cloning-core</code>)<a class="header-anchor" href="#phase-61-wet-lab-cloning-engine-pcr-tmta-primer-v2-silent-site-engineering-cloning-core" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Upgrade <code>polymerases.toml</code> (<code>ta_rule</code>, cycling temps) &amp; <code>pcr/tool.py</code> (<code>recommended_ta_c</code>, <code>thermocycler_program</code>, 5'-OH <code>__nkl_left_end</code>/<code>__nkl_right_end</code> attachment).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Upgrade <code>digest</code> (<code>min_5prime_flank_bp</code> warnings, <code>suggest_diagnostic</code> multi-control ranker) &amp; <code>ligation</code> (5'-OH vs rSAP rejection hints, compatible-end hybrid scars).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Upgrade <code>primer_design</code> to v2 (template-wide off-target screening during selection, <code>end_stability_dg</code> + chimeric 3' snapback checks, <code>&quot;nuklain_thal&quot; | &quot;primer3_core&quot;</code>, <code>check_pool</code>, auto 5' RE leader clamps).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Build <code>soe_pcr</code> 5-file tool + <code>configs/wizards/soe_pcr/</code> wizard (2–8 fragments, Stage 1/2 simulation, linker support, multi-parent DAG).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Upgrade <code>gibson</code> (<code>2–8</code> part wizard UI, chewed-back ssDNA 50 °C hairpin check, internal repeat screen).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Implement <code>seq_edit(operation=&quot;silent_site&quot;)</code> CDS domestication &amp; SDM restriction watermarking + vendor Oligo Order Sheet exporter (<code>.tsv</code>/<code>.csv</code> + <code>&gt;60 nt</code> alert).</li>
+</ul>
+<h3 id="phase-62-multi-stage-entry-vector-intelligence-quantitative-bench-protocols-strategy-protocols">Phase 6.2 — Multi-Stage Entry-Vector Intelligence &amp; Quantitative Bench Protocols (<code>strategy-protocols</code>)<a class="header-anchor" href="#phase-62-multi-stage-entry-vector-intelligence-quantitative-bench-protocols-strategy-protocols" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Build <code>cloning_strategy</code> 5-file tool (<code>packages/core/src/nuklain/tools/cloning_strategy/</code> · Direct vs 2-Stage Entry Vector vs Hierarchical cost/tier/risk optimizer + $N^*$ break-even).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Build <code>configs/wizards/multistage_entry_vector/</code> 4-step UI/CLI wizard (<code>Stage 1 Entry Vector</code> + <code>Stage 2 Recombined Construct</code> + live variant cost table).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Upgrade <code>history/protocol.py</code> (polymerase-calculated <code>Ta °C</code>, enzyme <code>opt_temp_c</code>, <code>DpnI</code>, <code>pmol -&gt; ng -&gt; µL</code> pipetting tables, excised digest bands, agarose %/ladder, mandatory NTC/parental/uncut controls).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Author &amp; render <code>docs/multistage_cloning_guide.{md,html}</code> plus full tool &amp; wizard <code>README.{md,html}</code> docs.</li>
+</ul>
+<h3 id="phase-63-alignment-align-classic-sanger-ab1-nanopore-qc-combined-connectors-align-connectors">Phase 6.3 — Alignment (<code>align</code>), Classic Sanger <code>.ab1</code>, Nanopore QC &amp; Combined Connectors (<code>align-connectors</code>)<a class="header-anchor" href="#phase-63-alignment-align-classic-sanger-ab1-nanopore-qc-combined-connectors-align-connectors" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Implement <code>packages/core/src/nuklain/io/abif.py</code> (<code>FWO_1</code> 4-channel trace mapping, Phred trim, <code>&gt;=25%</code> double-peak detector) and register <code>.ab1</code>/<code>.abi</code>/<code>.scf</code>/<code>.fastq</code> in <code>io/dispatch.py</code> &amp; <code>/api/sequences/open</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Build <code>align</code> 5-file tool (<code>packages/core/src/nuklain/tools/align/</code> · <code>pairwise</code> circular/strand-aware, <code>msa</code> 2–50 sequences, <code>verify_plasmid</code> Sanger contig + rotated Nanopore QC).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Upgrade <code>connectors</code> (<code>vector_library</code>, <code>addgene</code> public + <code>ADDGENE_API_KEY</code>, <code>ncbi</code> <code>esearch</code>/<code>esummary</code>/sub-locus <code>efetch</code>, <code>ensembl</code> REST, and <code>&lt;1 s</code> offline <code>local_blast</code> alongside <code>ncbi_blast</code>).</li>
+</ul>
+<h3 id="phase-64-fred-skills-calibrated-guards-qwen-profiles-opencodeagy-fixes-agents-fred">Phase 6.4 — Fred Skills, Calibrated Guards, Qwen Profiles &amp; <code>opencode</code>/<code>agy</code> Fixes (<code>agents-fred</code>)<a class="header-anchor" href="#phase-64-fred-skills-calibrated-guards-qwen-profiles-opencodeagy-fixes-agents-fred" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Create 8 <code>configs/skills/*/SKILL.md</code> playbooks + <code>load_skill</code> tool and streamline <code>configs/prompts/fred_system.md</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Calibrate <code>ReasoningLoopGuard</code> (sliding 3k window, 48-char n-gram, consecutive-sentence Jaccard across <code>&lt;think&gt;</code>, prose, and <code>synthesis</code>), add <code>ToolCycleGuard</code> &amp; <code>chunk_stall_timeout_s</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Forward <code>top_p</code>, <code>presence_penalty</code>, <code>frequency_penalty</code>, and <code>extra_body</code> in <code>FredAgent</code> and configure tuned Qwen3.6/3.8 presets in <code>configs/llm_profiles.toml</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Make <code>/mcp</code> MCP <code>2025-03-26</code> Streamable HTTP compliant + fix <code>OPENCODE_CONFIG_CONTENT</code> named-agent <code>permission</code>/<code>tools</code> + parse <code>opencode run --format json</code> NDJSON.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Fix <code>nkl-agy-bwrap.sh</code> <code>~/.gemini/config/mcp_config.json</code> path, D-Bus keyring / writable OAuth staging + <code>GEMINI_API_KEY</code> support, <code>--output-format stream-json</code> parsing, early login prompt detection, <code>nkl agent doctor</code>, and UI &quot;Agent Connection &amp; Login Setup&quot; modal.</li>
+</ul>
+<h3 id="phase-65-workbench-ui-polish-chromatogram-strip-bug-fixes-ui-workbench">Phase 6.5 — Workbench UI Polish, Chromatogram Strip &amp; Bug Fixes (<code>ui-workbench</code>)<a class="header-anchor" href="#phase-65-workbench-ui-polish-chromatogram-strip-bug-fixes-ui-workbench" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Fix map contrast (<code>pickContrastingTextColor</code> WCAG <code>&gt;=4.5:1</code>, pale/white SnapGene feature normalization, curved arc labels, external feature <code>leader</code> callouts, non-overlapping Linear Map enzyme pills).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Implement pointer-capture continuous sequence drag, Feature-to-Feature drag, Primer-to-Primer amplicon selection, universal <code>Click</code> + <code>Shift+Click</code> (<code>Alt+Drag</code> map rotation), Live Selection Mini-HUD (<code>bp</code>, <code>aa</code>, <code>GC%</code>, <code>Tm</code>), and Fred Selection Chip.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Add <code>Map -&gt; Sequence</code> auto-scroll on tab mount &amp; Cut jumps (with cumulative variable lane heights) + <code>&quot;Auto Fit (10 bp)&quot;</code> <code>ResizeObserver</code> wrapping.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Replace ASCII <code>✂</code> track with interactive clickable enzyme badges directly over <code>[site_start, site_end)</code> + staggered <code>5' ▼</code>/<code>3' ▲</code> cut ticks hydrated from <code>/api/enzymes</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Add <code>Polymerase</code> / <code>Ta (°C)</code> / <code>DMSO %</code> controls to <code>PrimerPcrBar</code>, <code>Primers</code> pane, and <code>[pcr]</code> Settings modal; build classic synchronized 4-color <code>TraceAlignmentViewer</code> chromatogram strip; fix <code>context_menu.ts</code> &amp; <code>primer_pcr_bar.ts</code> bugs and expand context actions + <code>build_dist.ts</code>.</li>
+</ul>
+<h3 id="phase-66-verification-gates-visual-wcag-audit-b16b22-e2e-html-docs-sync-qa-e2e">Phase 6.6 — Verification Gates, Visual WCAG Audit, <code>B16</code>–<code>B22</code> E2E &amp; HTML Docs Sync (<code>qa-e2e</code>)<a class="header-anchor" href="#phase-66-verification-gates-visual-wcag-audit-b16b22-e2e-html-docs-sync-qa-e2e" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Implement unit test suites (<code>test_wave6_enzymes_pcr_primers.py</code>, <code>test_wave6_multistage_cloning.py</code>, <code>test_wave6_align_sanger_nanopore.py</code>, <code>test_wave6_connectors.py</code>, <code>test_wave6_fred_guards_skills_agents.py</code>, <code>ui_wave6_*.test.ts</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Upgrade <code>scripts/ui_visual_cycle.py</code> (<code>nkl ui audit</code>) to enforce WCAG <code>&gt;=4.5:1</code> label contrast on <code>#ffffff</code>/<code>#ffff00</code> SnapGene features across 3 viewports.</li>
+<li class="task-item"><input type="checkbox" disabled checked> Implement &amp; pass <code>tests/e2e/test_wave6_workflows_b16_b22.py</code> (<code>B16</code>–<code>B22</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Render all <code>.md</code> -&gt; <code>.html</code> docs via <code>scripts/md_to_html.py</code>, verify <code>md_to_html.py --check</code>, <code>check_attribution_and_docs.py</code>, <code>ruff</code>, <code>mypy --strict</code>, Node UI tests, <code>nkl plugin check --self-test</code>, <code>nkl wizard check</code>, <code>nkl agent doctor</code>, and full <code>pytest -q</code> (zero failures).</li>
+</ul>
+<hr />
+<p><strong>Attribution:</strong> Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler">https://www.biozentrum.unibas.ch/basler</a>)</p>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

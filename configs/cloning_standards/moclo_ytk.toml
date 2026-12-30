@@ -1,0 +1,392 @@
+# MoClo / Yeast Toolkit (YTK) Cloning Standards & Bundled Offline Potapov/Pryor 4-nt / 3-nt Fidelity Data
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+#
+# References:
+#   - Weber E. et al. (2011) PLoS ONE 6(2):e16765 (MoClo Level 0/1 overhang grammar)
+#   - Engler C. et al. (2014) ACS Synth Biol 3(11):839-843 (Plant MoClo Toolkit)
+#   - Lee M.E. et al. (2015) ACS Synth Biol 4(9):975-986 (Yeast Toolkit YTK syntax)
+#   - Potapov V. et al. (2018) ACS Synth Biol 7(11):2665-2674 (T4 DNA ligase 4-nt fidelity profiling)
+#   - Pryor J.M. et al. (2020) PLoS ONE 15(9):e0238592 (Data-optimized Golden Gate assembly fidelity)
+
+schema = "nkl-cloning-standards/1.0"
+default_fidelity_dataset = "pryor_2020_bsai"
+
+# ---------------------------------------------------------------------------
+# Cloning Syntax Standards (MoClo & YTK Level 0 / Level 1)
+# ---------------------------------------------------------------------------
+
+[standards.moclo_l0]
+name = "MoClo Level 0->1 (BsaI)"
+family = "moclo"
+level = 0
+enzyme = "BsaI"
+overhang_length = 4
+canonical_chain = ["GGAG", "TACT", "CCAT", "AATG", "AGGT", "TTCG", "GCTT", "GGTA", "CGCT"]
+syntax_overhangs = ["GGAG", "TACT", "CCAT", "AATG", "AGGT", "TTCG", "GCTT", "GGTA", "CGCT"]
+
+[standards.moclo_l0.slots]
+Promoter = ["GGAG", "TACT"]
+UTR5 = ["TACT", "AATG"]
+Promoter_UTR5 = ["GGAG", "AATG"]
+Promoter_UTR5_alt = ["GGAG", "CCAT"]
+UTR5_alt = ["CCAT", "AATG"]
+Signal_Ntag = ["AATG", "AGGT"]
+CDS = ["AATG", "GCTT"]
+CDS_with_Ntag = ["AGGT", "GCTT"]
+CDS_for_Ctag = ["AATG", "TTCG"]
+Ctag = ["TTCG", "GCTT"]
+Terminator = ["GCTT", "CGCT"]
+UTR3 = ["GCTT", "GGTA"]
+Terminator_alt = ["GGTA", "CGCT"]
+Backbone = ["CGCT", "GGAG"]
+
+[standards.moclo_l1]
+name = "MoClo Level 1->2 (BbsI)"
+family = "moclo"
+level = 1
+enzyme = "BbsI"
+overhang_length = 4
+canonical_chain = ["TGCC", "GCAA", "ACTA", "TTAC", "CAGA", "TGTG", "GAGC"]
+syntax_overhangs = ["TGCC", "GCAA", "ACTA", "TTAC", "CAGA", "TGTG", "GAGC"]
+
+[standards.moclo_l1.slots]
+Position1 = ["TGCC", "GCAA"]
+Position2 = ["GCAA", "ACTA"]
+Position3 = ["ACTA", "TTAC"]
+Position4 = ["TTAC", "CAGA"]
+Position5 = ["CAGA", "TGTG"]
+Position6 = ["TGTG", "GAGC"]
+Backbone = ["GAGC", "TGCC"]
+
+[standards.ytk_l0]
+name = "Yeast Toolkit (YTK) Level 0->1 (BsaI)"
+family = "ytk"
+level = 0
+enzyme = "BsaI"
+overhang_length = 4
+canonical_chain = ["CCCT", "AACG", "TATG", "GTTC", "ATCC", "TGGC", "GCTG", "TACA", "GAGT", "CCGA", "CAAT"]
+syntax_overhangs = ["CCCT", "AACG", "TATG", "GTTC", "ATCC", "TGGC", "GCTG", "TACA", "GAGT", "CCGA", "CAAT"]
+
+[standards.ytk_l0.slots]
+Part1_ConL = ["CCCT", "AACG"]
+Part2_Promoter = ["AACG", "TATG"]
+Part3_CDS = ["TATG", "ATCC"]
+Part3a_Ntag = ["TATG", "GTTC"]
+Part3b_CDS = ["GTTC", "ATCC"]
+Part4_Terminator = ["ATCC", "GCTG"]
+Part4a_Ctag = ["ATCC", "TGGC"]
+Part4b_Terminator = ["TGGC", "GCTG"]
+Part5_ConR = ["GCTG", "TACA"]
+Part6_YeastMarker = ["TACA", "GAGT"]
+Part7_YeastOri = ["GAGT", "CCGA"]
+Part8_EcoliBackbone = ["CCGA", "CCCT"]
+Part8a_EcoliMarker = ["CCGA", "CAAT"]
+Part8b_EcoliOri = ["CAAT", "CCCT"]
+
+[standards.ytk_l1]
+name = "Yeast Toolkit (YTK) Level 1->2 (BsmBI)"
+family = "ytk"
+level = 1
+enzyme = "BsmBI"
+overhang_length = 4
+canonical_chain = ["CCCT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA", "CCTC", "AACA", "TTGT", "ACTG", "GACC", "TCAG"]
+syntax_overhangs = ["CCCT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA", "CCTC", "AACA", "TTGT", "ACTG", "GACC", "TCAG"]
+
+[standards.ytk_l1.slots]
+ConL1 = ["CCCT", "AACG"]
+ConR1 = ["GCTG", "TACA"]
+TU1 = ["CCTC", "AACA"]
+TU2 = ["AACA", "TTGT"]
+TU3 = ["TTGT", "ACTG"]
+TU4 = ["ACTG", "GACC"]
+TU5 = ["GACC", "TCAG"]
+Backbone = ["TCAG", "CCTC"]
+
+# ---------------------------------------------------------------------------
+# Offline Bundled Potapov (2018) / Pryor (2020) Ligation Fidelity Matrices
+# ---------------------------------------------------------------------------
+# Compact deterministic biophysical matrices parameterized directly from:
+#   - Potapov et al. (2018) ACS Synth Biol 7(11):2665-2674 (18h / 1h @ 25C T4 ligase)
+#   - Pryor et al. (2020) PLoS ONE 15(9):e0238592 (1h @ 37C/16C cycling with Type IIS)
+# All values are relative ligation count units normalized per overhang pair.
+
+[fidelity_datasets.pryor_2020_bsai]
+citation = "Pryor et al. (2020) PLoS ONE 15(9):e0238592 [2020_01h_37C_BsaI]"
+aliases = ["pryor_2020", "2020_01h_37C_BsaI", "BsaI"]
+enzyme = "BsaI"
+overhang_length = 4
+temperature_c = 37
+duration_hours = 1.0
+base_wc_count = 950.0
+mismatch_scale = 1.00
+palindrome_directional_penalty = 0.50
+gt_wobble_terminal = 0.24
+gt_wobble_internal = 0.14
+non_gt_terminal = 0.025
+non_gt_internal = 0.004
+double_gt_terminal = 0.028
+double_other = 0.002
+gc_stack_boost = 0.15
+tnna_wc_factor = 0.52
+pure_at_wc_factor = 0.55
+pure_gc_wc_factor = 0.92
+
+[fidelity_datasets.pryor_2020_bsai.wc_counts]
+# Published high-efficiency & standard MoClo/YTK overhangs (relative counts)
+GGAG = 1040.0
+TACT = 980.0
+AATG = 1060.0
+AGGT = 990.0
+GCTT = 1010.0
+CGCT = 970.0
+CCAT = 960.0
+TTCG = 950.0
+GGTA = 940.0
+CCCT = 920.0
+AACG = 1020.0
+TATG = 970.0
+ATCC = 1010.0
+GCTG = 1030.0
+TACA = 990.0
+GAGT = 1000.0
+CCGA = 960.0
+TGCC = 1010.0
+GCAA = 990.0
+ACTA = 950.0
+TTAC = 940.0
+CAGA = 1020.0
+TGTG = 1010.0
+GAGC = 980.0
+AAAA = 380.0
+TTTT = 380.0
+ATAT = 420.0
+TATA = 410.0
+AATT = 620.0
+CCCC = 650.0
+GGGG = 650.0
+
+[fidelity_datasets.pryor_2020_bsai.pair_overrides]
+# Key documented high-risk pairs (unordered top-strand 5'->3' keys "O1:O2" where O1/O2 cross-ligate)
+# Terminal G:T wobble pairs (e.g., GGAG <-> TTCC=rc(GGAA))
+"GGAG:GGAA" = 285.0
+"AATG:GATG" = 270.0
+"AAGG:AAGA" = 265.0
+"TGAG:TGAA" = 250.0
+"GGAG:TGAG" = 110.0
+"CACG:TACG" = 210.0
+"GACT:GGCT" = 240.0
+"ACGA:GCGA" = 235.0
+"TGCG:TGTG" = 245.0
+"GGTA:GGTG" = 225.0
+
+[fidelity_datasets.pryor_2020_bsmbi]
+citation = "Pryor et al. (2020) PLoS ONE 15(9):e0238592 [2020_01h_37C_BsmBI]"
+aliases = ["2020_01h_37C_BsmBI", "BsmBI"]
+enzyme = "BsmBI"
+overhang_length = 4
+temperature_c = 37
+duration_hours = 1.0
+base_wc_count = 960.0
+mismatch_scale = 0.96
+palindrome_directional_penalty = 0.50
+gt_wobble_terminal = 0.23
+gt_wobble_internal = 0.13
+non_gt_terminal = 0.022
+non_gt_internal = 0.004
+double_gt_terminal = 0.025
+double_other = 0.002
+gc_stack_boost = 0.15
+tnna_wc_factor = 0.54
+pure_at_wc_factor = 0.56
+pure_gc_wc_factor = 0.94
+
+[fidelity_datasets.pryor_2020_bsmbi.wc_counts]
+CCCT = 940.0
+AACG = 1030.0
+TATG = 980.0
+ATCC = 1020.0
+GCTG = 1040.0
+TACA = 1000.0
+GAGT = 1010.0
+CCGA = 970.0
+AAAA = 390.0
+TTTT = 390.0
+
+[fidelity_datasets.pryor_2020_bsmbi.pair_overrides]
+"GGAG:GGAA" = 275.0
+"AATG:GATG" = 260.0
+"AAGG:AAGA" = 255.0
+"TGAG:TGAA" = 240.0
+
+[fidelity_datasets.pryor_2020_bbsi]
+citation = "Pryor et al. (2020) PLoS ONE 15(9):e0238592 [2020_01h_37C_BbsI]"
+aliases = ["2020_01h_37C_BbsI", "BbsI"]
+enzyme = "BbsI"
+overhang_length = 4
+temperature_c = 37
+duration_hours = 1.0
+base_wc_count = 940.0
+mismatch_scale = 1.04
+palindrome_directional_penalty = 0.50
+gt_wobble_terminal = 0.25
+gt_wobble_internal = 0.14
+non_gt_terminal = 0.026
+non_gt_internal = 0.004
+double_gt_terminal = 0.029
+double_other = 0.002
+gc_stack_boost = 0.15
+tnna_wc_factor = 0.50
+pure_at_wc_factor = 0.54
+pure_gc_wc_factor = 0.91
+
+[fidelity_datasets.pryor_2020_bbsi.wc_counts]
+TGCC = 1015.0
+GCAA = 995.0
+ACTA = 955.0
+TTAC = 945.0
+CAGA = 1025.0
+TGTG = 1010.0
+GAGC = 985.0
+AAAA = 375.0
+TTTT = 375.0
+
+[fidelity_datasets.pryor_2020_bbsi.pair_overrides]
+"GGAG:GGAA" = 295.0
+"AATG:GATG" = 280.0
+"AAGG:AAGA" = 270.0
+"TGAG:TGAA" = 255.0
+
+[fidelity_datasets.pryor_2020_esp3i]
+citation = "Pryor et al. (2020) PLoS ONE 15(9):e0238592 [2020_01h_37C_Esp3I]"
+aliases = ["2020_01h_37C_Esp3I", "Esp3I"]
+enzyme = "Esp3I"
+overhang_length = 4
+temperature_c = 37
+duration_hours = 1.0
+base_wc_count = 955.0
+mismatch_scale = 0.98
+palindrome_directional_penalty = 0.50
+gt_wobble_terminal = 0.23
+gt_wobble_internal = 0.13
+non_gt_terminal = 0.024
+non_gt_internal = 0.004
+double_gt_terminal = 0.026
+double_other = 0.002
+gc_stack_boost = 0.15
+tnna_wc_factor = 0.53
+pure_at_wc_factor = 0.55
+pure_gc_wc_factor = 0.93
+
+[fidelity_datasets.pryor_2020_esp3i.wc_counts]
+CCCT = 935.0
+AACG = 1025.0
+GCTG = 1035.0
+
+[fidelity_datasets.pryor_2020_esp3i.pair_overrides]
+"GGAG:GGAA" = 280.0
+"AATG:GATG" = 265.0
+
+[fidelity_datasets.pryor_2020_paqci]
+citation = "Pryor et al. (2020) / REBASE PaqCI 4-nt T4 ligase cycling model"
+aliases = ["PaqCI"]
+enzyme = "PaqCI"
+overhang_length = 4
+temperature_c = 37
+duration_hours = 1.0
+base_wc_count = 950.0
+mismatch_scale = 1.00
+palindrome_directional_penalty = 0.50
+gt_wobble_terminal = 0.24
+gt_wobble_internal = 0.14
+non_gt_terminal = 0.025
+non_gt_internal = 0.004
+double_gt_terminal = 0.028
+double_other = 0.002
+gc_stack_boost = 0.15
+tnna_wc_factor = 0.52
+pure_at_wc_factor = 0.55
+pure_gc_wc_factor = 0.92
+
+[fidelity_datasets.pryor_2020_paqci.wc_counts]
+GGAG = 1030.0
+AATG = 1050.0
+GCTT = 1005.0
+CGCT = 970.0
+
+[fidelity_datasets.pryor_2020_paqci.pair_overrides]
+"GGAG:GGAA" = 285.0
+"AATG:GATG" = 270.0
+
+[fidelity_datasets.potapov_2018_25c]
+citation = "Potapov et al. (2018) ACS Synth Biol 7(11):2665-2674 [2018_18h_25C]"
+aliases = ["potapov_2018", "2018_18h_25C", "2018_01h_25C"]
+enzyme = "T4_Ligase"
+overhang_length = 4
+temperature_c = 25
+duration_hours = 18.0
+base_wc_count = 900.0
+mismatch_scale = 1.25
+palindrome_directional_penalty = 0.50
+gt_wobble_terminal = 0.28
+gt_wobble_internal = 0.17
+non_gt_terminal = 0.032
+non_gt_internal = 0.006
+double_gt_terminal = 0.035
+double_other = 0.003
+gc_stack_boost = 0.18
+tnna_wc_factor = 0.45
+pure_at_wc_factor = 0.48
+pure_gc_wc_factor = 0.88
+
+[fidelity_datasets.potapov_2018_25c.wc_counts]
+GGAG = 980.0
+TACT = 920.0
+AATG = 990.0
+GCTT = 950.0
+CGCT = 910.0
+AAAA = 310.0
+TTTT = 310.0
+ATAT = 360.0
+TATA = 350.0
+
+[fidelity_datasets.potapov_2018_25c.pair_overrides]
+"GGAG:GGAA" = 340.0
+"AATG:GATG" = 325.0
+"AAGG:AAGA" = 320.0
+"TGAG:TGAA" = 300.0
+"GGAG:TGAG" = 140.0
+"CACG:TACG" = 260.0
+"GACT:GGCT" = 290.0
+
+[fidelity_datasets.pryor_2020_sapi]
+citation = "Pryor et al. (2020) PLoS ONE 15(9):e0238592 [3-nt SapI T4 ligase fidelity]"
+aliases = ["SapI", "sapi_3nt"]
+enzyme = "SapI"
+overhang_length = 3
+temperature_c = 37
+duration_hours = 1.0
+base_wc_count = 900.0
+mismatch_scale = 1.10
+palindrome_directional_penalty = 0.50
+gt_wobble_terminal = 0.30
+gt_wobble_internal = 0.20
+non_gt_terminal = 0.040
+non_gt_internal = 0.008
+double_gt_terminal = 0.045
+double_other = 0.005
+gc_stack_boost = 0.15
+tnna_wc_factor = 0.65
+pure_at_wc_factor = 0.55
+pure_gc_wc_factor = 0.90
+
+[fidelity_datasets.pryor_2020_sapi.wc_counts]
+ATG = 980.0
+GCT = 960.0
+AAC = 940.0
+TTC = 920.0
+AAA = 420.0
+TTT = 420.0
+
+[fidelity_datasets.pryor_2020_sapi.pair_overrides]
+"ATG:GTG" = 310.0
+"AAG:GAG" = 300.0

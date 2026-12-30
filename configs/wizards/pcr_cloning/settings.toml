@@ -1,0 +1,14 @@
+# Default settings for NuklAIn wizard 'pcr_cloning'
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+polymerase = "Q5"
+target_tm = 60.0
+min_len = 18
+max_len = 36
+clamp_bases = "AAA"
+dephosphorylate_vector = true
+gel_percent = 1.0
+ladder = "1kb_plus"
+oligo_vendor = "IDT"
+allow_blunt = false
+check_frame = true

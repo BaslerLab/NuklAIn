@@ -1,0 +1,17 @@
+# Canonical single-source identity tokens for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+PROJECT_NAME = "NuklAIn"
+AGENT_NAME = "Fred"
+PY_PACKAGE = "nuklain"
+CLI_BIN = "nkl"
+CLI_ALIAS = "nuklain"
+MCP_NAME = "nuklain"
+DAEMON_BIN = "nuklain-daemon"
+SEQ_EXT = ".nkl"
+PLAN_EXT = ".nklplan.toml"
+WORKSPACE_DIR = ".nuklain"
+LICENSE = "MIT"
+REPO_URL = "https://github.com/BaslerLab/NuklAIn"
+APP_ID = "ch.unibas.biozentrum.basler.nuklain"
+ATTRIBUTION = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"

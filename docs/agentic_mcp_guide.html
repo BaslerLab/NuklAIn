@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn Agentic &amp; MCP Integration Guide</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/agentic_mcp_guide.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-agentic-mcp-integration-guide">NuklAIn Agentic &amp; MCP Integration Guide</a></li>
+      <li class="toc-item toc-level-2"><a href="#1-overview">1. Overview</a></li>
+      <li class="toc-item toc-level-2"><a href="#2-standalone-cli-agent-nkl-fred-nkl-agent">2. Standalone CLI Agent (nkl fred &amp; nkl agent)</a></li>
+      <li class="toc-item toc-level-3"><a href="#21-nkl-fred-options-and-flags">2.1 nkl fred Options and Flags</a></li>
+      <li class="toc-item toc-level-3"><a href="#22-managing-declarative-agents-nkl-agent">2.2 Managing Declarative Agents (nkl agent)</a></li>
+      <li class="toc-item toc-level-2"><a href="#3-declarative-md-agents-bwrap-sandboxing">3. Declarative .md Agents &amp; bwrap Sandboxing</a></li>
+      <li class="toc-item toc-level-3"><a href="#31-built-in-agent-roster">3.1 Built-in Agent Roster</a></li>
+      <li class="toc-item toc-level-3"><a href="#32-bwrap-subfolder-isolation-daemon-attachment">3.2 bwrap Subfolder Isolation &amp; Daemon Attachment</a></li>
+      <li class="toc-item toc-level-3"><a href="#33-custom-workspace-agent-example-nuklainagentscustom-labmd">3.3 Custom Workspace Agent Example (.nuklain/agents/custom-lab.md)</a></li>
+      <li class="toc-item toc-level-2"><a href="#4-mcp-server-live-ui-bridge-nkl-mcp---attach-ui">4. MCP Server &amp; Live UI Bridge (nkl mcp --attach-ui)</a></li>
+      <li class="toc-item toc-level-3"><a href="#41-starting-nkl-mcp">4.1 Starting nkl mcp</a></li>
+      <li class="toc-item toc-level-3"><a href="#42-exposed-mcp-resources-diagnostic-tools">4.2 Exposed MCP Resources &amp; Diagnostic Tools</a></li>
+      <li class="toc-item toc-level-2"><a href="#5-byok-llm-profiles-configsllmprofilestoml-handle-first-guards">5. BYOK LLM Profiles (configs/llm_profiles.toml) &amp; Handle-First Guards</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-agentic-mcp-integration-guide">NuklAIn Agentic &amp; MCP Integration Guide<a class="header-anchor" href="#nuklain-agentic-mcp-integration-guide" aria-hidden="true">#</a></h1>
+<p><a href="dev_history/progress.html">Development Progress Dashboard</a> · <a href="waves/wave_5.html">Wave 5 Summary</a> · <a href="../README.html">Repository README</a></p>
+<hr />
+<h2 id="1-overview">1. Overview<a class="header-anchor" href="#1-overview" aria-hidden="true">#</a></h2>
+<p>NuklAIn exposes every deterministic molecular biology tool (<code>21</code> registered tool plugins), cloning wizard (<code>12</code> declarative workflows), structured execution journal (<code>ChangeJournal</code>), and UI workbench state through three unified agentic surfaces:</p>
+<ol>
+<li><strong>Standalone Fred Copilot CLI (<code>nkl fred</code>)</strong> — interactive REPL and <code>--once</code> execution over OpenAI-compatible inference profiles or declarative <code>.md</code> agents, with <code>WorkspaceSandbox</code>, <code>ChangeJournal</code> checkpoint/revert (<code>--undo</code> / <code>--undo-last</code>), and live UI daemon dispatch (<code>--daemon-url</code>).</li>
+<li><strong>Declarative Markdown Agent Registry (<code>nkl agent</code> &amp; Workbench Switcher)</strong> — Markdown files with YAML frontmatter in <code>configs/agents/*.md</code>, <code>plugins/agents/*.md</code>, and <code>.nuklain/agents/*.md</code>, supporting both direct <code>openai_compat</code> streaming and <code>bwrap</code>-isolated CLI wrappers.</li>
+<li><strong>MCP Server &amp; Live UI Bridge (<code>nkl mcp --attach-ui</code>)</strong> — <code>mcp 2.x</code> (<code>MCPServer</code> over <code>stdio</code> or <code>sse</code>) that auto-discovers a running <code>nkl ui</code> daemon via <code>.nuklain/daemon.json</code> and forwards every tool call through <code>/api/mcp/call</code> so open constructs resolve by ID, display name, or <code>&quot;active&quot;</code>, and mutations broadcast live into open UI viewers.</li>
+</ol>
+<hr />
+<h2 id="2-standalone-cli-agent-nkl-fred-nkl-agent">2. Standalone CLI Agent (<code>nkl fred</code> &amp; <code>nkl agent</code>)<a class="header-anchor" href="#2-standalone-cli-agent-nkl-fred-nkl-agent" aria-hidden="true">#</a></h2>
+<h3 id="21-nkl-fred-options-and-flags">2.1 <code>nkl fred</code> Options and Flags<a class="header-anchor" href="#21-nkl-fred-options-and-flags" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash"><span class="c1"># Interactive Fred session bound to a workspace</span>
+nkl<span class="w"> </span>fred<span class="w"> </span>--workspace<span class="w"> </span>/path/to/lab_project
+
+<span class="c1"># One-shot deterministic task using a declarative agent or LLM profile</span>
+nkl<span class="w"> </span>fred<span class="w"> </span>--agent<span class="w"> </span>fred-local<span class="w"> </span>--workspace<span class="w"> </span>.<span class="w"> </span>--once<span class="w"> </span><span class="s2">"Digest pUC19 with EcoRI and report fragment sizes"</span>
+nkl<span class="w"> </span>fred<span class="w"> </span>--profile<span class="w"> </span>gemini<span class="w"> </span>--workspace<span class="w"> </span>.<span class="w"> </span>--once<span class="w"> </span>--json<span class="w"> </span><span class="s2">"Design Gibson primers for sfGFP into pET28"</span>
+
+<span class="c1"># Live UI bridge from CLI Fred (forwards `ui_control` commands into open Workbench panes)</span>
+nkl<span class="w"> </span>fred<span class="w"> </span>--daemon-url<span class="w"> </span>http://127.0.0.1:8765<span class="w"> </span>--token<span class="w"> </span><span class="s2">"</span><span class="nv">$NUKLAIN_DAEMON_TOKEN</span><span class="s2">"</span><span class="w"> </span>--once<span class="w"> </span><span class="s2">"Highlight CDS features in #e11d48"</span>
+
+<span class="c1"># Reversible ChangeJournal checkpoints</span>
+nkl<span class="w"> </span>fred<span class="w"> </span>--undo-last<span class="w"> </span>--workspace<span class="w"> </span>.
+nkl<span class="w"> </span>fred<span class="w"> </span>--undo<span class="w"> </span>&lt;tx_id&gt;<span class="w"> </span>--workspace<span class="w"> </span>.
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--profile &lt;name&gt;</code></td>
+<td><code>local_openai_compat</code></td>
+<td>Select an inference profile from <code>configs/llm_profiles.toml</code>.</td>
+</tr>
+<tr>
+<td><code>--agent &lt;name&gt;</code></td>
+<td><code>fred-local</code></td>
+<td>Select a declarative Markdown agent (<code>configs/agents/*.md</code>, <code>.nuklain/agents/*.md</code>).</td>
+</tr>
+<tr>
+<td><code>--workspace / -w</code></td>
+<td><code>.</code></td>
+<td>Workspace root enforced by <code>WorkspaceSandbox</code> and <code>ChangeJournal</code>.</td>
+</tr>
+<tr>
+<td><code>--once</code></td>
+<td><code>false</code></td>
+<td>Execute one turn and exit cleanly instead of entering the interactive REPL.</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td><code>false</code></td>
+<td>Stream typed events (<code>assistant_delta</code>, <code>tool_call_started</code>, <code>tool_call_finished</code>, <code>assistant_done</code>) as JSON lines.</td>
+</tr>
+<tr>
+<td><code>--sandbox / --no-sandbox</code></td>
+<td><code>--sandbox</code></td>
+<td>Confine workspace file operations inside <code>WorkspaceSandbox</code>.</td>
+</tr>
+<tr>
+<td><code>--daemon-url</code> / <code>--token</code></td>
+<td><code>None</code> / <code>$NUKLAIN_DAEMON_TOKEN</code></td>
+<td>Connect CLI Fred to a running <code>nkl ui</code> daemon.</td>
+</tr>
+<tr>
+<td><code>--undo &lt;tx_id&gt;</code> / <code>--undo-last</code></td>
+<td><code>None</code></td>
+<td>Atomically roll back a committed <code>ChangeJournal</code> transaction and exit.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-managing-declarative-agents-nkl-agent">2.2 Managing Declarative Agents (<code>nkl agent</code>)<a class="header-anchor" href="#22-managing-declarative-agents-nkl-agent" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">nkl<span class="w"> </span>agent<span class="w"> </span>list<span class="w"> </span>--json
+nkl<span class="w"> </span>agent<span class="w"> </span>describe<span class="w"> </span>fred-local
+nkl<span class="w"> </span>agent<span class="w"> </span>check
+nkl<span class="w"> </span>agent<span class="w"> </span>run<span class="w"> </span>fred-local<span class="w"> </span><span class="s2">"Inspect workspace constructs"</span><span class="w"> </span>--workspace<span class="w"> </span>.
+</code></pre>
+<hr />
+<h2 id="3-declarative-md-agents-bwrap-sandboxing">3. Declarative <code>.md</code> Agents &amp; <code>bwrap</code> Sandboxing<a class="header-anchor" href="#3-declarative-md-agents-bwrap-sandboxing" aria-hidden="true">#</a></h2>
+<p>Declarative agents live in <code>configs/agents/*.md</code> (repository defaults), <code>plugins/agents/*.md</code>, and workspace-local <code>.nuklain/agents/*.md</code>. Each Markdown file pairs YAML frontmatter (<code>AgentManifest</code>) with system instructions appended for the agent runtime.</p>
+<h3 id="31-built-in-agent-roster">3.1 Built-in Agent Roster<a class="header-anchor" href="#31-built-in-agent-roster" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Agent Name</th>
+<th>Driver</th>
+<th>Sandbox</th>
+<th>Binary / Profile</th>
+<th>Workspace Mode</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fred-local</code></td>
+<td><code>openai_compat</code></td>
+<td><code>direct</code></td>
+<td><code>local_openai_compat</code></td>
+<td><code>active_workspace</code></td>
+<td>Default workbench copilot targeting local OpenAI-compatible server.</td>
+</tr>
+<tr>
+<td><code>fred-cloud</code></td>
+<td><code>openai_compat</code></td>
+<td><code>direct</code></td>
+<td><code>openai</code> (<code>OPENAI_API_KEY</code>)</td>
+<td><code>active_workspace</code></td>
+<td>Cloud OpenAI API profile; requires key in env or OS keyring.</td>
+</tr>
+<tr>
+<td><code>agy-flash</code></td>
+<td><code>cli_agent</code></td>
+<td><code>bwrap</code></td>
+<td><code>agy</code> (<code>flash</code>)</td>
+<td><code>subfolder</code> (<code>.nuklain/agent_work</code>)</td>
+<td>Fast Antigravity CLI inside <code>scripts/agents/nkl-agy-bwrap.sh</code>.</td>
+</tr>
+<tr>
+<td><code>agy-pro</code></td>
+<td><code>cli_agent</code></td>
+<td><code>bwrap</code></td>
+<td><code>agy</code> (<code>pro</code>)</td>
+<td><code>subfolder</code> (<code>.nuklain/agent_work</code>)</td>
+<td>Deep-reasoning Antigravity Pro CLI inside <code>bwrap</code>.</td>
+</tr>
+<tr>
+<td><code>opencode-local</code></td>
+<td><code>cli_agent</code></td>
+<td><code>bwrap</code></td>
+<td><code>opencode</code> (<code>local</code>)</td>
+<td><code>subfolder</code> (<code>.nuklain/agent_work</code>)</td>
+<td>OpenCode CLI with <code>OPENCODE_CONFIG_CONTENT</code> MCP injection.</td>
+</tr>
+<tr>
+<td><code>opencode-scicore</code></td>
+<td><code>cli_agent</code></td>
+<td><code>bwrap</code></td>
+<td><code>opencode</code> (<code>scicore</code>)</td>
+<td><code>subfolder</code> (<code>.nuklain/agent_work</code>)</td>
+<td>SciCORE cluster inference (<code>SCICORE_API_KEY</code>) inside <code>bwrap</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-bwrap-subfolder-isolation-daemon-attachment">3.2 <code>bwrap</code> Subfolder Isolation &amp; Daemon Attachment<a class="header-anchor" href="#32-bwrap-subfolder-isolation-daemon-attachment" aria-hidden="true">#</a></h3>
+<p>When <code>driver = &quot;cli_agent&quot;</code> and <code>sandbox = &quot;bwrap&quot;</code>:</p>
+<ul>
+<li><strong>Containment (<code>CliAgentRunner.resolve_target_dir</code>)</strong>: <code>workspace_mode = &quot;subfolder&quot;</code> confines the worker strictly inside <code>&lt;workspace_root&gt;/&lt;subfolder&gt;</code> (default <code>.nuklain/agent_work</code>), rejecting absolute or <code>..</code>-escaping paths and symlinks outside <code>workspace_root</code>.</li>
+<li><strong>Resource &amp; Process Guardrails</strong>: subprocesses spawn in their own session (<code>start_new_session=True</code>), receive sanitized <code>NUKLAIN_MEMORY_MAX</code> (default <code>4G</code>), <code>NUKLAIN_CPU_QUOTA</code> (default <code>400%</code>), <code>NUKLAIN_TIMEOUT_S</code>, and are terminated via <code>os.killpg(..., SIGKILL)</code> on cancel (<code>POST /api/fred/stop</code>) or timeout.</li>
+<li><strong>No Secret Leakage</strong>: wrappers (<code>scripts/agents/nkl-agy-bwrap.sh</code>, <code>scripts/agents/nkl-opencode-bwrap.sh</code>) bind only the target subfolder read/write, mount runtime libraries read-only, avoid binding arbitrary host credential directories, and pass <code>OPENCODE_CONFIG_CONTENT</code> with the remote daemon MCP endpoint + bearer token when <code>attach_mcp = true</code>.</li>
+</ul>
+<h3 id="33-custom-workspace-agent-example-nuklainagentscustom-labmd">3.3 Custom Workspace Agent Example (<code>.nuklain/agents/custom-lab.md</code>)<a class="header-anchor" href="#33-custom-workspace-agent-example-nuklainagentscustom-labmd" aria-hidden="true">#</a></h3>
+<pre><code class="language-markdown">---
+name: custom-lab
+title: Custom Lab Assistant
+description: Local lab copilot targeting the Gemini BYOK profile.
+driver: openai_compat
+sandbox: direct
+profile: gemini
+api_key_env: GEMINI_API_KEY
+attach_mcp: true
+workspace_mode: active_workspace
+tools:
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>seq_inspect
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>digest
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>pcr
+<span class="w">  </span><span class="k">-</span><span class="w"> </span>gibson
+<span class="gu">  - wizard_run</span>
+<span class="gu">---</span>
+
+<span class="gh"># Custom Lab Assistant</span>
+
+Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+Always summarize constructs via <span class="sb">`seq_inspect`</span> handles rather than printing raw DNA strings.
+</code></pre>
+<hr />
+<h2 id="4-mcp-server-live-ui-bridge-nkl-mcp---attach-ui">4. MCP Server &amp; Live UI Bridge (<code>nkl mcp --attach-ui</code>)<a class="header-anchor" href="#4-mcp-server-live-ui-bridge-nkl-mcp---attach-ui" aria-hidden="true">#</a></h2>
+<h3 id="41-starting-nkl-mcp">4.1 Starting <code>nkl mcp</code><a class="header-anchor" href="#41-starting-nkl-mcp" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash"><span class="c1"># Headless workspace MCP over stdio</span>
+nkl<span class="w"> </span>mcp<span class="w"> </span>--workspace<span class="w"> </span>/path/to/project
+
+<span class="c1"># Live bridge: attach every MCP tool call to the running `nkl ui` daemon</span>
+nkl<span class="w"> </span>mcp<span class="w"> </span>--attach-ui<span class="w"> </span>--workspace<span class="w"> </span>/path/to/project
+
+<span class="c1"># Explicit daemon URL + token or SSE transport</span>
+nkl<span class="w"> </span>mcp<span class="w"> </span>--attach-ui<span class="w"> </span>--daemon-url<span class="w"> </span>http://127.0.0.1:8765<span class="w"> </span>--token<span class="w"> </span><span class="s2">"</span><span class="nv">$NUKLAIN_DAEMON_TOKEN</span><span class="s2">"</span>
+nkl<span class="w"> </span>mcp<span class="w"> </span>--transport<span class="w"> </span>sse<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--attach-ui
+</code></pre>
+<p>When <code>--attach-ui</code> is active (or <code>--daemon-url</code> is passed):</p>
+<ol>
+<li><code>discover_daemon_connection(workspace_root)</code> checks <code>NUKLAIN_DAEMON_URL</code> / <code>NUKLAIN_DAEMON_TOKEN</code> and <code>.nuklain/daemon.json</code>, verifying <code>GET /api/health</code>.</li>
+<li>Each registered MCP tool forwards requests to <code>POST /api/mcp/call</code> on the live daemon.</li>
+<li><code>resolve_construct_inputs</code> resolves <code>&quot;active&quot;</code>, construct IDs, or human construct display names (e.g., <code>&quot;pNKL_Reporter_v1&quot;</code>) directly from <code>api.state.open_records</code>, and bridges open constructs into <code>wizard_run</code> calls.</li>
+<li>Any mutated or assembled construct broadcasts <code>construct_updated</code>, <code>ui_command</code> (for <code>ui_control</code> actions), and <code>ui_settings_updated</code> over <code>/ws/fred</code> so all open Canvas/SVG/Mol* workbench tabs synchronize immediately.</li>
+</ol>
+<h3 id="42-exposed-mcp-resources-diagnostic-tools">4.2 Exposed MCP Resources &amp; Diagnostic Tools<a class="header-anchor" href="#42-exposed-mcp-resources-diagnostic-tools" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>URI / Tool</th>
+<th>Kind</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nuklain://ui/state</code></td>
+<td>Resource</td>
+<td>Current active construct ID, open construct summaries, active agent, UI context, and settings.</td>
+</tr>
+<tr>
+<td><code>nuklain://ui/settings</code></td>
+<td>Resource</td>
+<td>Current <code>UiConfigBundle</code> serialized from <code>ui_settings.toml</code>, <code>ui_palettes.toml</code>, and <code>ui_keybindings.toml</code>.</td>
+</tr>
+<tr>
+<td><code>nuklain://agents</code></td>
+<td>Resource</td>
+<td>Discovered declarative <code>.md</code> agents and availability summary (<code>AgentStatusSummary</code>).</td>
+</tr>
+<tr>
+<td><code>nuklain://wizards</code> / <code>nuklain://wizards/{wizard_id}</code></td>
+<td>Resource</td>
+<td>Full manifest + parameter schemas across all <code>12</code> built-in cloning &amp; verification wizards.</td>
+</tr>
+<tr>
+<td><code>nuklain://docs/{tool_id}</code></td>
+<td>Resource</td>
+<td>Tool <code>README.md</code>, manifest citations, and input/output schema hints.</td>
+</tr>
+<tr>
+<td><code>logs_query</code>, <code>logs_stats</code>, <code>logs_replay</code></td>
+<td>MCP Tools</td>
+<td>Structured execution telemetry queries, latency/error aggregation, and deterministic replay.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-byok-llm-profiles-configsllmprofilestoml-handle-first-guards">5. BYOK LLM Profiles (<code>configs/llm_profiles.toml</code>) &amp; Handle-First Guards<a class="header-anchor" href="#5-byok-llm-profiles-configsllmprofilestoml-handle-first-guards" aria-hidden="true">#</a></h2>
+<p>Configured profiles in <a href="../configs/llm_profiles.toml">configs/llm_profiles.toml</a>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Base URL</th>
+<th>Default Model</th>
+<th>API Key Env Var</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>local_openai_compat</code></td>
+<td><code>http://127.0.0.1:8000/v1</code></td>
+<td><code>Qwen/Qwen3.6-35B-A3B-FP8</code></td>
+<td><code>NUKLAIN_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>openai</code></td>
+<td><code>https://api.openai.com/v1</code></td>
+<td><code>gpt-4o-mini</code></td>
+<td><code>OPENAI_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>gemini</code></td>
+<td><code>https://generativelanguage.googleapis.com/v1beta/openai/</code></td>
+<td><code>gemini-2.5-pro</code></td>
+<td><code>GEMINI_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>openrouter</code></td>
+<td><code>https://openrouter.ai/api/v1</code></td>
+<td><code>anthropic/claude-sonnet-4</code></td>
+<td><code>OPENROUTER_API_KEY</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Zero Disk Secrets</strong>: API keys are resolved dynamically via <code>resolve_api_key</code> from environment variables or OS <code>keyring</code> (service <code>nuklain</code>), never written to disk or echoed into logs (<code>redact_secrets</code>).</li>
+<li><strong>Handle-First Context Budget &amp; Guards (<code>ui_settings.toml</code> <code>[fred_guards]</code> &amp; <code>agent/guards.py</code>)</strong>:
+<ul>
+<li><code>max_inline_dna_bases = 120</code>, <code>max_thinking_chars = 16000</code>, <code>max_context_tokens = 48000</code>, <code>max_identical_errors = 2</code>, <code>repeat_ngram_abort = true</code>.</li>
+<li>Constructs are injected via compact <code>ConstructDigestCard</code> summaries and manipulated via IDs / <code>seq_inspect</code> windows (<code>&lt;= 300 bp</code>) rather than flooding context with raw DNA sequences.</li>
+</ul>
+</li>
+<li><strong>Out-of-Band Cancellation &amp; Delta Construct Sync</strong>:
+<ul>
+<li><code>POST /api/fred/stop</code> sets <code>api.state.fred_cancel_event</code>, cancels active runner tasks immediately, and emits <code>stopped</code> + <code>assistant_done</code> (<code>&quot;Cancelled.&quot;</code>) without waiting for WebSocket frames.</li>
+<li><code>POST /api/constructs/sync</code> and WS <code>sync_state</code> exchange <code>{construct_id: sha256}</code> maps (<code>construct_hashes</code>) and return <code>missing_construct_ids</code> so unchanged constructs skip full JSON serialization.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p><strong>Attribution:</strong> Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler">https://www.biozentrum.unibas.ch/basler</a>)</p>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn Multi-Stage Cloning, Entry Vector &amp; Oligo Strategy Guide</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/multistage_cloning_guide.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-multi-stage-cloning-entry-vector-oligo-strategy-guide">NuklAIn Multi-Stage Cloning, Entry Vector &amp; Oligo Strategy Guide</a></li>
+      <li class="toc-item toc-level-2"><a href="#1-overview-why-split-monolithic-assemblies-into-two-stages">1. Overview: Why Split Monolithic Assemblies into Two Stages?</a></li>
+      <li class="toc-item toc-level-2"><a href="#2-oligo-synthesis-tiers-break-even-formula-n">2. Oligo Synthesis Tiers &amp; Break-Even Formula ($N^*$)</a></li>
+      <li class="toc-item toc-level-3"><a href="#21-synthesis-tier-economics-cloningstrategy">2.1 Synthesis Tier Economics (cloning_strategy)</a></li>
+      <li class="toc-item toc-level-3"><a href="#22-break-even-variant-count-n">2.2 Break-Even Variant Count ($N^*$)</a></li>
+      <li class="toc-item toc-level-2"><a href="#3-architecture-of-a-two-stage-type-iis-entry-vector">3. Architecture of a Two-Stage Type IIS Entry Vector</a></li>
+      <li class="toc-item toc-level-3"><a href="#31-dropout-cassette-layout">3.1 Dropout Cassette Layout</a></li>
+      <li class="toc-item toc-level-3"><a href="#32-selecting-between-bsai-sapi-and-bsmbi">3.2 Selecting Between BsaI, SapI, and BsmBI</a></li>
+      <li class="toc-item toc-level-3"><a href="#33-when-to-switch-to-hierarchical2stage">3.3 When to Switch to hierarchical_2stage</a></li>
+      <li class="toc-item toc-level-2"><a href="#4-two-stage-provenance-dag-quantitative-wet-lab-protocols">4. Two-Stage Provenance DAG &amp; Quantitative Wet-Lab Protocols</a></li>
+      <li class="toc-item toc-level-3"><a href="#41-quantitative-wet-lab-protocol-computations-nuklainhistoryprotocol">4.1 Quantitative Wet-Lab Protocol Computations (nuklain.history.protocol)</a></li>
+      <li class="toc-item toc-level-2"><a href="#5-practical-cli-wizard-workflows-synthetic-examples">5. Practical CLI &amp; Wizard Workflows (Synthetic Examples)</a></li>
+      <li class="toc-item toc-level-3"><a href="#51-comparing-2-vs-6-synthetic-variants-with-nkl-strategy">5.1 Comparing 2 vs 6 Synthetic Variants with nkl strategy</a></li>
+      <li class="toc-item toc-level-3"><a href="#52-running-the-4-step-multistageentryvector-wizard">5.2 Running the 4-Step multistage_entry_vector Wizard</a></li>
+      <li class="toc-item toc-level-3"><a href="#53-multi-part-soepcr-upgraded-gibsonhifi-28-parts">5.3 Multi-Part soe_pcr &amp; Upgraded gibson_hifi (2–8 Parts)</a></li>
+      <li class="toc-item toc-level-3"><a href="#54-using-fred-nkl-fred-for-automated-multi-stage-design">5.4 Using Fred (nkl fred) for Automated Multi-Stage Design</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-multi-stage-cloning-entry-vector-oligo-strategy-guide">NuklAIn Multi-Stage Cloning, Entry Vector &amp; Oligo Strategy Guide<a class="header-anchor" href="#nuklain-multi-stage-cloning-entry-vector-oligo-strategy-guide" aria-hidden="true">#</a></h1>
+<p><a href="../README.html">Repository README</a> · <a href="../packages/core/src/nuklain/tools/cloning_strategy/README.html">Cloning Strategy Tool</a> · <a href="../configs/wizards/multistage_entry_vector/README.html">Multi-Stage Entry Vector Wizard</a> · <a href="../configs/wizards/soe_pcr/README.html">SOE-PCR Wizard</a> · <a href="../configs/wizards/gibson_hifi/README.html">Gibson / HiFi Wizard</a></p>
+<hr />
+<h2 id="1-overview-why-split-monolithic-assemblies-into-two-stages">1. Overview: Why Split Monolithic Assemblies into Two Stages?<a class="header-anchor" href="#1-overview-why-split-monolithic-assemblies-into-two-stages" aria-hidden="true">#</a></h2>
+<p>When building one plasmid construct with a short tag or linker, <strong>Direct 1-Stage</strong> cloning (<code>gibson_hifi</code>, <code>soe_pcr</code>, or standard restriction/ligation) is almost always fastest and cheapest. However, bench success drops sharply and synthesis cost spikes when two physical bottlenecks appear:</p>
+<ol>
+<li><strong>Oligo Synthesis Tier Jumps (<code>&gt;60 nt</code>):</strong> Appending a composite fusion tag (e.g., <code>(GGGGS)3</code> + <code>His6</code> + overlap = <code>85–110 nt</code>) to each ORF primer pushes oligos out of standard desalt synthesis (<code>&lt;=60 nt</code>, <code>$0.25/nt</code>) into PAGE/HPLC-purified (<code>61–90 nt</code>, <code>$0.75/nt</code>) or Ultramer (<code>91–200 nt</code>, <code>$1.40/nt</code>) tiers, increasing primer cost 3x–5.6x and elevating 5'-truncation/indel rates during oligo synthesis.</li>
+<li><strong>Combinatorial Family Size ($N \ge N^*$):</strong> Cloning $N$ homologous or domain-swapped ORFs into the same tagged vector in 1 stage forces you to pay the chimeric tail penalty on every single variant.</li>
+<li><strong>High Part Count or Repeats ($\ge 5$ parts or $\ge 16\text{ bp}$ shared identity):</strong> One-pot Gibson/HiFi exonuclease chews back identical terminators, scar linkers, or homologous regions, causing mis-priming and truncated vector dropouts.</li>
+</ol>
+<p>NuklAIn addresses all three failure modes with the <code>cloning_strategy</code> optimizer (<code>nkl strategy</code>), two-stage Type IIS Entry Vector automation (<code>multistage_entry_vector</code>), 2–8 part <strong>SOE-PCR</strong> (<code>soe_pcr</code>), upgraded 2–8 part <strong>Gibson / HiFi</strong> (<code>gibson_hifi</code>), and quantitative wet-lab bench protocols in <code>nuklain.history.protocol</code>.</p>
+<hr />
+<h2 id="2-oligo-synthesis-tiers-break-even-formula-n">2. Oligo Synthesis Tiers &amp; Break-Even Formula ($N^*$)<a class="header-anchor" href="#2-oligo-synthesis-tiers-break-even-formula-n" aria-hidden="true">#</a></h2>
+<h3 id="21-synthesis-tier-economics-cloningstrategy">2.1 Synthesis Tier Economics (<code>cloning_strategy</code>)<a class="header-anchor" href="#21-synthesis-tier-economics-cloningstrategy" aria-hidden="true">#</a></h3>
+<p>By default (<code>packages/core/src/nuklain/tools/cloning_strategy/schema.py</code>), <code>cloning_strategy</code> models four vendor length regimes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Synthesis Tier ID</th>
+<th style="text-align:left">Length Regime</th>
+<th style="text-align:left">Default Unit Cost</th>
+<th style="text-align:left">Primary Operational Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>desalt_&lt;=60nt</code></td>
+<td style="text-align:left">$\le 60\text{ nt}$</td>
+<td style="text-align:left"><code>$0.25 / nt</code></td>
+<td style="text-align:left">Standard desalt; next-day turnaround; low oligo indel rate</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>page_61_90nt</code></td>
+<td style="text-align:left">$61\text{–}90\text{ nt}$</td>
+<td style="text-align:left"><code>$0.75 / nt</code></td>
+<td style="text-align:left">3x cost jump; PAGE/HPLC purification yield loss; secondary structure risk</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ultramer_91_200nt</code></td>
+<td style="text-align:left">$91\text{–}200\text{ nt}$</td>
+<td style="text-align:left"><code>$1.40 / nt</code></td>
+<td style="text-align:left">5.6x cost jump; longer lead time; higher screening needed for junction mutations</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>gene_fragment_&gt;200bp</code></td>
+<td style="text-align:left">$&gt; 200\text{ bp}$</td>
+<td style="text-align:left"><code>$0.08 / bp</code></td>
+<td style="text-align:left">dsDNA synthesis block instead of ssDNA oligo PCR tailing</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-break-even-variant-count-n">2.2 Break-Even Variant Count ($N^*$)<a class="header-anchor" href="#22-break-even-variant-count-n" aria-hidden="true">#</a></h3>
+<p>For a cloning campaign over $N$ variants comparing <strong>Route A (<code>direct_1stage</code>)</strong> against <strong>Route B (<code>entry_vector_2stage</code>)</strong>:</p>
+<p>$$C_{\text{direct}}(N) = C_{\text{fixed, direct}} + N \cdot c_{\text{var, direct}}$$</p>
+<p>$$C_{\text{entry}}(N) = C_{\text{fixed, entry}} + N \cdot c_{\text{var, entry}}$$</p>
+<p>where:</p>
+<ul>
+<li>$C_{\text{fixed, direct}}$ covers one-time backbone linearization primers plus <code>direct_setup_reagent_usd</code> (<code>$18.00</code>).</li>
+<li>$C_{\text{fixed, entry}}$ covers constructing and sequence-verifying the reusable Stage 1 Entry Vector (<code>entry_stage1_reagent_qc_usd = $325.00</code> plus entry construction primers).</li>
+<li>$c_{\text{var, direct}}$ includes per-variant long chimeric insert primers plus <code>direct_per_variant_reagent_usd</code> (<code>$18.00</code>).</li>
+<li>$c_{\text{var, entry}}$ includes only short <code>&lt;=35 nt</code> universal Type IIS primers (<code>20 nt</code> binding core + <code>15 nt</code> Type IIS clamp/recognition/overhang tail = <code>35 nt</code> desalt oligo) plus <code>entry_per_variant_reagent_usd</code> (<code>$16.00</code>).</li>
+</ul>
+<p>Whenever $c_{\text{var, entry}} &lt; c_{\text{var, direct}}$, the total cost break-even point $N^*$ is:</p>
+<p>$$N^* = \left\lceil \frac{C_{\text{fixed, entry}} - C_{\text{fixed, direct}}}{c_{\text{var, direct}} - c_{\text{var, entry}}} \right\rceil$$</p>
+<p>With default pricing and a <code>65 nt</code> chimeric insert tail (<code>85 nt</code> full primer pair in <code>page_61_90nt</code> tier vs <code>35 nt</code> in <code>desalt_&lt;=60nt</code>):</p>
+<ul>
+<li>Direct 1-stage per-variant cost: $2 \times 85 \times $0.75 + $18.00 = $145.50$ per variant.</li>
+<li>Entry vector Stage 2 per-variant cost: $2 \times 35 \times $0.25 + $16.00 = $33.50$ per variant (saving <code>$112.00</code> per variant).</li>
+<li>Fixed investment delta: <code>entry_vector_2stage</code> pays ~$325` Stage 1 setup upfront $\implies$ <em><em>$N^</em> = 4$ variants</em>*.</li>
+<li>Consequently: for <strong>$N = 1\text{–}3$</strong>, <code>direct_1stage</code> wins; once <strong>$N \ge 4$</strong>, <code>entry_vector_2stage</code> is both cheaper and uses cleaner desalt primers.</li>
+</ul>
+<p><code>cloning_strategy</code> reports both the full reagent+QC break-even (<code>breakeven_variants</code>) and the pure oligonucleotide break-even (<code>oligo_breakeven_variants</code>), plus a full <code>cost_curve</code> over <code>N = 1..max(12, 2*N)</code>.</p>
+<hr />
+<h2 id="3-architecture-of-a-two-stage-type-iis-entry-vector">3. Architecture of a Two-Stage Type IIS Entry Vector<a class="header-anchor" href="#3-architecture-of-a-two-stage-type-iis-entry-vector" aria-hidden="true">#</a></h2>
+<pre><code class="language-mermaid">flowchart LR
+    Backbone[&quot;Backbone pSynReporter&quot;] --&gt; Stage1[&quot;Stage 1: Build Entry Vector&quot;]
+    Dropout[&quot;Dropout Marker (sfGFP or lacZ) + Baked Linker/Tag&quot;] --&gt; Stage1
+    Stage1 --&gt; EntryVec[&quot;Verified Entry Vector (Type IIS Sites + Dropout)&quot;]
+    EntryVec --&gt; Stage2[&quot;Stage 2: One-Pot Type IIS Digest/Ligate (BsaI / SapI / BsmBI)&quot;]
+    ORFs[&quot;Variant ORFs amplified with &lt;=35 nt Desalt Primers&quot;] --&gt; Stage2
+    Stage2 --&gt; Products[&quot;Final Tagged Constructs + Linked 2-Stage DAG Pedigree&quot;]
+</code></pre>
+<h3 id="31-dropout-cassette-layout">3.1 Dropout Cassette Layout<a class="header-anchor" href="#31-dropout-cassette-layout" aria-hidden="true">#</a></h3>
+<p>The <code>multistage_entry_vector</code> wizard constructs an intermediate Entry Vector containing:</p>
+<ol>
+<li>Optional <strong>N-terminal tag and linker</strong> (e.g., <code>His6</code> or <code>Strep_II</code> + <code>(GGGGS)3</code>) baked once into the Entry Vector backbone upstream of the left Type IIS overhang (verified once before cloning any ORFs).</li>
+<li>Divergent Type IIS recognition sites oriented so that restriction digestion <strong>excises both recognition sites cleanly</strong> along with an internal visible dropout marker (<code>sfGFP</code> fluorescence loss in <em>E. coli</em> or <code>lacZ</code> blue-to-white screening).</li>
+<li>Optional flanking <strong>promoter and terminator parts</strong> enclosing the recombined expression cassette cleanly in Stage 1.</li>
+</ol>
+<h3 id="32-selecting-between-bsai-sapi-and-bsmbi">3.2 Selecting Between <code>BsaI</code>, <code>SapI</code>, and <code>BsmBI</code><a class="header-anchor" href="#32-selecting-between-bsai-sapi-and-bsmbi" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Enzyme</th>
+<th style="text-align:left">Recognition / Cut</th>
+<th style="text-align:left">Default Overhang (<code>left</code> / <code>right</code>)</th>
+<th style="text-align:left">Optimal Temp</th>
+<th style="text-align:left">When to Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>BsaI</code></td>
+<td style="text-align:left"><code>GGTCTC (1/5)</code> (4 bp)</td>
+<td style="text-align:left"><code>AATG</code> / <code>GCTT</code></td>
+<td style="text-align:left"><code>37 °C</code></td>
+<td style="text-align:left">Default general-purpose MoClo / Golden Gate enzyme; wide ligase compatibility</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>BsmBI</code></td>
+<td style="text-align:left"><code>CGTCTC (1/5)</code> (4 bp)</td>
+<td style="text-align:left"><code>AATG</code> / <code>GCTT</code></td>
+<td style="text-align:left"><code>55 °C</code></td>
+<td style="text-align:left">Higher-temperature alternative when ORFs contain internal <code>BsaI</code> sites</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>SapI</code></td>
+<td style="text-align:left"><code>GCTCTTC (1/4)</code> (3 bp)</td>
+<td style="text-align:left"><code>ATG</code> / <code>GCT</code></td>
+<td style="text-align:left"><code>37 °C</code></td>
+<td style="text-align:left">Rare 7 bp cutter with 3 bp (single-codon) scarless overhangs for strict CDS frame continuity</td>
+</tr>
+</tbody>
+</table></div>
+<div class="alert alert-tip" role="note">
+  <div class="alert-title">Tip</div>
+  <div class="alert-body"><p>Avoid using a Type IIS enzyme whose recognition motif appears internally inside your backbone or variant ORFs, or run Stage 2 as sequential digestion + heat-inactivation followed by ligation if needed.</p>
+</div>
+</div>
+<h3 id="33-when-to-switch-to-hierarchical2stage">3.3 When to Switch to <code>hierarchical_2stage</code><a class="header-anchor" href="#33-when-to-switch-to-hierarchical2stage" aria-hidden="true">#</a></h3>
+<p>When an individual construct requires <strong>$\ge 5$ ordered fragments</strong> in a single assembly or contains <strong>shared repeats $\ge 16\text{ bp}$</strong> (such as identical <code>(GGGGS)</code> linker repeats or tandem regulatory modules), <code>cloning_strategy</code> recommends <strong><code>hierarchical_2stage</code></strong>: assemble stable sub-modules (e.g., <code>Parts 1+2</code> and <code>Parts 3+4+5</code>) first as sequence-verified intermediate donors before combining them in Stage 2.</p>
+<hr />
+<h2 id="4-two-stage-provenance-dag-quantitative-wet-lab-protocols">4. Two-Stage Provenance DAG &amp; Quantitative Wet-Lab Protocols<a class="header-anchor" href="#4-two-stage-provenance-dag-quantitative-wet-lab-protocols" aria-hidden="true">#</a></h2>
+<p>Every construct generated by <code>multistage_entry_vector</code> preserves a complete multi-stage provenance Directed Acyclic Graph (DAG):</p>
+<ol>
+<li><strong>Stage 1 Record (<code>{entry_name}</code>):</strong> Records parent backbone and dropout/linker/tag construction as a <code>HistoryNode</code>, exported alongside Stage 2 constructs.</li>
+<li><strong>Stage 2 Record (<code>{entry_name}_{orf_id}</code>):</strong> Records its <code>HistoryNode</code> (<code>multistage_entry_vector</code> / <code>golden_gate</code>) carrying <code>AncestorRef</code> links back to the materialized <strong>Stage 1 Entry Vector</strong> and the amplified ORF.</li>
+<li>Call <code>build_construct_pedigree(stage2_record)</code> and <code>compute_ancestor_provenance_spans(stage2_record)</code> to trace exact parent base coordinates across both stages.</li>
+</ol>
+<h3 id="41-quantitative-wet-lab-protocol-computations-nuklainhistoryprotocol">4.1 Quantitative Wet-Lab Protocol Computations (<code>nuklain.history.protocol</code>)<a class="header-anchor" href="#41-quantitative-wet-lab-protocol-computations-nuklainhistoryprotocol" aria-hidden="true">#</a></h3>
+<p>Passing any single- or multi-stage <code>SequenceRecord</code> into <code>build_cloning_protocol</code> or <code>export_cloning_protocol</code> generates an executable bench protocol containing:</p>
+<ul>
+<li><strong>Polymerase-Specific Numeric Thermocycling:</strong>
+<ul>
+<li>Nearest-neighbor template-binding $T_m$ plus polymerase offset loaded from <code>configs/cloning_standards/polymerases.toml</code> (e.g., <code>Q5</code>: <code>+3.0 °C</code> capped at <code>72.0 °C</code>; <code>Taq</code>: <code>-5.0 °C</code>; <code>Phusion</code>: <code>+3.0 °C</code>; DMSO adjustment of <code>-0.6 °C</code> per <code>% DMSO</code>).</li>
+<li>Quantitative extension time <code>ceil(amplicon_kb * extension_sec_per_kb)</code> (<code>20.0 s/kb</code> for <code>Q5</code>, <code>60.0 s/kb</code> for <code>Taq</code>).</li>
+<li>Step-level <code>thermocycler_program</code> blocks (<code>denature</code>, <code>anneal</code>, <code>extend</code>, <code>cycles</code>).</li>
+</ul>
+</li>
+<li><strong>Circular Template <code>DpnI</code> Digestion Advisories:</strong>
+<ul>
+<li>Whenever PCR uses a <strong>circular plasmid template</strong> (<code>SourceTopology == circular</code> or <code>ancestor.topology == &quot;circular&quot;</code>), the step emits an explicit <code>DpnI</code> advisory (<code>20 U DpnI</code> at <code>37 °C</code> for <code>15–60 min</code>) to destroy methylated parental plasmid background before transformation.</li>
+</ul>
+</li>
+<li><strong>Enzyme-Specific Digest Temperatures &amp; All Excised Bands:</strong>
+<ul>
+<li>Every restriction enzyme pulls <code>opt_temp_c</code> and heat-inactivation parameters from REBASE/enzyme catalog metadata (e.g., <code>SmaI</code> at <code>25 °C</code>, <code>BsmBI</code> at <code>55 °C</code>, <code>EcoRI</code>/<code>BsaI</code> at <code>37 °C</code>), splitting incompatible temperatures into sequential digest phases and reporting <strong>every excised band</strong> (<code>excised_byproduct_bp</code>, e.g., excised <code>sfGFP</code> dropout cassette size).</li>
+</ul>
+</li>
+<li><strong>Mass (<code>pmol -&gt; ng</code>) &amp; Optional Volume (<code>ng/uL -&gt; uL</code>) Pipetting Tables:</strong>
+<ul>
+<li>Computes DNA mass from length via $m\ (\text{ng}) = \text{pmol} \times \text{bp} \times 0.66$ (<code>backbone_ng</code> default <code>100 ng</code> at <code>1:1</code>, <code>1:2</code>, <code>1:3</code>, or <code>1:5</code> molar ratio). When <code>stock_concentrations_ng_ul</code> are supplied, computes exact microliter pipetting volumes (<code>volume_ul = mass_ng / stock_ng_ul</code>).</li>
+</ul>
+</li>
+<li><strong>Agarose Gel % Recommendation &amp; All Bands:</strong>
+<ul>
+<li>Selects <code>0.8%</code> (large plasmids <code>&gt;4 kb</code> or high dynamic range), <code>1.2%</code> (standard <code>500–4000 bp</code> digests/amplicons), or <code>1.8%</code> (small <code>&lt;500 bp</code> products/excised linkers) with matching DNA ladder (<code>1kb_plus</code> or <code>100bp</code>) and lists all expected linear and excised bands.</li>
+</ul>
+</li>
+<li><strong>Mandatory Wet-Lab Controls:</strong>
+<ul>
+<li>Every generated cloning protocol explicitly includes all five standard controls: <strong><code>NTC</code> (No-Template Control)</strong>, <strong><code>Uncut</code></strong>, <strong><code>Vector-Only</code></strong>, <strong><code>Parental (-)</code></strong>, and <strong><code>Positive (+)</code></strong>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="5-practical-cli-wizard-workflows-synthetic-examples">5. Practical CLI &amp; Wizard Workflows (Synthetic Examples)<a class="header-anchor" href="#5-practical-cli-wizard-workflows-synthetic-examples" aria-hidden="true">#</a></h2>
+<h3 id="51-comparing-2-vs-6-synthetic-variants-with-nkl-strategy">5.1 Comparing 2 vs 6 Synthetic Variants with <code>nkl strategy</code><a class="header-anchor" href="#51-comparing-2-vs-6-synthetic-variants-with-nkl-strategy" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash"><span class="c1"># Case 1 (N=2, 65 nt tail): Stage 1 setup exceeds per-variant savings -&gt; direct_1stage</span>
+nkl<span class="w"> </span>strategy<span class="w"> </span>--vector<span class="w"> </span>pSynReporter.nkl<span class="w"> </span>--insert-paths<span class="w"> </span>sfGFP_var1.fa<span class="w"> </span>--insert-paths<span class="w"> </span>sfGFP_var2.fa<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-variants<span class="w"> </span><span class="m">2</span><span class="w"> </span>--tail-len-nt<span class="w"> </span><span class="m">65</span><span class="w"> </span>--json
+
+<span class="c1"># Case 2 (N=6, 65 nt tail, (GGGGS)3 + His6 fusion): N &gt;= N* (4) -&gt; entry_vector_2stage</span>
+nkl<span class="w"> </span>strategy<span class="w"> </span>--vector<span class="w"> </span>pSynReporter.nkl<span class="w"> </span>--insert-length-bp<span class="w"> </span><span class="m">714</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--n-variants<span class="w"> </span><span class="m">6</span><span class="w"> </span>--tail-len-nt<span class="w"> </span><span class="m">65</span><span class="w"> </span>--linker-ids<span class="w"> </span><span class="s2">"(GGGGS)3"</span><span class="w"> </span>--tag-ids<span class="w"> </span>His6<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--entry-enzyme<span class="w"> </span>BsaI<span class="w"> </span>--vendor<span class="w"> </span>IDT<span class="w"> </span>--output-path<span class="w"> </span>oligos_entry.tsv<span class="w"> </span>--json
+</code></pre>
+<p>In Case 2:</p>
+<ul>
+<li><strong>Direct 1-Stage</strong> produces <code>85 nt</code> chimeric insert primers (<code>page_61_90nt</code> tier) and triggers <code>synthesis_tier_jump_triggered = true</code>.</li>
+<li><strong>Entry Vector 2-Stage</strong> keeps Stage 2 insert primers at <code>35 nt</code> (<code>desalt_&lt;=60nt</code> tier), reports <code>breakeven_variants = 4</code>, and exports a ready-to-order vendor <code>.tsv</code> file (<code>Name</code>, <code>Sequence_5_to_3</code>, <code>Length_nt</code>, <code>Scale_nmol</code>, <code>Purification</code>, <code>5prime_Mod</code>, <code>Notes/Cost_Tier_Warning</code>).</li>
+</ul>
+<h3 id="52-running-the-4-step-multistageentryvector-wizard">5.2 Running the 4-Step <code>multistage_entry_vector</code> Wizard<a class="header-anchor" href="#52-running-the-4-step-multistageentryvector-wizard" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash">nkl<span class="w"> </span>wizard<span class="w"> </span>run<span class="w"> </span>multistage_entry_vector<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--inputs<span class="w"> </span><span class="s1">'{"vector": "pSynReporter.nkl", "insert": "orfA.fa", "inserts": ["orfB.fa", "orfC.fa"], "cloning_method": "BsaI_MoClo", "dropout_marker": "sfGFP", "linker_id": "(GGGGS)3", "tag_id": "His6", "planned_variants": 6, "chimeric_tail_nt": 65, "entry_vector_name": "pSyn_Entry", "product_name": "pSyn_ORF_A", "vendor": "IDT"}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out-dir<span class="w"> </span>./build_entry
+</code></pre>
+<p>Outputs produced in <code>./build_entry</code> (and in UI Workbench Wizard Modals):</p>
+<ol>
+<li><code>constructs[0]</code> (<code>stage1_entry_vector</code>): <strong>Stage 1 Entry Vector</strong> (<code>pSyn_Entry</code>) with <code>BsaI</code> sites flanking <code>sfGFP</code> dropout + baked <code>His6</code>/<code>(GGGGS)3</code>.</li>
+<li><code>constructs[1]</code> (<code>stage2_recombined_construct</code>): <strong>Stage 2 Recombined Construct</strong> (<code>pSyn_ORF_A</code>) with <code>HistoryNode</code> pedigree linked to <code>pSyn_Entry</code>.</li>
+<li>Tables: <code>strategy_comparison</code> (<code>Direct vs Entry Vector Cost &amp; Break-Even</code>), <code>junction_translations</code> (<code>Stage 2 Junction Translations</code>, <code>in_frame_ok</code>), and <code>oligo_order_sheet</code> (<code>Stage 1 + Stage 2 Oligo Order Sheet</code>, with <code>&lt;=35 nt</code> Stage 2 desalt primers).</li>
+<li>Artifacts: <code>multistage_protocol</code> (2-stage quantitative bench protocol <code>.md</code>) and <code>oligos_tsv</code> (vendor oligo order sheet <code>.tsv</code>).</li>
+</ol>
+<h3 id="53-multi-part-soepcr-upgraded-gibsonhifi-28-parts">5.3 Multi-Part <code>soe_pcr</code> &amp; Upgraded <code>gibson_hifi</code> (2–8 Parts)<a class="header-anchor" href="#53-multi-part-soepcr-upgraded-gibsonhifi-28-parts" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong><code>soe_pcr</code> Wizard (<code>4</code> steps):</strong> Supply 2–8 ordered parts (with optional linkers from <code>configs/features/linkers_tags.toml</code> such as <code>(GGGGS)3</code>, <code>TEV</code>, <code>GSG</code>, <code>His6</code>). Calls the deterministic <code>soe_pcr</code> tool to design <code>2N</code> outer and chimeric overlap primers (<code>50–65 °C</code> overlap $T_m$), check CDS junction translation frames, build 2-stage SOE thermocycling conditions (<code>Stage 1</code> amplicon PCR + <code>Stage 2</code> overlap extension), simulate Stage 1 &amp; Stage 2 gel lanes, and export vendor <code>.tsv</code> oligos.</li>
+<li><strong><code>gibson_hifi</code> Wizard (<code>2–8</code> ordered parts):</strong> Supports <code>part_1..part_8</code>, ordered <code>fragments</code>, or backwards-compatible <code>insert_records</code>, optional <code>(start:end)</code> coordinate sub-slicing via <code>part_intervals</code>, <code>50 °C</code> ssDNA hairpin screening (<code>max_ssdna_hairpin_dg = -4.0 kcal/mol</code>), <code>&gt;=16 bp</code> junction/fragment repeat detection, NEB HiFi recommended incubation kinetics (<code>15 min</code> for 2–3 parts vs <code>60 min</code> for 4+ parts; <code>1:2</code> vs <code>1:1</code> molar ratio), and <code>.tsv</code> oligo export.</li>
+</ul>
+<h3 id="54-using-fred-nkl-fred-for-automated-multi-stage-design">5.4 Using Fred (<code>nkl fred</code>) for Automated Multi-Stage Design<a class="header-anchor" href="#54-using-fred-nkl-fred-for-automated-multi-stage-design" aria-hidden="true">#</a></h3>
+<p>When driving NuklAIn through the Fred copilot (<code>nkl fred</code>), Fred selects <code>cloning_strategy</code>, <code>soe_pcr</code>, or the <code>multistage_entry_vector</code> / <code>gibson_hifi</code> wizards whenever a request involves <code>&gt;= 4</code> variants, fusion linkers/tags pushing tails <code>&gt;60 nt</code>, or <code>&gt;= 5</code>-part assemblies, preserving single-transcript reproducibility and full DAG pedigree logs in <code>.nuklain/</code>.</p>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+id = "codon_optimize"
+cli_name = "codon-optimize"
+version = "0.2.0"
+category = "sequence"
+summary = "Multi-host CDS codon optimization, protein back-translation, RE/motif domestication, and GC-window smoothing."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "sequence_edit"
+
+[[scientific_sources]]
+title = "Sharp P.M., Li W.H. — The codon Adaptation Index—a measure of directional synonymous codon usage bias, and its potential applications (Nucleic Acids Res. 15:1281-1295)"
+doi = "10.1093/nar/15.3.1281"
+year = 1987
+
+[[scientific_sources]]
+title = "Nakamura Y., Gojobori T., Ikemura T. — Codon usage tabulated from international DNA sequence databases: status for the year 2000 (Nucleic Acids Res. 28:292)"
+doi = "10.1093/nar/28.1.292"
+year = 2000
+
+[[scientific_sources]]
+title = "Elzanowski A., Ostell J. — The Genetic Codes (NCBI Taxonomy Resource, Tables 1–33)"
+url = "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"
+year = 2019

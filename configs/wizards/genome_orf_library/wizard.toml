@@ -1,0 +1,267 @@
+# Wizard manifest for NuklAIn Whole-Genome / Multi-ORF Library Cloning Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "genome_orf_library"
+title = "Genome & Multi-ORF Library Cloning Wizard"
+category = "campaign"
+summary = "Pilot one representative ORF or scale across hundreds of bacterial/eukaryotic ORFs into an entry or expression vector with declarative CDS modifiers, 5'/3' fusion frame verification, and 96/384-well plate partitioning."
+version = "0.1.0"
+icon = "library"
+driver = "builtin"
+handler = "genome_orf_library"
+tags = ["genome", "orf", "library", "pilot", "batch", "plate", "modifiers"]
+
+[[steps]]
+id = "sources"
+title = "Select Genome & Destination Vector"
+description = "Choose the annotated source construct/genome and destination entry or expression vector."
+field_ids = ["source_construct", "destination_vector", "cloning_method", "vector_enzymes"]
+
+[[steps]]
+id = "selection"
+title = "Filter ORFs & Modifiers"
+description = "Filter target CDSs, choose an optional pilot gene, and configure N/C-terminal CDS modifiers."
+field_ids = [
+  "target_filter",
+  "min_orf_bp",
+  "max_orf_bp",
+  "pilot_target",
+  "normalize_alt_start_to_atg",
+  "strip_start_codon",
+  "strip_stop_codon",
+  "n_terminal_adapter",
+]
+
+[[steps]]
+id = "export"
+title = "Configure Plate & Output"
+description = "Select 96- or 384-well plate layout and optional output directory for TSV/plan artifacts."
+field_ids = ["plate_format", "out_dir"]
+
+[[fields]]
+id = "source_construct"
+label = "Source Genome / Multi-ORF Construct"
+type = "construct"
+required = true
+step_id = "sources"
+help = "Annotated genome/construct ID, file path, or SequenceRecord (auto-discovers ORFs if CDS features are absent)."
+
+[[fields]]
+id = "destination_vector"
+label = "Destination Entry / Expression Vector"
+type = "construct"
+required = true
+step_id = "sources"
+
+[[fields]]
+id = "cloning_method"
+label = "Cloning Method"
+type = "select"
+required = false
+default = "gibson"
+options = ["gibson", "golden_gate", "restriction_ligation"]
+step_id = "sources"
+
+[[fields]]
+id = "vector_enzymes"
+label = "Vector Linearization Enzymes (optional)"
+type = "text"
+required = false
+default = ""
+step_id = "sources"
+
+[[fields]]
+id = "target_filter"
+label = "Target Gene / Locus Filter (glob or comma list)"
+type = "text"
+required = false
+default = "*"
+step_id = "selection"
+
+[[fields]]
+id = "min_orf_bp"
+label = "Minimum ORF Length (bp)"
+type = "integer"
+required = false
+default = 90
+min = 3
+step_id = "selection"
+
+[[fields]]
+id = "max_orf_bp"
+label = "Maximum ORF Length (bp)"
+type = "integer"
+required = false
+default = 15000
+min = 3
+step_id = "selection"
+
+[[fields]]
+id = "pilot_target"
+label = "Pilot Target Gene / ORF ID"
+type = "text"
+required = false
+default = ""
+step_id = "selection"
+
+[[fields]]
+id = "normalize_alt_start_to_atg"
+label = "Normalize Alternative Start Codons (GTG/TTG/CTG -> ATG)"
+type = "boolean"
+required = false
+default = false
+step_id = "selection"
+
+[[fields]]
+id = "strip_start_codon"
+label = "Strip Native Start Codon"
+type = "boolean"
+required = false
+default = false
+step_id = "selection"
+
+[[fields]]
+id = "strip_stop_codon"
+label = "Strip Terminal Stop Codon (for C-terminal fusions)"
+type = "boolean"
+required = false
+default = false
+step_id = "selection"
+
+[[fields]]
+id = "n_terminal_adapter"
+label = "5' N-Terminal Adapter / Linker DNA"
+type = "text"
+required = false
+default = ""
+step_id = "selection"
+
+[[fields]]
+id = "plate_format"
+label = "Plate Format"
+type = "select"
+required = false
+default = "96"
+options = ["96", "384"]
+step_id = "export"
+
+[[fields]]
+id = "out_dir"
+label = "Output Directory (optional)"
+type = "text"
+required = false
+default = ""
+step_id = "export"
+
+[[outputs]]
+id = "assembled_constructs"
+title = "Cloned ORF Constructs"
+kind = "construct"
+
+[[outputs]]
+id = "plate_heatmap"
+title = "96 / 384 Library QC Heatmap"
+kind = "plate_heatmap"
+
+[[outputs]]
+id = "constructs_qc"
+title = "Construct QC & Fusion Frame Table"
+kind = "table"
+
+[[outputs]]
+id = "primers_order_tsv"
+title = "Plate-Partitioned Primer Order TSV"
+kind = "csv"
+
+[[outputs]]
+id = "campaign_plan_toml"
+title = "Validated Campaign Plan (.nklplan.toml)"
+kind = "report"
+
+[settings_schema.cloning_method]
+type = "string"
+options = ["gibson", "golden_gate", "restriction_ligation"]
+
+[settings_schema.plate_format]
+type = "string"
+options = ["96", "384"]
+
+[settings_schema.min_overlap_bp]
+type = "integer"
+min = 12
+max = 80
+unit = "bp"
+
+[settings_schema.golden_gate_enzyme]
+type = "string"
+options = ["BsaI", "BsmBI", "BbsI", "Esp3I"]
+
+[settings_schema.polymerase]
+type = "string"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+
+[settings_schema.target_tm]
+type = "number"
+min = 45.0
+max = 75.0
+unit = "C"
+
+[settings_schema.tm_method]
+type = "string"
+options = ["santalucia1998", "breslauer1986"]
+
+[settings_schema.salt_correction]
+type = "string"
+options = ["owczarzy2008", "owczarzy2004", "santalucia1998"]
+
+[settings_schema.min_primer_len]
+type = "integer"
+min = 12
+max = 40
+
+[settings_schema.max_primer_len]
+type = "integer"
+min = 15
+max = 60
+
+[settings_schema.max_tm_delta]
+type = "number"
+min = 0.5
+max = 15.0
+unit = "C"
+
+[settings_schema.max_hairpin_tm]
+type = "number"
+min = 20.0
+max = 80.0
+unit = "C"
+
+[settings_schema.min_dimer_dg]
+type = "number"
+min = -25.0
+max = 0.0
+unit = "kcal/mol"
+
+[settings_schema.genetic_code]
+type = "integer"
+min = 1
+max = 33
+
+[settings_schema.max_constructs]
+type = "integer"
+min = 1
+max = 5000
+
+[settings_schema.keep_native]
+type = "boolean"
+
+[settings_schema.n_terminal_trim_codons]
+type = "integer"
+min = 0
+max = 200
+
+[settings_schema.three_prime_adapter]
+type = "string"
+
+[settings_schema.extra_hooks]
+type = "array"

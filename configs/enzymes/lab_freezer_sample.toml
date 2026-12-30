@@ -1,0 +1,348 @@
+# Lab Freezer Restriction Enzyme Subset (NuklAIn Sample Inventory)
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+schema = "nkl-enzymes/1.0"
+name = "Lab Freezer Sample"
+description = "Representative everyday molecular cloning and Golden Gate enzyme subset."
+enzyme_names = [
+  "EcoRI",
+  "BamHI",
+  "HindIII",
+  "NdeI",
+  "XhoI",
+  "NcoI",
+  "NotI",
+  "SalI",
+  "SpeI",
+  "XbaI",
+  "PstI",
+  "KpnI",
+  "SacI",
+  "SmaI",
+  "EcoRV",
+  "DpnI",
+  "BsaI",
+  "BbsI",
+  "BsmBI",
+  "SapI",
+]
+
+[enzymes.EcoRI]
+site = "GAATTC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^AATTC"
+
+[enzymes.BamHI]
+site = "GGATCC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^GATCC"
+
+[enzymes.HindIII]
+site = "AAGCTT"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^AGCTT"
+
+[enzymes.NdeI]
+site = "CATATG"
+cut_top = 2
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CA^TATG"
+
+[enzymes.XhoI]
+site = "CTCGAG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^TCGAG"
+
+[enzymes.NcoI]
+site = "CCATGG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^CATGG"
+
+[enzymes.NotI]
+site = "GCGGCCGC"
+cut_top = 2
+cut_bottom = 6
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GC^GGCCGC"
+
+[enzymes.SalI]
+site = "GTCGAC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^TCGAC"
+
+[enzymes.SpeI]
+site = "ACTAGT"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^CTAGT"
+
+[enzymes.XbaI]
+site = "TCTAGA"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = true
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "T^CTAGA"
+
+[enzymes.PstI]
+site = "CTGCAG"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CTGCA^G"
+
+[enzymes.KpnI]
+site = "GGTACC"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GGTAC^C"
+
+[enzymes.SacI]
+site = "GAGCTC"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GAGCT^C"
+
+[enzymes.SmaI]
+site = "CCCGGG"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 25
+is_type_iis = false
+rebase_notation = "CCC^GGG"
+
+[enzymes.EcoRV]
+site = "GATATC"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GAT^ATC"
+
+[enzymes.DpnI]
+site = "GATC"
+cut_top = 2
+cut_bottom = 2
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = "dam"
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GA^TC"
+
+[enzymes.BsaI]
+site = "GGTCTC"
+cut_top = 7
+cut_bottom = 11
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "GGTCTC(1/5)"
+
+[enzymes.BbsI]
+site = "GAAGAC"
+cut_top = 8
+cut_bottom = 12
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "GAAGAC(2/6)"
+
+[enzymes.BsmBI]
+site = "CGTCTC"
+cut_top = 7
+cut_bottom = 11
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 55
+is_type_iis = true
+rebase_notation = "CGTCTC(1/5)"
+
+[enzymes.SapI]
+site = "GCTCTTC"
+cut_top = 8
+cut_bottom = 11
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "GCTCTTC(1/4)"

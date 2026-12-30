@@ -1,0 +1,95 @@
+# Virtual agarose gel electrophoresis preset for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+name = "gel_default"
+description = "Virtual agarose gel lane and DNA ladder style with high-contrast dark chamber and crisp size callouts."
+default_view_mode = "gel"
+
+[canvas]
+width = 920.0
+height = 680.0
+padding = 32.0
+dpi = 300
+background = "#FFFFFF"
+surface = "#F8FAFC"
+border = "#CBD5E1"
+text_primary = "#0F172A"
+text_secondary = "#475569"
+axis_stroke = "#334155"
+leader_stroke = "#64748B"
+leader_width = 1.0
+tick_stroke = "#94A3B8"
+
+[typography]
+font_family = "DejaVu Sans, Liberation Sans, Arial, sans-serif"
+mono_font_family = "DejaVu Sans Mono, Liberation Mono, monospace"
+title_size = 17.0
+subtitle_size = 11.0
+label_size = 9.5
+tick_size = 8.5
+sequence_size = 10.5
+gel_label_size = 9.5
+
+[circular]
+backbone_radius = 165.0
+feature_ring_radius = 165.0
+feature_track_width = 14.0
+feature_track_gap = 4.5
+primer_ring_offset = 18.0
+tick_length = 6.0
+callout_offset = 46.0
+hemisphere_margin = 20.0
+max_ring_lanes = 4
+
+[linear]
+track_height = 15.0
+track_gap = 6.0
+ruler_height = 26.0
+lane_height = 17.0
+primer_height = 12.0
+enzyme_row_height = 17.0
+max_feature_lanes = 8
+
+[sequence]
+bases_per_row = 80
+row_height = 50.0
+char_width = 8.0
+annotation_track_height = 11.0
+max_rows = 40
+
+[gel]
+gel_background = "#090E1A"
+well_color = "#1E293B"
+band_color = "#E0F2FE"
+ladder_band_color = "#4ADE80"
+lane_width = 62.0
+lane_gap = 26.0
+top_margin = 82.0
+bottom_margin = 44.0
+gel_percent = 1.0
+min_bp = 100
+max_bp = 15000
+
+[solver]
+label_padding_x = 4.0
+label_padding_y = 2.5
+min_slot_gap = 3.5
+callout_column_gap = 16.0
+max_iterations = 450
+allow_canvas_expansion = true
+char_width_factor = 0.62
+
+[palette]
+CDS = "#0EA5E9"
+promoter = "#22C55E"
+terminator = "#F43F5E"
+rep_origin = "#F59E0B"
+primer_bind = "#8B5CF6"
+misc_feature = "#64748B"
+rbs = "#14B8A6"
+gene = "#3B82F6"
+regulatory = "#10B981"
+protein_bind = "#A855F7"
+primer = "#7C3AED"
+enzyme = "#E11D48"
+default = "#475569"

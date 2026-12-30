@@ -1,0 +1,23 @@
+id = "translate"
+cli_name = "translate"
+version = "0.1.0"
+category = "sequence"
+summary = "6-frame, annotated CDS, and circular-aware ORF DNA/RNA translator supporting all 27 official assigned NCBI genetic codes (1–33)."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+
+[[scientific_sources]]
+title = "Elzanowski A., Ostell J. — The Genetic Codes (NCBI Taxonomy Resource, Tables 1–33)"
+url = "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"
+year = 2019
+
+[[scientific_sources]]
+title = "IUPAC-IUBMB Nomenclature for Incompletely Specified Bases in Nucleic Acid Sequences"
+doi = "10.1016/S0021-9258(17)34338-7"
+year = 1985
+
+[[scientific_sources]]
+title = "Swart E.C. et al. — Genetic codes with no dedicated stop codon: context-dependent translation termination (Cell 166:691-702)"
+doi = "10.1016/j.cell.2016.06.020"
+year = 2016

@@ -1,0 +1,173 @@
+# Wizard manifest for NuklAIn Codon Optimization & Synthesis Tiling Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "codon_optimization_synthesis"
+title = "Codon Optimization & Synthesis Tiling Wizard"
+category = "cloning"
+summary = "Optimize CDS codons for E. coli K-12, S. cerevisiae, or Human while deterministically eliminating forbidden restriction sites and >=6 bp homopolymers, reporting CAI/GC metrics, and tiling long sequences into overlapping synthesis blocks."
+version = "0.1.0"
+icon = "sparkles"
+driver = "builtin"
+handler = "codon_optimization_synthesis"
+tags = ["codon_optimization", "cai", "domestication", "synthesis", "tiling"]
+
+[[steps]]
+id = "input"
+title = "Select CDS & Host Organism"
+description = "Choose the CDS or plasmid construct and target expression host."
+field_ids = ["cds_construct", "cds_feature_id", "host_organism"]
+
+[[steps]]
+id = "constraints"
+title = "Configure Domestication & Synthesis Tiling"
+description = "Specify forbidden restriction sites, homopolymer limits, and synthesis fragment tiling parameters."
+field_ids = [
+  "avoid_enzymes",
+  "max_homopolymer_bp",
+  "max_tile_bp",
+  "tile_overlap_bp",
+  "tile_adapter_mode",
+  "product_name",
+]
+
+[[fields]]
+id = "cds_construct"
+label = "CDS or Annotated Construct"
+type = "construct"
+required = true
+step_id = "input"
+
+[[fields]]
+id = "cds_feature_id"
+label = "Target CDS Feature ID (optional)"
+type = "text"
+required = false
+default = ""
+step_id = "input"
+
+[[fields]]
+id = "host_organism"
+label = "Target Host Organism"
+type = "select"
+required = false
+default = "ecoli_k12"
+options = ["ecoli_k12", "s_cerevisiae", "human"]
+step_id = "input"
+
+[[fields]]
+id = "avoid_enzymes"
+label = "Avoid Restriction Enzymes (comma list)"
+type = "text"
+required = false
+default = "BsaI, BsmBI"
+step_id = "constraints"
+
+[[fields]]
+id = "max_homopolymer_bp"
+label = "Max Homopolymer Run Length (bp)"
+type = "integer"
+required = false
+default = 5
+min = 4
+max = 12
+step_id = "constraints"
+
+[[fields]]
+id = "max_tile_bp"
+label = "Max Synthesis Tile Length (bp)"
+type = "integer"
+required = false
+default = 1500
+min = 150
+max = 5000
+step_id = "constraints"
+
+[[fields]]
+id = "tile_overlap_bp"
+label = "Synthesis Tile Overlap (bp)"
+type = "integer"
+required = false
+default = 30
+min = 15
+max = 120
+step_id = "constraints"
+
+[[fields]]
+id = "tile_adapter_mode"
+label = "Tile Assembly Adapter Mode"
+type = "select"
+required = false
+default = "gibson"
+options = ["gibson", "golden_gate", "none"]
+step_id = "constraints"
+
+[[fields]]
+id = "product_name"
+label = "Optimized Construct Name"
+type = "text"
+required = false
+default = "optimized_cds"
+step_id = "constraints"
+
+[[outputs]]
+id = "optimized_construct"
+title = "Optimized & Domesticated Construct"
+kind = "construct"
+
+[[outputs]]
+id = "optimization_metrics"
+title = "CAI, GC% & Domestication Metrics"
+kind = "table"
+
+[[outputs]]
+id = "synthesis_tiles"
+title = "Overlapping Synthesis Tiles"
+kind = "table"
+
+[settings_schema.host_organism]
+type = "string"
+options = ["ecoli_k12", "s_cerevisiae", "human"]
+
+[settings_schema.genetic_code]
+type = "integer"
+min = 1
+max = 33
+
+[settings_schema.max_homopolymer_bp]
+type = "integer"
+min = 4
+max = 12
+unit = "bp"
+
+[settings_schema.max_tile_bp]
+type = "integer"
+min = 150
+max = 5000
+unit = "bp"
+
+[settings_schema.tile_overlap_bp]
+type = "integer"
+min = 15
+max = 120
+unit = "bp"
+
+[settings_schema.golden_gate_enzyme]
+type = "string"
+options = ["BsaI", "BsmBI", "BbsI", "Esp3I"]
+
+[settings_schema.target_gc_min]
+type = "number"
+min = 25.0
+max = 60.0
+unit = "%"
+
+[settings_schema.target_gc_max]
+type = "number"
+min = 40.0
+max = 75.0
+unit = "%"
+
+[settings_schema.seed]
+type = "integer"
+min = 0
+max = 999999

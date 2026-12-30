@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn — Development Progress &amp; Wave Log</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/dev_history/progress.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-development-progress-wave-log">NuklAIn — Development Progress &amp; Wave Log</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-roadmap-overview">Wave Roadmap Overview</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-0-pixi-bootstrap-contract-spine-completed">Wave 0 — Pixi Bootstrap &amp; Contract Spine (COMPLETED)</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-1-core-engine-multi-format-io-cli-mcp-fred-daemon-completed-wave-1-verified">Wave 1 — Core Engine, Multi-Format I/O, CLI, MCP, Fred &amp; Daemon (COMPLETED · [Wave 1 Verified])</a></li>
+      <li class="toc-item toc-level-3"><a href="#1-core-storage-history-dag-pluggable-storage-nkl-serializer-verified-13">1. @core-storage — History DAG, Pluggable Storage &amp; .nkl Serializer (VERIFIED · #13)</a></li>
+      <li class="toc-item toc-level-3"><a href="#2-format-io-multi-format-sequence-io-convertseqedit-anonymous-examples-suite-verified-16">2. @format-io — Multi-Format Sequence I/O, convert/seq_edit &amp; Anonymous Examples/ Suite (VERIFIED · #16)</a></li>
+      <li class="toc-item toc-level-3"><a href="#3-surface-fred-registry-executionrecorder-cli-mcp-fred-agent-daemon-verified-18-19">3. @surface-fred — Registry, ExecutionRecorder, CLI, MCP, Fred Agent &amp; Daemon (VERIFIED · #18, #19)</a></li>
+      <li class="toc-item toc-level-3"><a href="#4-verifier-independent-read-only-bio-qa-audit-verified-21">4. @verifier — Independent Read-Only Bio-QA Audit (VERIFIED · #21)</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-2-remaining-built-in-tools-campaign-engine-headless-figures-completed-wave-2-verified">Wave 2 — Remaining Built-In Tools, Campaign Engine &amp; Headless Figures (COMPLETED · [Wave 2 Verified])</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-3-fast-tauri-v2-browser-workbench-ui-fred-prompt-dock-mol-3d-sync-v10-release-completed-wave-3-verified">Wave 3 — Fast Tauri v2 + Browser Workbench UI, Fred Prompt Dock, Mol* / 3D Sync &amp; v1.0 Release (COMPLETED · [Wave 3 Verified])</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-4-ui-overhaul-extensible-wizards-autonomous-fred-completed-wave-4-verified">Wave 4 — UI Overhaul, Extensible Wizards &amp; Autonomous Fred (COMPLETED · [Wave 4 Verified])</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-5-ui-polish-toml-controls-pedigree-protocol-export-whole-genome-scaling-agentic-mcp-completed-wave-5-verified">Wave 5 — UI Polish, TOML Controls, Pedigree &amp; Protocol Export, Whole-Genome Scaling &amp; Agentic MCP (COMPLETED · [Wave 5 Verified])</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-6-smart-wet-lab-cloning-multi-stage-entry-vectors-sangeralignment-bio-connectors-fred-skills-ui-polish-completed-wave-6-verified">Wave 6 — Smart Wet-Lab Cloning, Multi-Stage Entry Vectors, Sanger/Alignment, Bio-Connectors, Fred Skills &amp; UI Polish (COMPLETED · [Wave 6 Verified])</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-7-agentic-ergonomics-thinking-modes-snapgene-enzyme-ux-resilient-port-binding-annotation-inheritance-completed-wave-7-verified">Wave 7 — Agentic Ergonomics, Thinking Modes, SnapGene Enzyme UX, Resilient Port Binding &amp; Annotation Inheritance (COMPLETED · [Wave 7 Verified])</a></li>
+      <li class="toc-item toc-level-2"><a href="#wave-8-v020-architecture-rethinking-new-cloningqc-features-portable-distribution-completed">Wave 8 — v0.2.0 Architecture Rethinking, New Cloning/QC Features &amp; Portable Distribution (COMPLETED)</a></li>
+      <li class="toc-item toc-level-2"><a href="#8-gate-ci-verification-scorecard-planmd-9">8-Gate CI Verification Scorecard (plan.md §9)</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-development-progress-wave-log">NuklAIn — Development Progress &amp; Wave Log<a class="header-anchor" href="#nuklain-development-progress-wave-log" aria-hidden="true">#</a></h1>
+<p><a href="plan.html">Architecture &amp; Swarm Plan</a> · <a href="ui_plan.html">Wave 4 UI &amp; Wizards Plan</a> · <a href="../waves/wave_5.html">Wave 5 Record</a> · <a href="../waves/wave_6.html">Wave 6 Record</a> · <a href="wave6_plan.html">Wave 6 Plan</a> · <a href="../waves/wave_7.html">Wave 7 Record</a> · <a href="wave7_plan.html">Wave 7 Plan</a> · <a href="../multistage_cloning_guide.html">Multi-Stage Cloning Guide</a> · <a href="../agentic_mcp_guide.html">Agentic &amp; MCP Guide</a> · <a href="../../README.html">Repository README</a> · <a href="../waves/wave_0.html">Wave 0 Record</a> · <a href="../waves/wave_1.html">Wave 1 Record</a> · <a href="../waves/wave_2.html">Wave 2 Record</a> · <a href="../waves/wave_3.html">Wave 3 Record</a> · <a href="../waves/wave_4_ui.html">Wave 4 Record</a> · <a href="../../CONTRIBUTING.html">Contributing Guide</a> · <a href="../../SECURITY.html">Security Policy</a></p>
+<hr />
+<h2 id="wave-roadmap-overview">Wave Roadmap Overview<a class="header-anchor" href="#wave-roadmap-overview" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">Wave</th>
+<th style="text-align:left">Phase &amp; Scope</th>
+<th style="text-align:left">Status</th>
+<th style="text-align:left">Detailed Wave Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>Wave 0</strong></td>
+<td style="text-align:left">Pixi Bootstrap (<code>linux-64</code> &amp; <code>win-64</code>), Identity Lock, Contract Spine &amp; CI Gates</td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_0.html">docs/waves/wave_0.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 1</strong></td>
+<td style="text-align:left">Core History DAG &amp; Pluggable Storage, Multi-Format I/O (<code>sgffp</code> + INSDC/GFF3/OC), Registry, CLI, MCP, Fred &amp; Daemon</td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_1.html">docs/waves/wave_1.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 2</strong></td>
+<td style="text-align:left">13 New Built-In Tools (<code>16</code> total + <code>example_gc_window</code>), Declarative <code>configs/*.toml</code>, Batch Campaign Engine &amp; Headless Figures</td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_2.html">docs/waves/wave_2.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 3</strong></td>
+<td style="text-align:left">Fast Tauri v2 + Browser Workbench UI, Fred Prompt Dock, Mol* / 3D Sync, E2E Suite &amp; v1.0 Release</td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_3.html">docs/waves/wave_3.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 4</strong></td>
+<td style="text-align:left">Plain-Text UI Configs, 8 Extensible TOML Wizards, <code>ChangeJournal</code> + <code>bwrap</code> Sandbox, Autonomous CLI/UI Fred &amp; <code>T1</code>–<code>T24</code> Workbench Overhaul</td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_4_ui.html">docs/waves/wave_4_ui.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 5</strong></td>
+<td style="text-align:left">Plain-Text TOML UI Live Controls, Compact Chrome &amp; 9 Context Menus, 2-Click Digest, Pedigree Subway &amp; Protocol Export, Pilot-to-Scale 1,000-CDS ORF Library Wizard, Live <code>--attach-ui</code> MCP + <code>.md</code> Agent Switcher + <code>nkl ui audit</code> &amp; <code>B11</code>–<code>B15</code></td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_5.html">docs/waves/wave_5.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 6</strong></td>
+<td style="text-align:left">Smart Wet-Lab Cloning (<code>enzyme_info</code>, <code>soe_pcr</code>, Multi-Stage Entry Vectors, <code>align</code>, Sanger <code>.ab1</code>/Nanopore, Combined Connectors), PCR <code>Tm</code>/<code>Ta</code> Controls, Contrast &amp; Selection UI, Fred Skills/Calibrated Guards/Qwen Profiles, <code>opencode</code>/<code>agy</code> Fixes &amp; <code>B16</code>–<code>B22</code></td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_6.html">docs/waves/wave_6.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 7</strong></td>
+<td style="text-align:left">Unified <code>&lt;36 KB</code> Ergonomic Schemas, Strict Validation &amp; Aliases, <code>off|fast|auto|deep</code> Thinking Modes, Dynamic Port Fallback, 47-Enzyme Default <code>.txt</code> Sets, <code>ch</code>-Grid Enzyme UI, <code>1..N</code> Digest &amp; Fragment Saver, Full Partial/Primer/3D Inheritance, <code>pBAD</code> Vectors + Bonus QoL (<code>W7-B1</code>–<code>W7-B5</code>) &amp; 12-Task Cross-Model Benchmark</td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../waves/wave_7.html">docs/waves/wave_7.html</a></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Wave 8 (<code>v0.2.0</code>)</strong></td>
+<td style="text-align:left">Architecture Rethinking (<code>nuklain.resources</code>, <code>tools._common</code>, <code>wizards/impl/</code>, <code>daemon/routes/</code>), <code>codon_optimize</code>, Sequencing Primer-Walk, Construct QC Audit + UI, Isolated Installer (<code>install.sh</code>/<code>install.ps1</code>) &amp; Standalone Bundle, v0.2.0 Release &amp; Staging Refresh</td>
+<td style="text-align:left"><code>COMPLETED</code></td>
+<td style="text-align:left"><a href="../../CHANGELOG.html">CHANGELOG.html</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="wave-0-pixi-bootstrap-contract-spine-completed">Wave 0 — Pixi Bootstrap &amp; Contract Spine (<code>COMPLETED</code>)<a class="header-anchor" href="#wave-0-pixi-bootstrap-contract-spine-completed" aria-hidden="true">#</a></h2>
+<p>Full details and file inventory are recorded in <a href="../waves/wave_0.html">Wave 0 Completion Record</a>.</p>
+<ul>
+<li><strong>Baseline Commit:</strong> <code>ed2eba8</code> (<code>Wave 0: NuklAIn contract spine, Pixi lock, and CI gates</code>, <code>47 files changed, 9909 insertions(+)</code>)</li>
+<li><strong>Environment:</strong> Pixi lock (<code>pixi.lock</code>) resolved on <code>linux-64</code> and <code>win-64</code> (Python <code>3.12.*</code>, <code>nodejs &gt;=20,&lt;23</code>, <code>pnpm &gt;=9</code>).</li>
+<li><strong>Contract Spine:</strong> 14 typed Python source files in <code>packages/core/src/nuklain/</code> (<code>identity.py</code>, <code>config.py</code>, <code>model/</code>, <code>registry/spec.py</code>, <code>storage/protocols.py</code>, skeleton <code>cli/app.py</code> and <code>daemon/server.py</code>) plus auto-generated <code>packages/ui/src/generated/schemas.ts</code>.</li>
+<li><strong>Verified Baseline Gates:</strong>
+<ul>
+<li><code>pytest tests/unit/test_wave0_spine.py</code>: <strong>5/5 passing</strong></li>
+<li><code>mypy --strict packages/core/src/nuklain</code>: <strong>14/14 source files clean</strong></li>
+<li><code>ruff check</code>, <code>scripts/md_to_html.py --check</code>, and <code>scripts/check_attribution_and_docs.py</code> (attribution + zero-leak): <strong>passing</strong></li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="wave-1-core-engine-multi-format-io-cli-mcp-fred-daemon-completed-wave-1-verified">Wave 1 — Core Engine, Multi-Format I/O, CLI, MCP, Fred &amp; Daemon (<code>COMPLETED</code> · <code>[Wave 1 Verified]</code>)<a class="header-anchor" href="#wave-1-core-engine-multi-format-io-cli-mcp-fred-daemon-completed-wave-1-verified" aria-hidden="true">#</a></h2>
+<p>Wave 1 executed across disjoint worker ownership pods and passed full integrated Bio-QA verification (<code>#21</code>, details in <a href="../waves/wave_1.html">Wave 1 Completion &amp; Verification Record</a>):</p>
+<h3 id="1-core-storage-history-dag-pluggable-storage-nkl-serializer-verified-13">1. <code>@core-storage</code> — History DAG, Pluggable Storage &amp; <code>.nkl</code> Serializer (<code>VERIFIED</code> · <code>#13</code>)<a class="header-anchor" href="#1-core-storage-history-dag-pluggable-storage-nkl-serializer-verified-13" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/history/</code> (<code>__init__.py</code>, <code>dag.py</code>): immutable forward/reverse delta engine (<code>apply_patch_fwd</code>, <code>apply_patch_rev</code>, <code>record_operation</code>, <code>checkout_state</code> &lt; 1 ms across 50 ops on 10 kb plasmid, <code>diff_states</code>, <code>diff_ops</code>) covering <code>ins</code>, <code>del</code>, <code>rep</code>, <code>rot</code>, <code>feat_add</code>, <code>feat_del</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/io/nkl_json.py</code>: Record-Compact Deterministic JSON (<code>dumps_nkl</code>, <code>loads_nkl</code>, <code>save_nkl</code>, <code>load_nkl</code>) with <code>.nkl</code>/<code>.nkl.gz</code> (<code>mtime=0</code>), 80-col <code>current.seq</code> chunks, omitted defaults/<code>None</code>, and deterministic single-line sorted records.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/storage/</code>: <code>InlineHistoryStore</code>, <code>SQLiteHistoryStore</code> (WAL + SHA-256 ancestor deduplication), <code>HybridHistoryStore</code> (with <code>embed_full_history</code>), <code>JsonlLogStore</code> (size rotation + backup count), <code>SQLiteLogStore</code> (WAL + <code>query</code>, <code>get_run</code>, <code>stats_by_tool</code> p50/p95, <code>prune</code> + vacuum), and <code>factory.py</code> reading <code>configs/storage.toml</code> &amp; <code>configs/logging.toml</code> (<code>storage/protocols.py</code> untouched).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Tests &amp; Audit (<code>#13</code>): <code>tests/unit/test_history_and_storage.py</code> (7 unit) &amp; <code>tests/property/test_circular_and_dag.py</code> (3 Hypothesis property) + 5 Wave 0 tests = <strong>15 passed, 0 skipped</strong>; <code>ruff check</code>, <code>mypy --strict</code> (<code>10</code> source files), and <code>check_attribution_and_docs.py</code> (<code>119</code> files) <strong>PASSED</strong>.</li>
+</ul>
+<h3 id="2-format-io-multi-format-sequence-io-convertseqedit-anonymous-examples-suite-verified-16">2. <code>@format-io</code> — Multi-Format Sequence I/O, <code>convert</code>/<code>seq_edit</code> &amp; Anonymous <code>Examples/</code> Suite (<code>VERIFIED</code> · <code>#16</code>)<a class="header-anchor" href="#2-format-io-multi-format-sequence-io-convertseqedit-anonymous-examples-suite-verified-16" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/io/</code> (<code>__init__.py</code>, <code>dispatch.py</code>, <code>fasta.py</code>, <code>genbank.py</code>, <code>embl.py</code>, <code>gff3.py</code>, <code>opencloning.py</code>, <code>snapgene_io.py</code>): lossless <code>load_sequence</code> / <code>save_sequence</code> across <code>.nkl</code>/<code>.nkl.gz</code> (via <code>nuklain.io.nkl_json</code>), SnapGene <code>.dna</code>/<code>.rna</code>/<code>.prot</code> (<code>sgffp</code>), GenBank/EMBL (origin-spanning <code>join(complement(...))</code>), FASTA/multi-FASTA, GFF3, OpenCloning <code>.oc.json</code>, and TSV/CSV export (<code>io/nkl_json.py</code> untouched).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Built-in 5-file tools: <code>packages/core/src/nuklain/tools/convert/</code> (<code>cli_name = &quot;convert&quot;</code>) and <code>packages/core/src/nuklain/tools/seq_edit/</code> (<code>cli_name = &quot;edit&quot;</code>), each with <code>manifest.toml</code>, 4-section <code>README.md</code> + <code>README.html</code>, <code>schema.py</code>, <code>tool.py</code> (<code>SPEC</code>), and unit tests.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>tests/fixtures/</code> (<code>6</code> synthetic public fixtures) &amp; <code>tests/unit/test_examples_anonymous.py</code> (confidentiality-audited: numeric indices only, cleans temp files, logs/stores zero filenames/metadata).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Audit (<code>#16</code>, <code>32</code> owned files): <code>ruff check</code> &amp; <code>mypy --strict</code> (<code>20</code> source files) <strong>PASSED</strong>; <code>pytest</code> <strong>12 passed, 0 skipped</strong> (<code>6</code> convert, <code>5</code> seq_edit incl. Hypothesis, <code>1</code> anonymous <code>Examples/</code> round-trip); <code>md_to_html.py --check</code> (<code>2/2</code>) &amp; <code>check_attribution_and_docs.py</code> (<code>124</code> files) <strong>PASSED</strong>.</li>
+</ul>
+<h3 id="3-surface-fred-registry-executionrecorder-cli-mcp-fred-agent-daemon-verified-18-19">3. <code>@surface-fred</code> — Registry, ExecutionRecorder, CLI, MCP, Fred Agent &amp; Daemon (<code>VERIFIED</code> · <code>#18</code>, <code>#19</code>)<a class="header-anchor" href="#3-surface-fred-registry-executionrecorder-cli-mcp-fred-agent-daemon-verified-18-19" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/registry/</code> (<code>loader.py</code>, <code>recorder.py</code>, <code>__init__.py</code>): dynamic 5-file tool/plugin auto-discovery, <code>ToolRegistry</code>, and <code>run_tool</code> with 4-layer <code>ConfigResolver</code> precedence, <code>redact_secrets</code>, and deterministic <code>replay_spec</code> (<code>registry/spec.py</code> untouched; wired to <code>storage.factory.create_log_store</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Built-in 5-file <code>logs</code> tool (<code>packages/core/src/nuklain/tools/logs/</code> — <code>tail</code>, <code>stats</code>, <code>show</code>, <code>replay</code>) and reference plugin <code>plugins/example_gc_window/</code> (deterministic sliding circular/linear GC fraction; <code>tools/__init__.py</code> untouched).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/cli/</code> (<code>app.py</code>, <code>auto_typer.py</code>, <code>commands_core.py</code>): dynamic Typer commands + <code>about</code>, <code>inspect</code>, <code>history</code>, <code>logs</code>, <code>docs</code>, <code>plugin</code>, <code>fred</code>, <code>mcp</code>, <code>ui</code>, <code>daemon</code> (preserving <code>--version</code> &amp; attribution epilog; <code>NO_STANDALONE_FRED_OK</code> — <code>nkl</code>, <code>nuklain</code>, <code>nuklain-daemon</code> only).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/mcp/server.py</code>: <code>create_mcp_server(registry)</code> using <code>mcp.server.mcpserver.MCPServer</code>, registering all <code>ActionSpec</code> tools, <code>nuklain://docs/&lt;tool_id&gt;</code> resources, and <code>logs_query</code>/<code>logs_stats</code>/<code>logs_replay</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>packages/core/src/nuklain/agent/fred.py</code> &amp; <code>packages/core/src/nuklain/daemon/server.py</code>: OpenAI-compatible <code>FredAgent</code> (<code>configs/llm_profiles.toml</code>, <code>configs/prompts/fred_system.md</code>, keyring/env API keys, typed async step events, <code>checkpoint</code>/<code>revert</code> DAG undo) and FastAPI localhost daemon with ephemeral bearer token (<code>/api/health</code>, <code>/api/tools</code>, <code>/ws/fred</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Tests &amp; Smoke Checks (<code>#18</code>, <code>#19</code>): <code>15 passed, 0 skipped</code> across <code>test_logs.py</code>, <code>test_example_gc_window.py</code>, <code>test_surfaces_and_fred.py</code>, and <code>test_five_path_determinism.py</code>; <code>nkl docs logs --json</code>, <code>nkl example-gc-window --help</code>, <code>nkl plugin list --all --json</code> (<code>4</code> tools), and <code>nkl plugin check --json</code> (<code>ok: true</code>) passed.</li>
+</ul>
+<h3 id="4-verifier-independent-read-only-bio-qa-audit-verified-21">4. <code>@verifier</code> — Independent Read-Only Bio-QA Audit (<code>VERIFIED</code> · <code>#21</code>)<a class="header-anchor" href="#4-verifier-independent-read-only-bio-qa-audit-verified-21" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Audited <code>@core-storage</code> isolation (<code>12</code> owned files) and gates (<code>#13</code>: <code>15 passed</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Audited <code>@format-io</code> isolation (<code>32</code> owned files), confidentiality, and gates (<code>#16</code>: <code>12 passed</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Audited <code>@surface-fred</code> ownership, 5-file contracts, <code>NO_STANDALONE_FRED_OK</code> (<code>13</code> CLI commands in <code>nkl --help</code>), and cross-module integration (<code>storage.factory</code>, <code>history.dag</code>, <code>io.dispatch</code>, <code>io.nkl_json</code>) (<code>#19</code>, <code>#21</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Post-<code>#20</code> <code>[Wave 1 Verified]</code> gates (<code>#21</code>): <code>ruff check packages scripts tests plugins</code> <strong>PASSED</strong>; <code>mypy --strict packages/core/src/nuklain</code> (<code>54</code> source files) &amp; <code>+ plugins</code> (<code>60</code> source files) <strong>PASSED</strong>; <code>pytest -v</code> <strong>42 passed, 0 failed, 0 skipped in 4.71s</strong> (1 Hypothesis warning); <code>md_to_html.py --check</code> (<code>13</code> files) &amp; <code>check_attribution_and_docs.py</code> (<code>124</code> files) <strong>PASSED</strong>.</li>
+</ul>
+<hr />
+<h2 id="wave-2-remaining-built-in-tools-campaign-engine-headless-figures-completed-wave-2-verified">Wave 2 — Remaining Built-In Tools, Campaign Engine &amp; Headless Figures (<code>COMPLETED</code> · <code>[Wave 2 Verified]</code>)<a class="header-anchor" href="#wave-2-remaining-built-in-tools-campaign-engine-headless-figures-completed-wave-2-verified" aria-hidden="true">#</a></h2>
+<p>Wave 2 completed across 8 audited worker pods (<code>@renderer</code>, <code>@primers-pcr</code>, <code>@prot-translate</code>, <code>@cut-join</code>, <code>@motif-fetch</code>, <code>@motif-qa</code>, <code>@assembly-pod</code>, <code>@campaign-pod</code>) and passed full integrated Bio-QA verification (<code>#80</code>, details in <a href="../waves/wave_2.html">Wave 2 Completion &amp; Verification Record</a>):</p>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>All 13 Wave 2 Built-In 5-File Tools</strong> (<code>packages/core/src/nuklain/tools/</code> — <code>16</code> total built-in tools + <code>example_gc_window</code> = <code>17</code> registry entries, <code>20</code> MCP tools):
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <code>translate</code> (<code>nkl translate</code> — 1/3/6-frame, annotated CDS, circular origin-wrapping ORF scan, all 27 official assigned NCBI genetic codes 1–33)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>protein_props</code> (<code>nkl protein</code> — ExPASy average/monoisotopic MW, Bjellqvist pI, Pace <code>A280</code> reduced/cystine, GRAVY, aliphaticity, instability, protease cuts)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>digest</code> (<code>nkl digest</code> — REBASE <code>+1</code>/<code>-1</code> IUPAC cut &amp; Dam/Dcm/CpG/DpnI methylation filtering, terminal overhang metadata, Helling/Southern virtual agarose gel prediction)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>primer_design</code> (<code>nkl primers</code> — <code>pair</code>/<code>overhang</code>/<code>sdm</code> modes, SantaLucia 1998 / Owczarzy 2004–2008 <code>Tm</code>, <code>primer3</code> hairpins/dimers/3′-stability QC)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>pcr</code> (<code>nkl pcr</code> — 3′-anchored linear &amp; circular origin-wrapping PCR, feature inheritance, off-target scan, DAG provenance)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>ligation</code> (<code>nkl ligate</code> — sticky-end, blunt, 5′-phosphate, Klenow fill, directional ring closure, multi-parent DAG provenance)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>gibson</code> (<code>nkl gibson</code> — terminal k-mer overlap graph solver, optional tail primer design, reading-frame check, multi-parent DAG provenance)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>golden_gate</code> (<code>nkl golden-gate</code> — Type IIS <code>BsaI</code>/<code>BsmBI</code>/<code>BbsI</code>/<code>SapI</code>/<code>PaqCI</code> scar-free ring closure, silent CDS domestication, offline Potapov/Pryor fidelity &amp; MoClo/YTK syntax check)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>crispr_design</code> (<code>nkl crispr</code> — circular/linear PAM scan, Doench-inspired scorer, 0–3 bp mismatch indexer, <code>BbsI</code>/<code>BsaI</code>/<code>BsmBI</code>/<code>SapI</code> oligos, circular <code>hdr_arm_bp</code> homology arms)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>annotate</code> (<code>nkl annotate</code> — fast k-mer seed index, banded extension &amp; 6-frame translated interval matcher across TOML/FASTA libraries)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>connectors</code> (<code>nkl fetch</code> &amp; <code>nkl blast</code> — offline-fixture &amp; mock-transport <code>httpx</code> clients for NCBI, UniProt, RCSB PDB, AlphaFold DB &amp; BLAST with SHA-256 cache &amp; <code>Structure3DRef</code>)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>render_figure</code> (<code>nkl render</code> — headless deterministic <code>svg</code>/<code>png</code>/<code>jpg</code>/<code>pdf</code> (<code>invariant=1</code>) export across <code>circular</code>, <code>linear</code>, <code>sequence</code>, and <code>gel</code> views)</li>
+<li class="task-item"><input type="checkbox" disabled checked> <code>campaign_run</code> (<code>nkl campaign run</code> — 5-file wrapper for <code>.nklplan.toml</code> multi-construct batch cloning campaigns)</li>
+</ul>
+</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Declarative Scientific Configs (<code>configs/</code>):</strong> <code>enzymes/</code> (<code>rebase_commercial.toml</code>, <code>lab_freezer_sample.toml</code>), <code>features/</code> (<code>plasmid_core.toml</code>, <code>crispr_elements.toml</code>), <code>cloning_standards/</code> (<code>polymerases.toml</code>, <code>moclo_ytk.toml</code>), <code>figure_presets/</code> (<code>publication_light.toml</code>, <code>snapgene_classic.toml</code>, <code>compact_qc.toml</code>, <code>gel_default.toml</code>), <code>connectors/endpoints.toml</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>High-Throughput Campaign Engine (<code>packages/core/src/nuklain/pipeline/</code> + <code>cli/commands_core.py</code>):</strong> <code>.nklplan.toml</code> Pydantic validator (<code>CampaignPlan</code>), deterministic <code>ProcessPoolExecutor</code> index-sorted execution (<code>run_campaign</code>), <code>.nkl</code>/<code>.dna</code>/<code>.gb</code> outputs, <code>primers_order.tsv</code>, <code>campaign_qc.tsv</code>, <code>campaign_manifest.json</code>, and <code>campaign_report.{md,html}</code> (<code>nkl campaign run</code>, <code>nkl blast</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Headless Renderer (<code>packages/core/src/nuklain/render/</code>):</strong> JSON <code>FigureSceneGraph</code>, <code>PlacedLabel</code>, <code>LayoutDiagnostics</code>, angular/swimlane collision-free label placer (<code>layout_diagnostics.collisions == 0</code>), virtual gel renderer, and deterministic exporters.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Wave 2 Exit Gate (<code>#80</code>):</strong> <code>pytest -v -W error</code> <strong>208 passed in 61.44s</strong> (<code>0</code> failed, <code>0</code> skipped, <code>0</code> warnings); <code>ruff check</code> clean; <code>mypy --strict</code> clean (<code>141</code> source files); <code>nkl plugin check --json</code> <code>ok: true</code> (<code>17</code> entries); <code>20</code> MCP tools; Gate 2 gold checks, Gate 3 5-path parity, Gate 4 250-clone <code>workers=1</code> vs <code>workers=8</code> SHA-256 determinism (<code>.nkl</code> &amp; <code>.dna</code>), and Gate 7 <code>collisions == 0</code> across all 4 presets x 4 views <strong>PASSED</strong>.</li>
+</ul>
+<hr />
+<h2 id="wave-3-fast-tauri-v2-browser-workbench-ui-fred-prompt-dock-mol-3d-sync-v10-release-completed-wave-3-verified">Wave 3 — Fast Tauri v2 + Browser Workbench UI, Fred Prompt Dock, Mol* / 3D Sync &amp; v1.0 Release (<code>COMPLETED</code> · <code>[Wave 3 Verified]</code>)<a class="header-anchor" href="#wave-3-fast-tauri-v2-browser-workbench-ui-fred-prompt-dock-mol-3d-sync-v10-release-completed-wave-3-verified" aria-hidden="true">#</a></h2>
+<p>Wave 3 executed across 4 audited implementation pods (<code>@daemon-bridge</code>, <code>@ui-workbench</code>, <code>@desktop-bundle</code>, <code>@e2e-suite</code>) and passed full integrated QA verification (<code>#98</code>, details in <a href="../waves/wave_3.html">Wave 3 Completion &amp; Verification Record</a>):</p>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Daemon/UI IPC Bridge &amp; TS Schema Codegen (<code>@daemon-bridge</code> · <code>#85</code>):</strong> Extended <code>scripts/generate_ts_schemas.py</code> -&gt; <code>packages/ui/src/generated/schemas.ts</code> (zero post-codegen drift), added <code>daemon/ui_assets.py</code>, workspace/sequence/history/Fred REST+WS routes + static bundle hosting in <code>daemon/server.py</code>, <code>nkl ui</code> wiring, and 7 unit tests (<code>tests/unit/test_daemon_ui_bridge.py</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Offline TypeScript Workbench UI &amp; Chrome (<code>packages/ui/</code> · <code>@ui-workbench</code> · <code>#91</code>):</strong> Framework-free strict TypeScript ESM workbench (<code>DaemonClient</code>, <code>FredWsController</code>, <code>WorkbenchStore</code> with 9 Dockview-compatible split panes) built with zero external runtime dependencies via <code>packages/ui/scripts/build_dist.ts</code> into <code>packages/ui/dist/</code> (<code>13 JS modules checked</code>; <code>package.json</code>/<code>tsconfig.json</code>/<code>vite.config.ts</code> included).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>60–120 FPS Viewers &amp; Bidirectional 1D <code>&lt;-&gt;</code> 3D Sync (<code>packages/ui/src/viewers/</code> · <code>#91</code>):</strong> Canvas/SVG Circular Map (<code>start &gt; end</code> origin wrap split &amp; drag), viewport-culled Linear Map, row-virtualized Sequence &amp; NCBI Table 1 1/3/6-frame Translation editor + inline <code>seq_edit</code>, Helling-Southern Virtual Gel, interactive History DAG, and <code>molstar_viewer.ts</code> (<code>dnaPosToResidue</code>/<code>residueToDnaCodon</code> + <code>window.molstar</code> &amp; Canvas 3D fallback; <code>8/8</code> Node tests passed).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Dockable Fred Prompt Window (<code>packages/ui/src/components/fred/fred_dock.ts</code> · <code>#91</code>):</strong> Live WebSocket reasoning &amp; collapsible tool step cards (<code>duration_ms</code>), mid-run <strong>Stop</strong> button, destructive-write confirmation guard, and one-click <strong>Revert</strong> to pre-prompt state via the History DAG.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Tauri v2 Native Shell, Bundling &amp; GitHub v1.0 Prep (<code>packages/desktop/</code>, <code>.github/</code> · <code>@desktop-bundle</code> · <code>#90</code>):</strong> Rust sidecar manager (<code>127.0.0.1:0</code> + 32B CSPRNG Bearer token + <code>/api/health</code> poll + deterministic child cleanup) targeting Windows 11 <code>.msi</code>/<code>.exe</code> &amp; Linux <code>.AppImage</code>/<code>.deb</code>, <code>build_sidecar.py</code> &amp; <code>bundle_desktop.py</code> (<code>--check</code> <code>ok</code>), <code>CITATION.cff</code>, <code>CONTRIBUTING.{md,html}</code>, <code>.github/ISSUE_TEMPLATE/</code>, <code>.github/PULL_REQUEST_TEMPLATE.{md,html}</code>, <code>.github/workflows/{ci,release,docs}.yml</code>, and <code>pixi.toml</code> tasks (<code>build-ui</code>, <code>build-desktop</code>, <code>ui</code>; <code>4</code> unit tests passed).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Wave 3 Exit Gate (<code>@e2e-suite</code> <code>#94</code> &amp; <code>@verifier</code> <code>#98</code>):</strong> Live <code>uvicorn</code> HTTP+WS + Node v22 E2E test (<code>tests/e2e/test_ui_and_fred_e2e.py</code>) and <code>@playwright/test</code> spec (<code>tests/e2e/playwright/ui.spec.ts</code>), Gate 7 50,000 bp 100-frame benchmark (<code>meanMs=1.665</code>, <code>p95Ms=2.573</code>, <code>maxMs=3.780</code> <code>&lt; 8.0 ms/frame</code>), <code>mypy --strict</code> <strong><code>148</code> files clean</strong>, <code>ruff check</code> clean, and full suite <strong><code>220 passed in 69.44s</code></strong> (<code>0</code> failed, <code>0</code> skipped, <code>0</code> warnings).</li>
+</ul>
+<hr />
+<h2 id="wave-4-ui-overhaul-extensible-wizards-autonomous-fred-completed-wave-4-verified">Wave 4 — UI Overhaul, Extensible Wizards &amp; Autonomous Fred (<code>COMPLETED</code> · <code>[Wave 4 Verified]</code>)<a class="header-anchor" href="#wave-4-ui-overhaul-extensible-wizards-autonomous-fred-completed-wave-4-verified" aria-hidden="true">#</a></h2>
+<p>Wave 4 executed across parallel backend/UI/verification subagent phases (<code>1A</code>–<code>1C</code>, Phase 2 Spine, <code>3A</code>–<code>3D</code>, <code>4A</code>–<code>4B</code>) per <a href="ui_plan.html">Wave 4 UI &amp; Wizards Plan</a> (full details in <a href="../waves/wave_4_ui.html">Wave 4 Completion &amp; Verification Record</a>):</p>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Plain-Text UI Config, <code>ChangeJournal</code> &amp; <code>bwrap</code> Sandbox (<code>1A</code>):</strong> Externalized all UI defaults, palettes, and keybindings to <code>configs/ui_settings.toml</code>, <code>configs/ui_palettes.toml</code>, and <code>configs/ui_keybindings.toml</code> via <code>nuklain.ui_config</code>, added atomic reversible <code>ChangeJournal</code> transactions across files, TOML configs, constructs, and wizard runs (<code>nuklain.journal</code>), and wrapped workspace subprocess execution in <code>configs/sandbox.toml</code> / <code>nuklain.sandbox</code> (<code>bwrap</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Extensible TOML Wizard Engine &amp; 8 Dedicated Wizards (<code>1B</code>):</strong> Implemented <code>nuklain.wizards</code> (<code>registry.py</code>, <code>schema.py</code>, <code>engine.py</code>, <code>handlers.py</code>) + <strong>8 directory-based wizards</strong> under <code>configs/wizards/</code> (<code>pcr_primer</code>, <code>restriction_ligation</code>, <code>gibson_hifi</code>, <code>golden_gate_moclo</code>, <code>mutagenesis_3d</code>, <code>crispr_hdr</code>, <code>sequence_verification</code>, <code>high_throughput_campaign</code>), verified independently per wizard (<code>8/8</code> <code>nkl wizard check</code> + custom zero-code TOML wizard extensibility test).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Autonomous Fred, <code>ConstructResolver</code> &amp; 3 New 5-File Tools (<code>1C</code> + Phase 2 Spine):</strong> Added <code>ConstructResolver</code>, 3 new 5-file built-in tools (<code>ui_control</code>, <code>wizard_run</code>, <code>workspace_ops</code> -&gt; <strong>19</strong> built-in tools + <code>example_gc_window</code> = <strong>20</strong> <code>ActionSpec</code> entries, <strong>23</strong> MCP tools + <strong>22</strong> resources + <code>nuklain://wizards/{wizard_id}</code>), default <code>autonomous_tracked</code> policy + separated thinking traces + step-limit synthesis in <code>FredAgent</code>, Daemon HTTP/WS endpoints, and CLI commands (<code>nkl fred --once</code>/<code>--undo-last</code>, <code>nkl wizard</code>, <code>nkl journal</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Workbench UI Overhaul (<code>packages/ui/</code> · <code>3A</code>–<code>3D</code>):</strong> Built desktop Menu Bar, <code>Ctrl+K</code> Command Palette, Explorer sidebar, multi-format binary/text file upload &amp; drag-drop + safe Save-As, SnapGene-style Layer Strip, rotation-fixed Circular/Linear primers with 5' overhang tails &amp; 2-click PCR bar, CDS-phase Sequence Editor + IUPAC search + context menus, auto-hiding/closable Mol* 3D pane, Multi-Lane Virtual Gel, History DAG node diff, 4-step Wizard Gallery/Host modal, 96/384-well Plate QC Heatmap, and chronological resizable Fred Dock (<code>Right</code>/<code>Bottom</code>/<code>Wide</code>, collapsible <code>&lt;details&gt;</code> Reasoning, GFM Markdown tables, clickable coordinate chips, Journal Undo drawer).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Biologist Workflows (<code>B1</code>–<code>B10</code>) &amp; Live <code>Qwen/Qwen3.6-35B-A3B-FP8</code> Verification (<code>4A</code>–<code>4B</code>):</strong> Passed <strong>19/19</strong> automated Node UI tests (50,000 bp <code>meanMs=1.763, p95Ms=2.389, maxMs=3.385</code>), <strong>10/10</strong> <code>B1</code>–<code>B10</code> E2E tests (<code>test_biologist_workflows_b1_b10.py</code>), live <code>nkl fred --once</code> + <code>--undo-last</code> CLI run against <code>http://127.0.0.1:8000/v1</code>, and live <code>127.0.0.1:8766</code> browser workbench inspection.</li>
+</ul>
+<hr />
+<h2 id="wave-5-ui-polish-toml-controls-pedigree-protocol-export-whole-genome-scaling-agentic-mcp-completed-wave-5-verified">Wave 5 — UI Polish, TOML Controls, Pedigree &amp; Protocol Export, Whole-Genome Scaling &amp; Agentic MCP (<code>COMPLETED</code> · <code>[Wave 5 Verified]</code>)<a class="header-anchor" href="#wave-5-ui-polish-toml-controls-pedigree-protocol-export-whole-genome-scaling-agentic-mcp-completed-wave-5-verified" aria-hidden="true">#</a></h2>
+<p>Full implementation and test record in <a href="../waves/wave_5.html">Wave 5 Completion Record</a> and <a href="../agentic_mcp_guide.html">Agentic &amp; MCP Integration Guide</a>:</p>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Live Plain-Text UI Controls &amp; Compact Workbench (<code>ui_settings.toml</code> / <code>ui_palettes.toml</code> / <code>ui_keybindings.toml</code>):</strong> Added 7-tab <code>settings_modal.ts</code> with live TOML/JSON preview and <code>PATCH /api/ui/settings</code> / <code>POST /api/ui/settings/reset</code> WebSocket sync (<code>ui_settings_updated</code>), compact <code>44 px</code> rail / <code>24 px</code> toolbar strips / collapsible flyout &amp; Fred dock, <code>9</code> context-menu targets (<code>context_menu.ts</code>), hidden-by-default complement strand (<code>Alt+C</code>), hover-paused auto-dismissing toast queue, and 2-click restriction enzyme digest (<code>arm_digest</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Cloning Pedigree Subway, Provenance &amp; Wet-Lab Protocol Export:</strong> Added multi-parent <code>AncestorRef</code> / <code>HistoryNode</code> subway visualization + provenance coloring (<code>compute_ancestor_provenance_spans</code>, <code>computeHistoryNodeDiff</code>, <code>POST /api/history/pedigree</code>) and deterministic Markdown/HTML/JSON bench protocol export with reaction mixes, primers, and colony PCR checks (<code>history/protocol.py</code>, <code>POST /api/history/protocol</code>, <code>--pedigree</code>/<code>--protocol</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Whole-Genome Pilot-to-Scale ORF Library (<code>genome_orf_library</code>) &amp; Expanded Wizard Roster:</strong> Expanded registry to <strong>12</strong> wizards and <strong>21</strong> tool plugins (<code>seq_inspect</code> + <strong>24</strong> MCP tools / <strong>25</strong> direct resources), adding Stage A <code>--pilot</code> single-ORF frame/Primer3 QC and Stage B <code>--scale</code> library assembly across <code>1,000+</code> CDSs with <code>96</code>/<code>384</code>-well <code>plate_heatmap</code> and atomic <code>ChangeJournal</code> rollback.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Live <code>--attach-ui</code> MCP Bridge, Declarative <code>.md</code> Agents &amp; Hardening:</strong> Added <code>nkl mcp --attach-ui</code> daemon discovery &amp; construct resolution by ID/name/<code>&quot;active&quot;</code>, <strong>6</strong> declarative <code>.md</code> agents (<code>fred-local</code>, <code>fred-cloud</code>, <code>agy-flash</code>, <code>agy-pro</code>, <code>opencode-local</code>, <code>opencode-scicore</code>) with <code>bwrap</code> subfolder isolation (<code>nkl agent</code>, <code>POST /api/agents/select</code>), out-of-band <code>POST /api/fred/stop</code>, SHA-256 delta <code>construct_hashes</code> sync (<code>POST /api/constructs/sync</code> + WS <code>sync_state</code>), <code>.nuklain/blobs/</code> (<code>32,768</code> B) offloading, and <code>.nuklain/crashes.jsonl</code> telemetry.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Automated Visual Audit &amp; E2E Workflows (<code>B11</code>–<code>B15</code>):</strong> Verified <code>scripts/ui_visual_cycle.py</code> / <code>nkl ui audit</code> (<code>3/3</code> viewports: <code>1024x768</code>, <code>1280x720</code>, <code>1920x1080</code>, <code>0</code> clipped/offscreen/overlapping/zero-sized panes, live <code>#e11d48</code> CDS &amp; complement sync, collapse expansion, and toast expiry), <strong>19/19</strong> TypeScript UI tests (<code>50,000 bp meanMs=2.166, p95Ms=3.196, maxMs=10.297</code>), and <strong>25/25</strong> Wave 5 wizard/unit/<code>B11</code>–<code>B15</code> E2E tests (<code>5/5</code> <code>test_wave5_workflows_b11_b15.py</code>).</li>
+</ul>
+<hr />
+<h2 id="wave-6-smart-wet-lab-cloning-multi-stage-entry-vectors-sangeralignment-bio-connectors-fred-skills-ui-polish-completed-wave-6-verified">Wave 6 — Smart Wet-Lab Cloning, Multi-Stage Entry Vectors, Sanger/Alignment, Bio-Connectors, Fred Skills &amp; UI Polish (<code>COMPLETED</code> · <code>[Wave 6 Verified]</code>)<a class="header-anchor" href="#wave-6-smart-wet-lab-cloning-multi-stage-entry-vectors-sangeralignment-bio-connectors-fred-skills-ui-polish-completed-wave-6-verified" aria-hidden="true">#</a></h2>
+<p>Full implementation and verification record in <a href="../waves/wave_6.html">Wave 6 Completion Record</a>, <a href="../multistage_cloning_guide.html">Multi-Stage Cloning Guide</a>, and <a href="wave6_plan.html">Wave 6 Architecture &amp; Implementation Plan</a>:</p>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Phase 6.0 — REBASE <code>enzyme_info</code>, Linkers/Tags, Bundled Vectors &amp; Extended Schemas:</strong> Merged <code>Bio.Restriction.CommOnly</code> (<strong>623</strong> commercial enzymes) with curated flank/buffer/compatibility TOML metadata in <code>enzyme_info</code> (<code>nkl enzyme-info</code>) + <code>GET /api/enzymes</code> (<code>all=623</code>, <code>common=62</code>, <code>unique=623</code>, <code>six_cutters=322</code>, <code>type_iis=108</code>); added <code>configs/features/linkers_tags.toml</code> and <strong>36</strong> standard offline plasmids under <code>configs/vectors/</code>; extended <code>LLMProfile</code>, <code>WorkspaceContext</code>, and <code>pcr/schema.py</code> + regenerated <code>packages/ui/src/generated/schemas.ts</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Phase 6.1 — PCR <code>Tm</code>/<code>Ta</code> Physics, Primer v2, <code>soe_pcr</code>, Multi-Frag <code>gibson</code> &amp; End Hacks:</strong> Upgraded <code>polymerases.toml</code> + <code>pcr</code> (<code>recommended_ta_c</code>, DMSO <code>-0.6 °C / %</code>, cycling table, 5'-OH / 3'-A <code>HistoryNode.params</code>); added <code>min_5prime_flank_bp</code> warnings in <code>digest</code>, auto 5' clamps + off-target screen + <code>end_stability_dg</code> + 3' snapback + <code>primer3_core</code> + <code>check_pool</code> in <code>primer_design</code> v2; built <code>soe_pcr</code> (2–8 fragments + <code>soe_pcr</code> wizard); upgraded <code>gibson</code> (<code>2–8</code> part UI wizard + 50 °C ssDNA hairpin + &gt;=16 bp repeat screen); implemented <code>seq_edit(operation=&quot;silent_site&quot;)</code> CDS domestication/watermarks &amp; vendor Oligo <code>.tsv</code>/<code>.csv</code> export (<code>10/10</code> <code>test_wave6_enzymes_pcr_primers.py</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Phase 6.2 — Multi-Stage Entry-Vector Intelligence &amp; Quantitative Bench Protocols:</strong> Implemented <code>cloning_strategy</code> (<code>nkl strategy</code>), <code>configs/wizards/multistage_entry_vector/</code> 4-step wizard (<code>14/14</code> <code>nkl wizard check</code>), and <code>docs/multistage_cloning_guide.{md,html}</code>; added <code>digest(action=&quot;suggest_diagnostic&quot;)</code> (<code>Uncut</code>, <code>Parental (-)</code>, <code>Wrong-Orientation (-)</code>, <code>Positive (+)</code> control lanes); upgraded <code>history/protocol.py</code> with numeric <code>Ta °C</code>, enzyme <code>opt_temp_c</code>, <code>DpnI</code>, <code>pmol -&gt; ng -&gt; µL</code> pipetting tables, all excised bands, gel %/ladder, and 5 wet-lab controls (<code>7/7</code> <code>test_wave6_multistage_cloning.py</code>, <code>32/32</code> <code>tests/wizards/</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Phase 6.3 — Alignment (<code>align</code>), Classic Sanger <code>.ab1</code>, Nanopore QC &amp; Combined Connectors:</strong> Built <code>io/abif.py</code> (<code>FWO_1</code> 4-channel trace mapping, Mott trim, &gt;=25% double-peak alerts) and registered <code>.ab1</code>/<code>.abi</code>/<code>.scf</code>/<code>.fastq</code> across <code>io/dispatch.py</code> &amp; <code>/api/sequences/open</code>; built <code>align</code> (<code>pairwise</code>, <code>msa</code>, <code>verify_plasmid</code> for Sanger contigs + rotated Nanopore <code>.fastq</code>, <code>4/4</code> <code>test_wave6_align_sanger_nanopore.py</code>); upgraded <code>connectors</code> (<code>vector_library</code>, <code>addgene</code>, <code>ncbi</code> <code>esearch</code>/locus <code>efetch</code>, <code>ensembl</code> REST, and <code>&lt;1 s</code> offline <code>local_blast</code>, <code>5/5</code> <code>test_wave6_connectors.py</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Phase 6.4 — Fred Skills, Calibrated Guards, Qwen Profiles &amp; <code>opencode</code>/<code>agy</code> Fixes:</strong> Added <strong>8</strong> progressive-disclosure <code>configs/skills/*/SKILL.{md,html}</code> playbooks + <code>load_skill</code> + lean <code>fred_system.md</code>; calibrated sliding-window <code>ReasoningLoopGuard</code> across <code>&lt;think&gt;</code>, prose, and <code>synthesis</code> + <code>ToolCycleGuard</code> + <code>chunk_stall_timeout_s</code>; added Qwen3.6/3.8 sampling presets in <code>configs/llm_profiles.toml</code>; upgraded <code>/mcp</code> Streamable HTTP (<code>Mcp-Session-Id</code> + <code>GET</code> SSE/JSON + <code>DELETE</code>), <code>OPENCODE_CONFIG_CONTENT</code> named-agent <code>permission</code>/<code>tools</code>, <code>--format json</code>/<code>stream-json</code> parsers, <code>nkl-agy-bwrap.sh</code> <code>~/.gemini/config/mcp_config.json</code> + D-Bus/OAuth/<code>GEMINI_API_KEY</code>, <code>nkl agent doctor</code> (<code>6/6</code> agents), and UI Setup modal (<code>8/8</code> <code>test_wave6_fred_guards_skills_agents.py</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Phase 6.5 — Workbench UI Contrast, Selection Gestures, 10 bp Wrap, Enzyme Track &amp; Chromatogram Viewer:</strong> Enforced WCAG &gt;=4.5:1 <code>pickContrastingTextColor</code> + normalized <code>#ffffff</code>/<code>#ffff00</code> SnapGene fills/borders, curved arc labels &amp; <code>leader</code> callouts, non-overlapping Linear enzyme pills, pointer-capture sequence drag, Feature-&gt;Feature &amp; Primer-&gt;Primer &amp; universal <code>Shift+Click</code> (<code>Alt+Drag</code> rotation), Live Selection Mini-HUD, Fred Selection Chip, <code>Map -&gt; Sequence</code> auto-scroll, <code>&quot;Auto Fit (10 bp)&quot;</code> <code>ResizeObserver</code>, interactive <code>[site_start, site_end)</code> enzyme track, PCR <code>Ta</code>/<code>DMSO</code> bar, <code>TraceAlignmentViewer</code>, and <code>context_menu.ts</code> fixes (<strong>41</strong> TS files typechecked, <strong>35</strong> ESM JS modules built, <strong>31/31</strong> Node UI tests passed).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Phase 6.6 — Verification Suite, WCAG Visual Audit, <code>B16</code>–<code>B22</code> E2E &amp; Docs Sync:</strong> Passed <code>nkl ui audit</code> WCAG &gt;=4.5:1 SnapGene contrast check (<code>whiteOnWhiteCount: 0</code>, <code>minContrastRatio: 4.54</code> across 3 viewports), <strong>7/7</strong> <code>B16</code>–<code>B22</code> E2E workflows (<code>tests/e2e/test_wave6_workflows_b16_b22.py</code>), <code>md_to_html.py --check</code>, <code>check_attribution_and_docs.py</code>, <code>ruff</code>, <code>mypy --strict</code> (<strong>199</strong> source files), <code>nkl plugin check</code> (<strong>25/25</strong> tools, <strong>28</strong> MCP tools), <code>nkl wizard check</code> (<strong>14/14</strong>), and full <code>pytest -q</code> (<strong>380 passed, 0 failed, 0 skipped</strong>).</li>
+</ul>
+<hr />
+<h2 id="wave-7-agentic-ergonomics-thinking-modes-snapgene-enzyme-ux-resilient-port-binding-annotation-inheritance-completed-wave-7-verified">Wave 7 — Agentic Ergonomics, Thinking Modes, SnapGene Enzyme UX, Resilient Port Binding &amp; Annotation Inheritance (<code>COMPLETED</code> · <code>[Wave 7 Verified]</code>)<a class="header-anchor" href="#wave-7-agentic-ergonomics-thinking-modes-snapgene-enzyme-ux-resilient-port-binding-annotation-inheritance-completed-wave-7-verified" aria-hidden="true">#</a></h2>
+<p>Full implementation and live 12-task cross-model empirical benchmark recorded in <a href="../waves/wave_7.html">Wave 7 Completion Record</a>, <a href="wave7_plan.html">Wave 7 Plan</a>, and <a href="../waves/wave7_bench_results.json">docs/waves/wave7_bench_results.json</a>:</p>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Track A (<code>W7-A1</code>–<code>W7-A9</code>): Unified <code>&lt;36 KB</code> Schemas, Strict Validation &amp; Thinking Modes:</strong> Slimmed <code>FredAgent</code> (<strong>23,339 chars</strong>) and <code>/mcp</code> (<strong>21,412 bytes</strong>, <code>-89.4%</code>) to a unified handle-only ergonomic contract; enabled strict unknown-key rejection with <code>Valid input fields:</code> hints &amp; <code>.nuklain/execution.jsonl</code> audit trails + <code>ChangeJournal</code> pre-overwrite backups; added safe alias normalizer, workspace/vector auto-load, ephemeral <code>product_id</code> handle pooling, additive record merges (preventing stale/slice/background tab overwrites), recalibrated <code>ReasoningLoopGuard</code>, <code>off|fast|auto|deep</code> thinking modes (<code>configs/llm_profiles.toml</code>, <code>fred.py</code>, <code>NUKLAIN_THINKING_MODE</code>, HTTP-400 strip fallback), <code>581</code>-word <code>fred_system.md</code> + Golden Tool Recipes, and <code>scripts/bench_fred_tasks.py</code> (<code>nkl fred-bench</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Track B (<code>W7-Q1</code>–<code>W7-Q5</code>): Dynamic Ports, Curated Enzyme <code>.txt</code> Sets, <code>ch</code>-Grid Enzyme UX &amp; Full Inheritance:</strong> Added <code>daemon/net.py</code> dynamic port binding (<code>8765..8796</code> + OS <code>0</code>) with <code>/api/health</code> workspace checks; curated <strong>47-enzyme</strong> <code>standard_cloning.txt</code> default + 4 specialty <code>.txt</code> sets &amp; custom <code>.txt</code> upload (<code>GET/POST /api/enzymes/sets</code>); upgraded <code>SequenceEditorViewer</code> (<code>ch</code>-aligned badges above <code>5'</code> DNA, <code>dam+</code>/<code>dam-</code> <code>ᴹ</code> badges, local dual-strand <code>5'/3'</code> cleavage preview); separated <code>Click</code> single vs <code>Ctrl/Cmd+Click</code> <code>1..N</code> multi-enzyme digest + multi-fragment saver; unified <code>model/inheritance.py</code> (<code>partial</code>, CDS <code>codon_start</code>, internal primers, <code>Structure3DRef</code> <code>residue_offset</code>, 5'-tail RE sites) across <code>pcr</code>, <code>slice</code>, <code>digest</code>, <code>soe_pcr</code>, <code>golden_gate</code>, and Virtual Gel band extraction.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Bonus QoL (<code>W7-B1</code>–<code>W7-B5</code>) &amp; Footer Attribution:</strong> Added bundled circular <code>pBAD24</code>, <code>pBAD18</code>, <code>pBAD33</code>, and <code>pETDuet_1</code> (<strong>40</strong> total vectors); duplicate construct tab disambiguation; dual <code>1-based / 0-based</code> Selection HUD + <code>Copy 5'→3'</code>, <code>Copy RevComp</code>, <code>Design Primers</code>; <code>Off | Fast | Auto | Deep</code> Fred header toggle + live elapsed timer + clickable <code>.nkl-fred-file-pills</code>; enforced <strong>footer-only</strong> attribution across <code>.md</code>, <code>.html</code>, and exported protocols.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>Cross-Model Empirical Benchmark (<code>B1</code>–<code>B12</code>):</strong> <code>local:off</code> <strong>10/12 (<code>8.76s</code>)</strong>, <code>local:fast</code> <strong>10/12 (<code>8.14s</code>)</strong>, <code>local:auto</code> <strong>11/12 (<code>12.39s</code>)</strong>, <code>local:deep</code> <strong>11/12 (<code>23.60s</code>)</strong>, <code>scicore:auto</code> <strong>11/12 (<code>15.39s</code>)</strong>, plus live <code>opencode-local:auto</code> (<code>2/2</code> on <code>B1,B3</code>) and <code>/mcp</code> CLI telemetry checks.</li>
+</ul>
+<hr />
+<h2 id="wave-8-v020-architecture-rethinking-new-cloningqc-features-portable-distribution-completed">Wave 8 — v0.2.0 Architecture Rethinking, New Cloning/QC Features &amp; Portable Distribution (<code>COMPLETED</code>)<a class="header-anchor" href="#wave-8-v020-architecture-rethinking-new-cloningqc-features-portable-distribution-completed" aria-hidden="true">#</a></h2>
+<p>Full release notes are published in <a href="../../CHANGELOG.html">CHANGELOG</a>.</p>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>R1 — Centralized Resource &amp; Monolith Refactoring:</strong> Added <code>nuklain.resources</code> (workspace &gt; env &gt; repo &gt; <code>_data</code> resolution) and <code>nuklain.tools._common</code> (unified manifest + path helpers across 16 tools); decomposed <code>wizards/handlers.py</code> into <code>wizards/impl/*.py</code> and <code>daemon/server.py</code> into <code>daemon/routes/*.py</code> behind full compatibility facades; fixed <code>ruff</code> <code>I001</code>, <code>md_to_html.py</code> ignore dirs, <code>&quot;0.1.0&quot;</code> fallbacks, and <code>packages/ui/package.json</code> test coverage.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>R2 — New Domain Features:</strong> Implemented <code>codon_optimize</code> (<code>nkl codon-optimize</code> + <code>configs/cloning_standards/codon_tables.toml</code> for 5 hosts with 100% AA invariance), <code>primer_design</code> <code>mode=&quot;sequencing&quot;</code> (bidirectional/sense Sanger primer-walk with flanking junctions &amp; coverage reporting), and <code>seq_inspect</code> <code>action=&quot;audit_construct&quot;</code> + UI Construct QC Audit drawer with click-to-highlight coordinate sync.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>R3 — User-Friendly Installation &amp; Standalone Bundles:</strong> Built pure-stdlib PEP 427 wheel/sdist packaging (<code>scripts/build_package.py</code>), isolated folder installers (<code>install.sh</code>, <code>install.ps1</code>, <code>scripts/install_nuklain.py</code>), and relocatable standalone portable bundles (<code>scripts/build_standalone.py</code>), verified outside the repo root under <code>env -i</code>.</li>
+<li class="task-item"><input type="checkbox" disabled checked> <strong>R4 &amp; R5 — Testing, Version Bump &amp; Staging Refresh:</strong> Bumped project version to <code>0.2.0</code>, updated <code>REPO_URL</code> (<code>https://github.com/BaslerLab/NuklAIn</code>), added <code>tests/unit/test_release_v020.py</code> + <code>scripts/refresh_github_staging.py</code>, scrubbed <code>~</code> paths, and verified both root and <code>github_repo_staging/</code>.</li>
+</ul>
+<hr />
+<h2 id="8-gate-ci-verification-scorecard-planmd-9">8-Gate CI Verification Scorecard (<code>plan.md</code> §9)<a class="header-anchor" href="#8-gate-ci-verification-scorecard-planmd-9" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">Gate</th>
+<th style="text-align:left">Description</th>
+<th style="text-align:left">Target Wave(s)</th>
+<th style="text-align:left">Current Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>1</strong></td>
+<td style="text-align:left">Circular-Origin Rotation Invariance (<code>Hypothesis</code>)</td>
+<td style="text-align:left">Wave 1–8</td>
+<td style="text-align:left"><code>VERIFIED</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>2</strong></td>
+<td style="text-align:left">Biochemical &amp; Thermodynamic Gold Suite (<code>Tm</code>, <code>ΔG</code>, MW, pI, REBASE, Potapov/Pryor, Codon Opt)</td>
+<td style="text-align:left">Wave 2, Wave 6–8 (<code>47</code>-enzyme default + <code>623</code> catalog, 5 codon hosts)</td>
+<td style="text-align:left"><code>VERIFIED</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:left">5-Path Determinism &amp; Override Matrix (<code>CLI</code>, <code>--settings</code>, Override, <code>MCP</code>, Campaign)</td>
+<td style="text-align:left">Wave 1–8</td>
+<td style="text-align:left"><code>VERIFIED</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:left">Multi-Worker Batch Determinism (<code>campaign_250</code>, <code>--workers 1</code> vs <code>--workers 8</code> SHA-256)</td>
+<td style="text-align:left">Wave 2–8</td>
+<td style="text-align:left"><code>VERIFIED</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>5</strong></td>
+<td style="text-align:left">Multi-Format &amp; History Round-Trip (<code>.nkl</code>/<code>.dna</code>/INSDC/GFF3/OC/<code>.ab1</code>/<code>.scf</code>/<code>.fastq</code>)</td>
+<td style="text-align:left">Wave 1–8</td>
+<td style="text-align:left"><code>VERIFIED</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>6</strong></td>
+<td style="text-align:left">Attribution (Footer-Only Docs), HTML Sync, Doctests &amp; Zero-Leak Check</td>
+<td style="text-align:left">Wave 0–8</td>
+<td style="text-align:left"><code>VERIFIED</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>7</strong></td>
+<td style="text-align:left">Visual Layout Collisions (<code>collisions == 0</code>), WCAG &gt;=4.5:1 Contrast &amp; <code>&lt; 8 ms</code> UI Budget</td>
+<td style="text-align:left">Wave 2–8 (<code>render_figure</code>, UI/E2E, <code>nkl ui audit</code>)</td>
+<td style="text-align:left"><code>VERIFIED</code> (<code>collisions == 0</code>, <code>whiteOnWhiteCount: 0</code>, <code>minContrastRatio: 4.54</code>, 3-viewport <code>nkl ui audit</code> PASS, 50 kb UI <code>&lt; 8.0 ms/frame</code>)</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>8</strong></td>
+<td style="text-align:left">Fred Agent, Thinking Modes, Guards, Strict MCP/Tool Validation &amp; Cross-Model Bench</td>
+<td style="text-align:left">Wave 1–8 (<code>36/36</code> UI tests, <code>425</code> pytest tests, <code>nkl fred-bench</code> <code>11/12</code> on <code>local:auto</code>, <code>deep</code>, &amp; <code>scicore:auto</code>)</td>
+<td style="text-align:left"><code>VERIFIED</code></td>
+</tr>
+</tbody>
+</table></div>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

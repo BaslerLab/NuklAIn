@@ -1,0 +1,7 @@
+# History storage backend settings for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+backend = "inline"          # inline | sqlite | hybrid
+workspace_dir = ".nuklain"
+sqlite_filename = "history.sqlite"
+hybrid_inline_ops = 10

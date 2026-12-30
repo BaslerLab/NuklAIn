@@ -1,0 +1,18 @@
+id = "seq_edit"
+cli_name = "edit"
+version = "0.1.0"
+category = "sequence"
+summary = "Circular- and linear-aware sequence editor (slice, insert, delete, replace, revcomp, set_origin, annotate, history_restore, history_diff) with immutable DAG tracking."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "sequence_edit"
+
+[[scientific_sources]]
+title = "NuklAIn Circular Modular Interval & Reversible Coordinate Patch DAG Specification"
+url = "https://www.biozentrum.unibas.ch/basler"
+year = 2026
+
+[[scientific_sources]]
+title = "IUPAC-IUBMB Nomenclature for Incompletely Specified Bases in Nucleic Acid Sequences"
+doi = "10.1016/S0021-9258(17)34338-7"
+year = 1985

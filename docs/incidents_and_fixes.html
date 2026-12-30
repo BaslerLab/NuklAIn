@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn — Incidents Registry, Root Causes, and Wave 5 Hardening Mechanisms</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/incidents_and_fixes.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-incidents-registry-root-causes-and-wave-5-hardening-mechanisms">NuklAIn — Incidents Registry, Root Causes, and Wave 5 Hardening Mechanisms</a></li>
+      <li class="toc-item toc-level-2"><a href="#summary-matrix">Summary Matrix</a></li>
+      <li class="toc-item toc-level-2"><a href="#incident-details-inc-001-inc-008">Incident Details (INC-001 – INC-008)</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-001-turn-0-tool-schema-bloat">INC-001 — Turn-0 Tool Schema Bloat</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-002-multi-megabyte-295-mb-nuklainexecutionjsonl-dump">INC-002 — Multi-Megabyte (29.5 MB) .nuklain/execution.jsonl Dump</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-003-maxtokens-overflow-reasoning-error-loops">INC-003 — max_tokens Overflow &amp; Reasoning / Error Loops</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-004-wsfred-stop-and-reset-deadlock">INC-004 — /ws/fred Stop and Reset Deadlock</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-005-backtick-flicker-on2-streaming-markdown-render">INC-005 — Backtick Flicker &amp; $O(N^2)$ Streaming Markdown Render</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-006-double-websocket-construct-copies">INC-006 — Double WebSocket Construct Copies</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-007-stacked-chrome-unclickable-enzyme-labels-and-immortal-toasts">INC-007 — Stacked Chrome, Unclickable Enzyme Labels, and Immortal Toasts</a></li>
+      <li class="toc-item toc-level-3"><a href="#inc-008-hardcoded-ui-visuals-and-shortcuts">INC-008 — Hardcoded UI Visuals and Shortcuts</a></li>
+      <li class="toc-item toc-level-2"><a href="#core-persistence-diagnostics-mechanisms">Core Persistence &amp; Diagnostics Mechanisms</a></li>
+      <li class="toc-item toc-level-3"><a href="#1-content-addressed-execution-blob-store-nuklainblobs">1. Content-Addressed Execution Blob Store (.nuklain/blobs/)</a></li>
+      <li class="toc-item toc-level-3"><a href="#2-scrubbed-crash-diagnostics-ledger-nuklaincrashesjsonl">2. Scrubbed Crash Diagnostics Ledger (.nuklain/crashes.jsonl)</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-incidents-registry-root-causes-and-wave-5-hardening-mechanisms">NuklAIn — Incidents Registry, Root Causes, and Wave 5 Hardening Mechanisms<a class="header-anchor" href="#nuklain-incidents-registry-root-causes-and-wave-5-hardening-mechanisms" aria-hidden="true">#</a></h1>
+<p>This document catalogs the eight operational incidents (<code>INC-001</code> through <code>INC-008</code>) identified during Wave 4/Wave 5 live workbench, Fred copilot, and large-construct benchmarking, together with the <code>.nuklain/blobs/</code> and <code>.nuklain/crashes.jsonl</code> persistence and diagnostics mechanisms introduced to prevent regressions.</p>
+<hr />
+<h2 id="summary-matrix">Summary Matrix<a class="header-anchor" href="#summary-matrix" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Incident</th>
+<th>Title</th>
+<th>Symptom / Failure Mode</th>
+<th>Primary Root Cause</th>
+<th>Mitigation &amp; Config / Code Surface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>INC-001</strong></td>
+<td>Turn-0 Schema Bloat</td>
+<td>Excessive initial prompt token overhead on every new Fred conversation</td>
+<td><code>build_openai_tools()</code> serialized full <code>input_model</code> + <code>settings_model</code> JSON Schemas for all mounted tools upfront</td>
+<td>Lazy <code>read_tool_docs</code>, compact tool parameter schemas, and <code>[fred_guards]</code> context bounds (<code>configs/ui_settings.toml</code>)</td>
+</tr>
+<tr>
+<td><strong>INC-002</strong></td>
+<td>29.5 MB JSONL Dump</td>
+<td><code>.nuklain/execution.jsonl</code> grew to tens of MB across bacterial-genome runs</td>
+<td><code>ExecutionRecorder.run_tool()</code> logged full <code>SequenceRecord</code> inputs, outputs, and <code>replay_spec</code> inline</td>
+<td><strong>Fixed:</strong> <code>.nuklain/blobs/&lt;sha256_hex&gt;.json</code> content-addressed offload (<code>&gt; 32,768</code> bytes) + transparent <code>replay()</code> rehydration (<code>recorder.py</code>)</td>
+</tr>
+<tr>
+<td><strong>INC-003</strong></td>
+<td><code>max_tokens</code> Overflow</td>
+<td>Context-window exhaustion, runaway <code>&lt;think&gt;</code> traces, or repetitive tool-error loops</td>
+<td>Unbounded inline DNA sequences, unclipped reasoning text, and missing retry/n-gram circuit breakers</td>
+<td>Externalized <code>[fred_guards]</code> (<code>FredGuardSettings</code> in <code>ui_config.py</code> &amp; <code>configs/ui_settings.toml</code>)</td>
+</tr>
+<tr>
+<td><strong>INC-004</strong></td>
+<td><code>/ws/fred</code> Stop/Reset Deadlock</td>
+<td>Clicking Stop or Reset during streaming did not interrupt an active turn</td>
+<td><code>ws_fred</code> read the next WS frame only after <code>async for event in agent.stream_turn(...)</code> completed</td>
+<td>Concurrent WS reader/writer task separation so <code>stop</code>/<code>reset</code> frames signal <code>cancel_event</code> immediately (<code>daemon/server.py</code>)</td>
+</tr>
+<tr>
+<td><strong>INC-005</strong></td>
+<td>Backtick / $O(N^2)$ Streaming Render</td>
+<td>UI stutter and Markdown flicker during long streamed replies</td>
+<td>Full Markdown re-parse and timeline DOM rebuild per token delta without fence balancing</td>
+<td>Incremental/RAF-throttled streaming render and unclosed backtick/fence stabilization (<code>fred_dock.ts</code>, <code>markdown_render.ts</code>)</td>
+</tr>
+<tr>
+<td><strong>INC-006</strong></td>
+<td>Double WS Construct Copies</td>
+<td>Redundant multi-MB construct JSON sent over <code>/ws/fred</code></td>
+<td><code>sync_state</code> and per-<code>prompt</code> payloads (<code>open_records</code> + <code>context</code> + <code>records</code>) both serialized active constructs</td>
+<td>Deduplicated construct synchronization keyed by digest/state hash (<code>main.ts</code>, <code>daemon/server.py</code>)</td>
+</tr>
+<tr>
+<td><strong>INC-007</strong></td>
+<td>Stacked Chrome, Unclickable Enzymes &amp; Immortal Toasts</td>
+<td>Cramped sequence canvas, non-interactive enzyme tags, and permanent toast clutter</td>
+<td>Too many stacked top bars, missing enzyme click hit targets, and no toast auto-dismiss policy</td>
+<td>Externalized layout chrome toggles (<code>LayoutSettings</code>), <code>max_visible_labels</code> (<code>CircularMapSettings</code>), and <code>[notifications]</code> (<code>NotificationSettings</code>)</td>
+</tr>
+<tr>
+<td><strong>INC-008</strong></td>
+<td>Hardcoded UI Visuals</td>
+<td>Theme colors, font sizes, stroke widths, and complement visibility ignored TOML config</td>
+<td>Magic constants embedded in TypeScript viewers (<code>circular_map.ts</code>, <code>linear_map.ts</code>, <code>sequence_editor.ts</code>)</td>
+<td>Full visual/palette/keybinding externalization in <code>ui_config.py</code> and <code>configs/ui_*.toml</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="incident-details-inc-001-inc-008">Incident Details (<code>INC-001</code> – <code>INC-008</code>)<a class="header-anchor" href="#incident-details-inc-001-inc-008" aria-hidden="true">#</a></h2>
+<h3 id="inc-001-turn-0-tool-schema-bloat">INC-001 — Turn-0 Tool Schema Bloat<a class="header-anchor" href="#inc-001-turn-0-tool-schema-bloat" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong> Starting a Fred session sent full parameter and settings schemas for <code>20+</code> tools on turn 0 before any user prompt tokens were processed, inflating latency and risking context exhaustion on local OpenAI-compatible servers.</li>
+<li><strong>Root Cause:</strong> In <code>packages/core/src/nuklain/agent/fred.py</code>, <code>build_openai_tools()</code> emitted the complete <code>spec.input_model.model_json_schema()</code> and <code>spec.settings_model.model_json_schema()</code> properties for every registered <code>ActionSpec</code> unconditionally.</li>
+<li><strong>Resolution Surface:</strong> Keep turn-0 tool declarations compact, rely on <code>read_tool_docs</code> (<code>nuklain://docs/&lt;tool_id&gt;</code>) for on-demand documentation, and enforce token budgets via <code>[fred_guards].max_context_tokens</code> (<code>48000</code> default) in <code>configs/ui_settings.toml</code>.</li>
+</ul>
+<h3 id="inc-002-multi-megabyte-295-mb-nuklainexecutionjsonl-dump">INC-002 — Multi-Megabyte (<code>29.5 MB</code>) <code>.nuklain/execution.jsonl</code> Dump<a class="header-anchor" href="#inc-002-multi-megabyte-295-mb-nuklainexecutionjsonl-dump" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong> Running <code>seq_edit</code>, <code>digest</code>, or cloning workflows on multi-megabyte constructs (such as <code>5 Mb</code> bacterial genomes) wrote multi-MB single lines into <code>.nuklain/execution.jsonl</code> (reaching <code>29.5 MB</code> in a short session), degrading <code>logs tail</code>/<code>query</code> speed and causing premature log rotation.</li>
+<li><strong>Root Cause:</strong> <code>ExecutionRecorder.run_tool()</code> (<code>packages/core/src/nuklain/registry/recorder.py</code>) embedded complete <code>SequenceRecord</code> payloads verbatim inside <code>input_summary</code>, <code>output_summary</code>, and <code>replay_spec</code>.</li>
+<li><strong>Fix Implemented:</strong> Added content-addressed blob offloading (<code>_offload_large_blobs</code> / <code>_rehydrate_blobs</code>) in <code>packages/core/src/nuklain/registry/recorder.py</code>. Any serialized dict, list, or string value exceeding <code>32,768</code> bytes is atomically written to <code>&lt;workspace&gt;/.nuklain/blobs/&lt;sha256_hex&gt;.json</code> and replaced in <code>ExecutionLogRecord</code> with a compact <code>__nkl_blob_sha256__</code> pointer. Payloads <code>&lt;= 32,768</code> bytes remain inline. <code>ExecutionRecorder.replay()</code> rehydrates pointers transparently so 5 Mb genome replays remain bit-for-bit identical while <code>execution.jsonl</code> lines stay well under <code>16 KB</code>.</li>
+</ul>
+<h3 id="inc-003-maxtokens-overflow-reasoning-error-loops">INC-003 — <code>max_tokens</code> Overflow &amp; Reasoning / Error Loops<a class="header-anchor" href="#inc-003-maxtokens-overflow-reasoning-error-loops" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong> Long reasoning traces, pasted multi-kilobase DNA strings, or repeated validation/tool errors in a turn caused <code>max_tokens</code> truncation or looping tool invocations.</li>
+<li><strong>Root Cause:</strong> Thresholds for inline DNA snippets, thinking trace truncation, context tokens, and repeated error/n-gram aborts were either unbounded or implicit.</li>
+<li><strong>Resolution Surface:</strong> <code>FredGuardSettings</code> (<code>[fred_guards]</code> in <code>packages/core/src/nuklain/ui_config.py</code> and <code>configs/ui_settings.toml</code>) defines validated plain-text defaults:
+<ul>
+<li><code>max_inline_dna_bases = 120</code></li>
+<li><code>max_thinking_chars = 16000</code></li>
+<li><code>max_context_tokens = 48000</code></li>
+<li><code>max_identical_errors = 2</code></li>
+<li><code>repeat_ngram_abort = true</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="inc-004-wsfred-stop-and-reset-deadlock">INC-004 — <code>/ws/fred</code> Stop and Reset Deadlock<a class="header-anchor" href="#inc-004-wsfred-stop-and-reset-deadlock" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong> Sending <code>{&quot;type&quot;: &quot;stop&quot;}</code> or <code>{&quot;type&quot;: &quot;reset&quot;}</code> over <code>/ws/fred</code> (or <code>/api/fred/ws</code>) while Fred was actively streaming a response had no effect until the turn finished.</li>
+<li><strong>Root Cause:</strong> <code>ws_fred()</code> in <code>packages/core/src/nuklain/daemon/server.py</code> awaited <code>websocket.receive_json()</code> and then iterated <code>async for event in agent.stream_turn(...)</code> sequentially inside the same loop, blocking receipt of control frames (<code>stop</code>, <code>reset</code>, <code>ping</code>) while streaming.</li>
+<li><strong>Resolution Surface:</strong> Decouple WebSocket frame ingestion from turn streaming so <code>stop</code> sets <code>cancel_event</code> immediately without waiting for <code>stream_turn()</code> completion.</li>
+</ul>
+<h3 id="inc-005-backtick-flicker-on2-streaming-markdown-render">INC-005 — Backtick Flicker &amp; $O(N^2)$ Streaming Markdown Render<a class="header-anchor" href="#inc-005-backtick-flicker-on2-streaming-markdown-render" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong> Long streamed assistant responses containing code fences or tables exhibited progressive UI lag ($O(N^2)$ re-parsing and full timeline DOM rebuilds per token delta) and visual flicker on unclosed backticks.</li>
+<li><strong>Root Cause:</strong> <code>FredDockPanel</code> (<code>packages/ui/src/components/fred/fred_dock.ts</code>) and <code>renderFredMarkdown</code> (<code>packages/ui/src/components/fred/markdown_render.ts</code>) re-rendered the entire accumulated text on every <code>thinking_delta</code>.</li>
+<li><strong>Resolution Surface:</strong> Coalesced frame-paced updates and deterministic closing of unclosed inline/fenced backticks during partial streaming.</li>
+</ul>
+<h3 id="inc-006-double-websocket-construct-copies">INC-006 — Double WebSocket Construct Copies<a class="header-anchor" href="#inc-006-double-websocket-construct-copies" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong> Opening large constructs caused duplicate serialized <code>SequenceRecord</code> copies to travel over the WebSocket (<code>sync_state</code> followed by per-<code>prompt</code> <code>open_records</code> and <code>records</code>).</li>
+<li><strong>Root Cause:</strong> <code>main.ts</code> (<code>syncConstructsToWs()</code>) sent <code>open_records</code> on <code>sync_state</code>, while <code>prompt</code> submissions could also attach <code>open_records</code> / <code>records</code>, causing redundant serialization and state churn in <code>ws_fred</code>.</li>
+<li><strong>Resolution Surface:</strong> Sync constructs incrementally/deduplicated via <code>sync_state</code> digest tracking and avoid resending unchanged constructs per prompt.</li>
+</ul>
+<h3 id="inc-007-stacked-chrome-unclickable-enzyme-labels-and-immortal-toasts">INC-007 — Stacked Chrome, Unclickable Enzyme Labels, and Immortal Toasts<a class="header-anchor" href="#inc-007-stacked-chrome-unclickable-enzyme-labels-and-immortal-toasts" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong>
+<ol>
+<li>Vertical stacking of top bars (<code>nkl-menubar-host</code>, <code>nkl-topbar</code>, construct bar, status strip, layer strip, primer bar, pane headers) reduced usable map/sequence height.</li>
+<li>Enzyme labels rendered on plasmid maps lacked click selection affordances and overflow caps.</li>
+<li>Toast notifications in <code>main.ts</code> (<code>nkl-toast-stack</code>) remained permanently on screen until manually dismissed with <code>×</code>.</li>
+</ol>
+</li>
+<li><strong>Resolution Surface:</strong> Externalized workbench chrome controls and notification lifecycle in <code>configs/ui_settings.toml</code> (<code>ui_config.py</code>):
+<ul>
+<li><code>LayoutSettings</code>: <code>view_tabs_position = &quot;bottom&quot;</code>, <code>split_orientation = &quot;vertical&quot;</code>, <code>show_activity_rail = true</code>, <code>activity_rail_width_px = 44</code>, <code>flyout_width_px = 260</code>, <code>show_layer_strip = true</code>, <code>show_status_footer = true</code>, <code>fred_dock_open = true</code>, <code>visible_bottom_tabs = [&quot;circular&quot;, &quot;linear&quot;, &quot;sequence&quot;, &quot;enzymes&quot;, &quot;primers&quot;, &quot;gel&quot;, &quot;history&quot;, &quot;molstar&quot;]</code>.</li>
+<li><code>CircularMapSettings</code>: <code>max_visible_labels = 48</code> (plus tick/font sizing) to keep enzyme callouts legible and clickable.</li>
+<li><code>NotificationSettings</code> (<code>[notifications]</code>): <code>auto_dismiss = true</code>, <code>info_timeout_ms = 4000</code>, <code>warning_timeout_ms = 6500</code>, <code>error_timeout_ms = 10000</code>, <code>max_visible = 3</code>, <code>pause_on_hover = true</code>, <code>position = &quot;bottom-right&quot;</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="inc-008-hardcoded-ui-visuals-and-shortcuts">INC-008 — Hardcoded UI Visuals and Shortcuts<a class="header-anchor" href="#inc-008-hardcoded-ui-visuals-and-shortcuts" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Observed Symptom:</strong> Map colors, backbone strokes, dark-mode surfaces, sequence editor font/row spacing, complement-strand visibility, and linear-map lane dimensions were hardcoded in TypeScript instead of respecting plain-text TOML configs.</li>
+<li><strong>Resolution Surface:</strong> Expanded <code>packages/core/src/nuklain/ui_config.py</code>, <code>configs/ui_settings.toml</code>, <code>configs/ui_palettes.toml</code>, and <code>configs/ui_keybindings.toml</code>:
+<ul>
+<li><code>SequenceViewSettings</code>: <code>show_complement_strand = false</code> (complement hidden by default; toggleable via <code>Alt+C</code>), <code>font_size_px = 13</code>, <code>row_gap_px = 6</code>.</li>
+<li><code>CircularMapSettings</code>: <code>ring_stroke_px = 2.5</code>, <code>feature_arc_width_px = 14.0</code>, <code>enzyme_tick_px = 8.0</code>, <code>label_font_size_px = 10.0</code>, <code>max_visible_labels = 48</code>, <code>color_mode = &quot;feature_type&quot;</code>.</li>
+<li><code>LinearMapSettings</code> (<code>[linear_map]</code>): <code>lane_height_px = 20</code>, <code>lane_gap_px = 6</code>, <code>ruler_y_px = 48</code>, <code>color_mode = &quot;feature_type&quot;</code>.</li>
+<li><code>PaletteSettings</code> (<code>configs/ui_palettes.toml</code>): <code>dark_surface_bg</code>, <code>dark_surface_panel</code>, <code>dark_text_primary</code>, <code>canvas_bg_light</code>, <code>canvas_bg_dark</code>, <code>backbone_stroke_light</code>, <code>backbone_stroke_dark</code>, <code>selection_fill_hex</code>, and <code>ancestor_palette</code>.</li>
+<li><code>KeybindingsConfig</code> (<code>configs/ui_keybindings.toml</code>): added <code>toggle_fred_dock = &quot;Ctrl+J&quot;</code>, <code>toggle_activity_rail = &quot;Ctrl+B&quot;</code>, and <code>toggle_complement_strand = &quot;Alt+C&quot;</code>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="core-persistence-diagnostics-mechanisms">Core Persistence &amp; Diagnostics Mechanisms<a class="header-anchor" href="#core-persistence-diagnostics-mechanisms" aria-hidden="true">#</a></h2>
+<h3 id="1-content-addressed-execution-blob-store-nuklainblobs">1. Content-Addressed Execution Blob Store (<code>.nuklain/blobs/</code>)<a class="header-anchor" href="#1-content-addressed-execution-blob-store-nuklainblobs" aria-hidden="true">#</a></h3>
+<p>Implemented in <code>packages/core/src/nuklain/registry/recorder.py</code>:</p>
+<ul>
+<li><strong>Helpers:</strong> <code>_offload_large_blobs(payload, blobs_dir, threshold_bytes=32768)</code> and <code>_rehydrate_blobs(payload, blobs_dir)</code>.</li>
+<li><strong>Trigger Threshold:</strong> Any serialized <code>dict</code>, <code>list</code>, or <code>str</code> inside <code>input_summary</code>, <code>output_summary</code>, or <code>replay_spec</code> whose canonical UTF-8 JSON exceeds <code>32,768</code> bytes is offloaded. Values <code>&lt;= 32,768</code> bytes stay inline so small tool executions incur zero extra disk files.</li>
+<li><strong>Atomic Deduplicated Write:</strong> Canonical JSON (<code>canonical_json_dumps</code>) is hashed via SHA-256 and atomically written (<code>temp file + flush + os.fsync + os.replace</code>) to <code>&lt;ws_root&gt;/.nuklain/blobs/&lt;sha256_hex&gt;.json</code>. Identical payloads across <code>input_summary</code>, <code>replay_spec</code>, or repeated runs share the same blob file.</li>
+<li><strong>Pointer Format &amp; Preview:</strong> Replaced fields store:<pre><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"__nkl_blob_sha256__"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;64-char-hex&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"byte_len"</span><span class="p">:</span><span class="w"> </span><span class="mi">5000420</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"preview"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ecoli_syn"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Synthetic Genome"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"topology"</span><span class="p">:</span><span class="w"> </span><span class="s2">"circular"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"length"</span><span class="p">:</span><span class="w"> </span><span class="mi">5000000</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+When the offloaded object is a <code>SequenceRecord</code> mapping, <code>preview</code> preserves <code>id</code>, <code>name</code>, <code>topology</code>, and <code>length</code> for fast inspection in <code>execution.jsonl</code> and <code>nkl logs</code>.</li>
+<li><strong>Transparent Replay:</strong> <code>ExecutionRecorder.replay()</code> recursively rehydrates <code>__nkl_blob_sha256__</code> pointers from <code>&lt;ws_root&gt;/.nuklain/blobs/</code> before invoking <code>run_tool()</code>, preserving bit-for-bit deterministic replay on 5 Mb+ constructs.</li>
+</ul>
+<h3 id="2-scrubbed-crash-diagnostics-ledger-nuklaincrashesjsonl">2. Scrubbed Crash Diagnostics Ledger (<code>.nuklain/crashes.jsonl</code>)<a class="header-anchor" href="#2-scrubbed-crash-diagnostics-ledger-nuklaincrashesjsonl" aria-hidden="true">#</a></h3>
+<p>Implemented in <code>packages/core/src/nuklain/diagnostics.py</code>:</p>
+<ul>
+<li><strong>Schema &amp; API:</strong>
+<ul>
+<li><code>CrashEvent(BaseModel)</code> with <code>event_id</code>, <code>timestamp_utc</code>, <code>source</code>, <code>error_type</code>, <code>message</code>, <code>traceback_frames</code>, and <code>details</code>.</li>
+<li><code>CrashLogger(workspace_root)</code> with thread-safe <code>append()</code>, <code>record()</code>, <code>query(limit=50, source=None)</code> (newest-first), and <code>clear() -&gt; int</code>.</li>
+<li>Convenience helper <code>record_crash(workspace_root, source, error, *, details=None)</code>.</li>
+</ul>
+</li>
+<li><strong>Secret &amp; Confidentiality Scrubbing:</strong> Every crash record passes through:
+<ol>
+<li><code>redact_secrets()</code> using <code>DEFAULT_SENSITIVE_SUBSTRINGS</code> merged with <code>configs/logging.toml</code> <code>redact_keys</code>.</li>
+<li>Inline regex redaction for URL credentials, <code>Bearer</code> tokens, <code>key=value</code> / <code>key: value</code> secret pairs, and common API token prefixes (<code>sk-...</code>, <code>ghp_...</code>, <code>AIza...</code>).</li>
+<li>Confidentiality scrubbing that masks <code>Examples/</code> path segments and any <code>Examples/</code> filename stems (<code>len &gt;= 3</code>, inspected via directory listing only) as <code>[CONFIDENTIAL_PATH]</code> / <code>***CONFIDENTIAL***</code>.</li>
+</ol>
+</li>
+<li><strong>Tool Recorder Integration:</strong> In <code>ExecutionRecorder.run_tool()</code>, unexpected <code>runtime_exception</code> errors (not domain <code>ValidationError</code> or <code>BiologicalFailureError</code>) invoke <code>nuklain.diagnostics.record_crash(ws_root, &quot;tool&quot;, exc, details={&quot;tool_id&quot;: spec.manifest.id, &quot;run_id&quot;: run_id})</code> on a best-effort <code>try/except</code> path so logging failures never mask the original exception.</li>
+</ul>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

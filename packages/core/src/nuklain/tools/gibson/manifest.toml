@@ -1,0 +1,29 @@
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+id = "gibson"
+cli_name = "gibson"
+version = "0.1.0"
+category = "cloning"
+summary = "Exact k-mer terminal homology overlap graph solver for multi-fragment Gibson assembly with optional tail primer design, reading-frame checking, feature remapping, and multi-parent DAG provenance."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "sequence_edit"
+
+[[scientific_sources]]
+title = "Gibson D.G., Young L., Chuang R.Y., Venter J.C., Hutchison C.A. III, Smith H.O. — Enzymatic assembly of DNA molecules up to several hundred kilobases (Nature Methods 6:343-345)"
+doi = "10.1038/nmeth.1318"
+year = 2009
+
+[[scientific_sources]]
+title = "Gibson D.G. et al. — Chemical synthesis of the mouse mitochondrial genome (Nature Methods 7:901-903)"
+doi = "10.1038/nmeth.1515"
+year = 2010
+
+[[scientific_sources]]
+title = "SantaLucia J. Jr. — A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics (PNAS 95:1460-1465)"
+doi = "10.1073/pnas.95.4.1460"
+year = 1998
+
+[[scientific_sources]]
+title = "Owczarzy R., Moreira B.G., You Y., Behlke M.A., Walder J.A. — Predicting stability of DNA duplexes in solutions containing magnesium and monovalent cations (Biochemistry 47:5336-5353)"
+doi = "10.1021/bi702363u"
+year = 2008

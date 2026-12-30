@@ -1,0 +1,250 @@
+# Wizard manifest for NuklAIn Multi-Stage Entry Vector & Dropout Cloning Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "multistage_entry_vector"
+title = "Multi-Stage Entry Vector & Dropout Cloning Wizard"
+category = "cloning"
+summary = "Evaluate Direct 1-Stage vs 2-Stage Reusable Type IIS Entry Vector economics, build a BsaI/SapI/BsmBI sfGFP or lacZ dropout Entry Vector with shared tags/linkers, and execute Stage 2 recombination with linked DAG pedigree."
+version = "0.1.0"
+icon = "git-branch"
+driver = "builtin"
+handler = "multistage_entry_vector"
+tags = ["multistage", "entry_vector", "type_iis", "dropout", "cloning_strategy", "moclo"]
+
+[[steps]]
+id = "chassis"
+title = "Backbone & Flanking Chassis"
+description = "Select destination backbone, Type IIS dropout enzyme/marker, and shared tags/linkers."
+field_ids = [
+  "vector",
+  "cloning_method",
+  "dropout_marker",
+  "linker_id",
+  "tag_id",
+  "promoter_part",
+  "terminator_part",
+]
+
+[[steps]]
+id = "variants"
+title = "Insert & Variant Scale Economics"
+description = "Provide initial insert and planned variant count to compare Direct vs Entry Vector costs."
+field_ids = ["insert", "inserts", "planned_variants", "chimeric_tail_nt"]
+
+[[steps]]
+id = "preview_design"
+title = "Entry Cassette & Junction Preview"
+description = "Configure Type IIS fusion overhangs, backbone insertion offset, and reading-frame check."
+field_ids = ["left_overhang", "right_overhang", "insertion_bp", "check_frame"]
+
+[[steps]]
+id = "outputs"
+title = "Generate Stage 1 + Stage 2 Constructs"
+description = "Name both Stage 1 Entry Vector and Stage 2 Recombined Construct and export oligos."
+field_ids = ["entry_vector_name", "product_name", "vendor"]
+
+[[fields]]
+id = "vector"
+label = "Destination Vector Backbone"
+type = "construct"
+required = false
+step_id = "chassis"
+help = "Destination plasmid backbone (defaults to active open construct)."
+
+[[fields]]
+id = "cloning_method"
+label = "Type IIS / Entry Method"
+type = "select"
+default = "BsaI_MoClo"
+options = ["BsaI_MoClo", "SapI", "BsmBI", "Gibson_to_Entry"]
+step_id = "chassis"
+
+[[fields]]
+id = "dropout_marker"
+label = "Visual Dropout Cassette Marker"
+type = "select"
+default = "sfGFP"
+options = ["sfGFP", "lacZ"]
+step_id = "chassis"
+
+[[fields]]
+id = "linker_id"
+label = "Shared In-Frame Linker / Protease Site"
+type = "select"
+default = "(GGGGS)3"
+options = ["none", "GGGGS", "(GGGGS)3", "EAAAK2", "GSG", "TEV", "HRV_3C", "Factor_Xa"]
+step_id = "chassis"
+
+[[fields]]
+id = "tag_id"
+label = "Shared N-Terminal Fusion Tag"
+type = "select"
+default = "His6"
+options = ["none", "His6", "His8", "Strep_II", "3xFLAG", "HA", "Myc"]
+step_id = "chassis"
+
+[[fields]]
+id = "promoter_part"
+label = "Optional Flanking Promoter Construct"
+type = "construct"
+required = false
+step_id = "chassis"
+
+[[fields]]
+id = "terminator_part"
+label = "Optional Flanking Terminator Construct"
+type = "construct"
+required = false
+step_id = "chassis"
+
+[[fields]]
+id = "insert"
+label = "Initial Insert Construct / Sequence"
+type = "construct"
+required = false
+step_id = "variants"
+
+[[fields]]
+id = "inserts"
+label = "Additional Variant Inserts (Optional)"
+type = "sequence_list"
+required = false
+step_id = "variants"
+
+[[fields]]
+id = "planned_variants"
+label = "Planned Variant Count (1-96)"
+type = "integer"
+default = 5
+min = 1
+max = 96
+step_id = "variants"
+
+[[fields]]
+id = "chimeric_tail_nt"
+label = "Direct Cloning Overhang Tail (nt)"
+type = "integer"
+default = 65
+min = 15
+max = 150
+step_id = "variants"
+
+[[fields]]
+id = "left_overhang"
+label = "Left Type IIS Overhang"
+type = "text"
+default = "AATG"
+step_id = "preview_design"
+
+[[fields]]
+id = "right_overhang"
+label = "Right Type IIS Overhang"
+type = "text"
+default = "GCTT"
+step_id = "preview_design"
+
+[[fields]]
+id = "insertion_bp"
+label = "Backbone Insertion Offset (bp)"
+type = "integer"
+default = 0
+min = 0
+step_id = "preview_design"
+
+[[fields]]
+id = "check_frame"
+label = "Validate Junction Reading Frame"
+type = "boolean"
+default = true
+step_id = "preview_design"
+
+[[fields]]
+id = "entry_vector_name"
+label = "Stage 1 Entry Vector Name"
+type = "text"
+default = "pEntry_TypeIIS"
+step_id = "outputs"
+
+[[fields]]
+id = "product_name"
+label = "Stage 2 Recombined Construct Name"
+type = "text"
+default = "pStage2_Recombined"
+step_id = "outputs"
+
+[[fields]]
+id = "vendor"
+label = "Oligo Order Sheet Vendor"
+type = "select"
+default = "IDT"
+options = ["IDT", "Eurofins", "Microsynth", "Twist"]
+step_id = "outputs"
+
+[[outputs]]
+id = "stage1_entry_vector"
+title = "Stage 1 Entry Vector"
+kind = "construct"
+
+[[outputs]]
+id = "stage2_recombined_construct"
+title = "Stage 2 Recombined Construct"
+kind = "construct"
+
+[[outputs]]
+id = "strategy_comparison"
+title = "Direct vs Entry Vector Cost & Break-Even"
+kind = "table"
+
+[[outputs]]
+id = "junction_translations"
+title = "Stage 2 Junction Translations"
+kind = "table"
+
+[[outputs]]
+id = "oligo_order_sheet"
+title = "Stage 1 + Stage 2 Oligo Order Sheet"
+kind = "table"
+
+[[outputs]]
+id = "multistage_protocol"
+title = "2-Stage Quantitative Bench Protocol"
+kind = "report"
+
+[[outputs]]
+id = "oligos_tsv"
+title = "Oligo Order Sheet (.tsv)"
+kind = "csv"
+
+[settings_schema.cloning_method]
+type = "string"
+options = ["BsaI_MoClo", "SapI", "BsmBI", "Gibson_to_Entry"]
+
+[settings_schema.polymerase]
+type = "string"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+
+[settings_schema.target_tm]
+type = "number"
+min = 48.0
+max = 75.0
+unit = "C"
+
+[settings_schema.min_fidelity]
+type = "number"
+min = 0.0
+max = 1.0
+
+[settings_schema.genetic_code]
+type = "integer"
+min = 1
+max = 33
+
+[settings_schema.gel_percent]
+type = "number"
+min = 0.5
+max = 3.0
+unit = "%"
+
+[settings_schema.ladder]
+type = "string"
+options = ["1kb_plus", "1kb", "100bp"]

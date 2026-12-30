@@ -1,0 +1,262 @@
+# Wizard manifest for NuklAIn Gibson / HiFi Multi-Fragment Assembly Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "gibson_hifi"
+title = "Gibson / HiFi Assembly Wizard"
+category = "cloning"
+summary = "Assemble 2 to 8 ordered DNA fragments via homology overlaps, evaluate overlap Tm and 50 C ssDNA overhang hairpins, screen >=16 bp repeat collisions, auto-design overhang PCR primers, and validate junction reading frames."
+version = "0.2.0"
+icon = "layers"
+driver = "builtin"
+handler = "gibson_hifi"
+tags = ["gibson", "hifi", "overlap", "primers", "cloning", "multifragment"]
+
+[[steps]]
+id = "fragments"
+title = "Select 2-8 Ordered Parts"
+description = "Provide 2-8 ordered DNA fragments (via sequence list, part slots, or intervals)."
+field_ids = [
+  "fragments",
+  "part_1",
+  "part_2",
+  "part_3",
+  "part_4",
+  "part_5",
+  "part_6",
+  "part_7",
+  "part_8",
+  "part_intervals",
+]
+
+[[steps]]
+id = "configure"
+title = "Configure Assembly & Primers"
+description = "Control automatic homology overhang primer design, circularity, and reading-frame validation."
+field_ids = ["auto_design_primers", "circular_output", "check_frame", "overlap_bp"]
+
+[[steps]]
+id = "kinetics"
+title = "Polymerase & Kinetics"
+description = "Configure polymerase preset and target primer melting temperature."
+field_ids = ["polymerase", "target_tm"]
+
+[[steps]]
+id = "outputs"
+title = "Construct & Oligo Export"
+description = "Set assembled construct name and vendor oligo order sheet format."
+field_ids = ["product_name", "vendor"]
+
+[[fields]]
+id = "fragments"
+label = "Ordered DNA Fragments (2-8)"
+type = "sequence_list"
+required = false
+step_id = "fragments"
+help = "Enter 2-8 construct IDs, id[start:end], id@feature, ~id (revcomp), FASTA, or raw DNA sequences."
+
+[[fields]]
+id = "part_1"
+label = "Part 1 (Vector / Backbone)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_2"
+label = "Part 2 (Insert 1)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_3"
+label = "Part 3 (Insert 2)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_4"
+label = "Part 4 (Insert 3)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_5"
+label = "Part 5 (Insert 4)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_6"
+label = "Part 6 (Insert 5)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_7"
+label = "Part 7 (Insert 6)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_8"
+label = "Part 8 (Insert 7)"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_intervals"
+label = "Per-Part Interval / Orientation Overrides"
+type = "text"
+required = false
+default = ""
+step_id = "fragments"
+help = "Optional comma list, e.g. 1:0..3200, 2:sfGFP, 3:100..900:rc"
+
+[[fields]]
+id = "auto_design_primers"
+label = "Auto-Design Overhang Primers"
+type = "boolean"
+default = true
+step_id = "configure"
+
+[[fields]]
+id = "circular_output"
+label = "Assemble Circular Plasmid"
+type = "boolean"
+default = true
+step_id = "configure"
+
+[[fields]]
+id = "check_frame"
+label = "Check Coding Reading Frames"
+type = "boolean"
+default = false
+step_id = "configure"
+
+[[fields]]
+id = "overlap_bp"
+label = "Target Junction Overlap (bp)"
+type = "integer"
+default = 25
+min = 12
+max = 80
+step_id = "configure"
+
+[[fields]]
+id = "polymerase"
+label = "PCR Polymerase"
+type = "select"
+default = "Q5"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+step_id = "kinetics"
+
+[[fields]]
+id = "target_tm"
+label = "Primer Binding Target Tm (C)"
+type = "number"
+default = 60.0
+min = 45.0
+max = 75.0
+step_id = "kinetics"
+
+[[fields]]
+id = "product_name"
+label = "Assembled Construct Name"
+type = "text"
+default = "gibson_assembly"
+step_id = "outputs"
+
+[[fields]]
+id = "vendor"
+label = "Oligo Order Sheet Vendor"
+type = "select"
+default = "IDT"
+options = ["IDT", "Eurofins", "Microsynth", "Twist"]
+step_id = "outputs"
+
+[[outputs]]
+id = "assembled_construct"
+title = "Assembled Construct"
+kind = "construct"
+
+[[outputs]]
+id = "junction_qc"
+title = "Junction Overlap, Hairpin (50 C) & Frame QC"
+kind = "table"
+
+[[outputs]]
+id = "gibson_primers"
+title = "Overhang Amplification Primers"
+kind = "table"
+
+[[outputs]]
+id = "reaction_kinetics"
+title = "NEBuilder HiFi Reaction Kinetics"
+kind = "table"
+
+[[outputs]]
+id = "oligos_tsv"
+title = "Oligo Order Sheet (.tsv)"
+kind = "csv"
+
+[settings_schema.min_overlap_bp]
+type = "integer"
+min = 12
+max = 80
+unit = "bp"
+
+[settings_schema.max_overlap_bp]
+type = "integer"
+min = 20
+max = 200
+unit = "bp"
+
+[settings_schema.overlap_tm_c]
+type = "number"
+min = 35.0
+max = 80.0
+unit = "C"
+
+[settings_schema.target_tm]
+type = "number"
+min = 45.0
+max = 75.0
+unit = "C"
+
+[settings_schema.polymerase]
+type = "string"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+
+[settings_schema.allow_flip]
+type = "boolean"
+
+[settings_schema.check_frame]
+type = "boolean"
+
+[settings_schema.require_frame_ok]
+type = "boolean"
+
+[settings_schema.max_hairpin_tm]
+type = "number"
+min = 20.0
+max = 80.0
+unit = "C"
+
+[settings_schema.max_ssdna_hairpin_dg]
+type = "number"
+min = -20.0
+max = 0.0
+unit = "kcal/mol"
+
+[settings_schema.repeat_check_bp]
+type = "integer"
+min = 10
+max = 60
+unit = "bp"

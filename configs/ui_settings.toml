@@ -1,0 +1,121 @@
+# Plain-text UI layout, Fred copilot, sequence viewer, primer, and circular map settings for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+[layout]
+explorer_width_px = 240
+fred_dock_width_px = 380
+fred_dock_position = "right"
+fred_bottom_height_px = 260
+primary_pane = "map"
+secondary_pane = "sequence"
+split_enabled = false
+split_ratio = 0.52
+auto_hide_molstar_when_empty = true
+visible_panes = [
+    "map",
+    "sequence",
+    "enzymes",
+    "primers",
+    "gel",
+    "history",
+]
+view_tabs_position = "bottom"
+split_orientation = "vertical"
+show_activity_rail = true
+activity_rail_width_px = 44
+flyout_width_px = 260
+show_layer_strip = true
+show_status_footer = true
+fred_dock_open = true
+visible_bottom_tabs = [
+    "map",
+    "sequence",
+    "enzymes",
+    "primers",
+    "gel",
+    "history",
+    "molstar",
+]
+
+[fred]
+confirm_policy = "autonomous_tracked"
+show_thinking_trace = true
+stream_markdown = true
+default_dock_mode = "right"
+max_tool_steps = 16
+active_profile = "local_openai_compat"
+thinking_mode = "auto"
+
+[sequence_view]
+translation_mode = "cds_only"
+show_primers = true
+show_enzymes = true
+show_features = true
+show_ruler = true
+bases_per_row = 60
+bases_per_row_mode = "auto_fit_10"
+enzyme_label_density = "compact"
+show_complement_strand = false
+font_size_px = 13
+row_gap_px = 6
+
+[primers]
+show_on_circular = true
+show_on_linear = true
+show_on_sequence = true
+show_5prime_tails = true
+show_labels = true
+fwd_color = "#1d6fd6"
+rev_color = "#d95f02"
+selected_color = "#ff2e93"
+arrow_width_px = 6.5
+
+[pcr]
+polymerase = "Q5"
+annealing_temp_mode = "auto"
+annealing_temp_c = 60.0
+dmso_pct = 0.0
+tm_method = "santalucia1998"
+salt_correction = "owczarzy2008"
+na_mm = 50.0
+mg_mm = 2.0
+dntp_mm = 0.2
+primer_conc_nm = 500.0
+cycles = 30
+phosphorylate_primers = false
+
+[circular_map]
+show_primers = true
+show_enzymes = true
+show_features = true
+show_gc_ring = false
+label_style = "leader"
+ring_stroke_px = 2.5
+feature_arc_width_px = 14.0
+enzyme_tick_px = 8.0
+label_font_size_px = 10.0
+max_visible_labels = 48
+color_mode = "feature_type"
+
+[linear_map]
+lane_height_px = 20
+lane_gap_px = 6
+ruler_y_px = 48
+color_mode = "feature_type"
+
+[notifications]
+auto_dismiss = true
+info_timeout_ms = 4000
+warning_timeout_ms = 6500
+error_timeout_ms = 10000
+max_visible = 3
+pause_on_hover = true
+position = "bottom-right"
+
+[fred_guards]
+max_inline_dna_bases = 120
+max_thinking_chars = 32000
+max_context_tokens = 48000
+max_identical_errors = 2
+repeat_ngram_abort = true
+chunk_stall_timeout_s = 45.0

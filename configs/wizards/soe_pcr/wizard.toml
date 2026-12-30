@@ -1,0 +1,298 @@
+# Wizard manifest for NuklAIn Overlap Extension PCR (SOE-PCR) Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "soe_pcr"
+title = "Overlap Extension PCR (SOE-PCR) Wizard"
+category = "cloning"
+summary = "Splice 2 to 8 DNA fragments and optional in-frame linkers via 2-stage Overlap Extension PCR, designing matched-Tm junction and outer primers with hairpin/cross-dimer screening, reading-frame check, and virtual gel prediction."
+version = "0.1.0"
+icon = "git-merge"
+driver = "builtin"
+handler = "soe_pcr"
+tags = ["soe_pcr", "overlap_extension", "fusion", "linkers", "pcr", "multifragment"]
+
+[[steps]]
+id = "fragments"
+title = "Select 2-8 Parts & Linkers"
+description = "Provide 2-8 ordered DNA parts/intervals and optional inter-part fusion linkers."
+field_ids = [
+  "fragments",
+  "part_1",
+  "part_2",
+  "part_3",
+  "part_4",
+  "part_5",
+  "part_6",
+  "part_7",
+  "part_8",
+  "linkers",
+]
+
+[[steps]]
+id = "junctions"
+title = "Configure Junction Overlaps & Frame"
+description = "Tune overlap Tm, overlap bounds, and in-frame CDS translation verification."
+field_ids = ["target_overlap_tm", "min_overlap_bp", "max_overlap_bp", "check_frame"]
+
+[[steps]]
+id = "primers_pcr"
+title = "Polymerase & Cycling Parameters"
+description = "Select polymerase preset, primer core Tm, DMSO %, and PCR cycle count."
+field_ids = ["polymerase", "target_tm", "dmso_pct", "cycles"]
+
+[[steps]]
+id = "outputs"
+title = "Output Construct & Oligo Order"
+description = "Configure output construct name and vendor oligo sheet format."
+field_ids = ["product_name", "vendor"]
+
+[[fields]]
+id = "fragments"
+label = "Ordered Fragments (2-8)"
+type = "sequence_list"
+required = false
+step_id = "fragments"
+help = "Enter 2-8 construct IDs, intervals (id[start:end]), ~id (revcomp), FASTA, or raw DNA sequences."
+
+[[fields]]
+id = "part_1"
+label = "Fragment 1"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_2"
+label = "Fragment 2"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_3"
+label = "Fragment 3"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_4"
+label = "Fragment 4"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_5"
+label = "Fragment 5"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_6"
+label = "Fragment 6"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_7"
+label = "Fragment 7"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "part_8"
+label = "Fragment 8"
+type = "construct"
+required = false
+step_id = "fragments"
+
+[[fields]]
+id = "linkers"
+label = "Inter-Fragment Linkers / Spacers"
+type = "text"
+required = false
+default = ""
+step_id = "fragments"
+help = "Comma-separated linker IDs (e.g. (GGGGS)3, GGGGS, GSG, TEV) or DNA sequences for junctions 1..N-1."
+
+[[fields]]
+id = "target_overlap_tm"
+label = "Target Junction Overlap Tm (C)"
+type = "number"
+default = 60.0
+min = 48.0
+max = 75.0
+step_id = "junctions"
+
+[[fields]]
+id = "min_overlap_bp"
+label = "Minimum Overlap Length (bp)"
+type = "integer"
+default = 18
+min = 12
+max = 45
+step_id = "junctions"
+
+[[fields]]
+id = "max_overlap_bp"
+label = "Maximum Overlap Length (bp)"
+type = "integer"
+default = 36
+min = 18
+max = 80
+step_id = "junctions"
+
+[[fields]]
+id = "check_frame"
+label = "Check Reading Frame Continuity"
+type = "boolean"
+default = true
+step_id = "junctions"
+
+[[fields]]
+id = "polymerase"
+label = "High-Fidelity Polymerase"
+type = "select"
+default = "Q5"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+step_id = "primers_pcr"
+
+[[fields]]
+id = "target_tm"
+label = "Primer Binding Core Tm (C)"
+type = "number"
+default = 60.0
+min = 48.0
+max = 72.0
+step_id = "primers_pcr"
+
+[[fields]]
+id = "dmso_pct"
+label = "DMSO (% v/v)"
+type = "number"
+default = 0.0
+min = 0.0
+max = 10.0
+step_id = "primers_pcr"
+
+[[fields]]
+id = "cycles"
+label = "PCR Cycle Count"
+type = "integer"
+default = 30
+min = 15
+max = 40
+step_id = "primers_pcr"
+
+[[fields]]
+id = "product_name"
+label = "Spliced Construct Name"
+type = "text"
+default = "soe_fusion"
+step_id = "outputs"
+
+[[fields]]
+id = "vendor"
+label = "Oligo Order Sheet Vendor"
+type = "select"
+default = "IDT"
+options = ["IDT", "Eurofins", "Microsynth", "Twist"]
+step_id = "outputs"
+
+[[outputs]]
+id = "spliced_construct"
+title = "Spliced SOE-PCR Construct"
+kind = "construct"
+
+[[outputs]]
+id = "soe_primers"
+title = "Stage 1 & Stage 2 Primers"
+kind = "table"
+
+[[outputs]]
+id = "junction_preview"
+title = "Junction Overlap & Reading Frame Preview"
+kind = "table"
+
+[[outputs]]
+id = "thermocycler_protocol"
+title = "2-Stage Thermocycler Protocol"
+kind = "table"
+
+[[outputs]]
+id = "soe_gel"
+title = "Stage 1 + Stage 2 Virtual Gel"
+kind = "gel"
+
+[[outputs]]
+id = "oligos_tsv"
+title = "Oligo Order Sheet (.tsv)"
+kind = "csv"
+
+[settings_schema.polymerase]
+type = "string"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+
+[settings_schema.target_tm]
+type = "number"
+min = 48.0
+max = 75.0
+unit = "C"
+
+[settings_schema.target_overlap_tm]
+type = "number"
+min = 48.0
+max = 75.0
+unit = "C"
+
+[settings_schema.min_overlap_bp]
+type = "integer"
+min = 12
+max = 45
+unit = "bp"
+
+[settings_schema.max_overlap_bp]
+type = "integer"
+min = 18
+max = 80
+unit = "bp"
+
+[settings_schema.max_hairpin_tm]
+type = "number"
+min = 20.0
+max = 80.0
+unit = "C"
+
+[settings_schema.min_dimer_dg]
+type = "number"
+min = -20.0
+max = 0.0
+unit = "kcal/mol"
+
+[settings_schema.check_frame]
+type = "boolean"
+
+[settings_schema.dmso_pct]
+type = "number"
+min = 0.0
+max = 10.0
+unit = "%"
+
+[settings_schema.cycles]
+type = "integer"
+min = 15
+max = 40
+
+[settings_schema.gel_percent]
+type = "number"
+min = 0.5
+max = 3.0
+unit = "%"
+
+[settings_schema.ladder]
+type = "string"
+options = ["1kb_plus", "1kb", "100bp"]

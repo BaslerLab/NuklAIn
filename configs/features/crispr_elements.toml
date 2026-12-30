@@ -1,0 +1,114 @@
+# CRISPR guide RNA scaffolds and Cas PAM motif definitions for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+schema = "nklfeatures/1.0"
+library_id = "crispr_elements"
+description = "Canonical sgRNA scaffolds, Cas12a direct repeats, and Cas PAM recognition patterns."
+
+# ---------------------------------------------------------------------------
+# Guide RNA Scaffolds & Direct Repeats (annotatable sequence features)
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "SpCas9_sgRNA_scaffold"
+label = "SpCas9 sgRNA scaffold"
+type = "misc_RNA"
+category = "crispr_scaffold"
+seq = "GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC"
+color = "#8B5CF6"
+is_coding = false
+description = "Canonical Streptococcus pyogenes Cas9 chimeric sgRNA tracrRNA scaffold (76 nt)."
+
+[[features]]
+id = "SpCas9_sgRNA_scaffold_v2"
+label = "SpCas9 sgRNA scaffold (F+E)"
+type = "misc_RNA"
+category = "crispr_scaffold"
+seq = "GTTTAAGAGCTATGCTGGAAACAGCATAGCAAGTTTAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC"
+color = "#8B5CF6"
+is_coding = false
+description = "Flipped-and-extended SpCas9 sgRNA scaffold (Chen et al., 2013, 86 nt)."
+
+[[features]]
+id = "SaCas9_sgRNA_scaffold"
+label = "SaCas9 sgRNA scaffold"
+type = "misc_RNA"
+category = "crispr_scaffold"
+seq = "GTTTTAGTACTCTGGAAACAGAATCTACTAAAACAAGGCAAAATGCCGTGTTTATCTCGTCAACTTGTTGGCGAGA"
+color = "#7C3AED"
+is_coding = false
+description = "Staphylococcus aureus Cas9 sgRNA scaffold (Ran et al., 2015, 76 nt)."
+
+[[features]]
+id = "Cas12a_Lb_DR"
+label = "LbCas12a direct repeat"
+type = "repeat_region"
+category = "crispr_scaffold"
+seq = "AATTTCTACTAAGTGTAGAT"
+color = "#06B6D4"
+is_coding = false
+description = "Lachnospiraceae bacterium Cas12a (Cpf1) 5' direct repeat (20 nt)."
+
+[[features]]
+id = "Cas12a_As_DR"
+label = "AsCas12a direct repeat"
+type = "repeat_region"
+category = "crispr_scaffold"
+seq = "TAATTTCTACTCTTGTAGAT"
+color = "#06B6D4"
+is_coding = false
+description = "Acidaminococcus sp. Cas12a (Cpf1) 5' direct repeat (20 nt)."
+
+# ---------------------------------------------------------------------------
+# Short Cas PAM Motif Patterns (for CRISPR target scanning tools)
+# ---------------------------------------------------------------------------
+
+[[pams]]
+id = "SpCas9_NGG"
+cas_system = "SpCas9"
+pattern = "NGG"
+pam_side = "3prime"
+spacer_len = 20
+cut_offset_from_pam = -3
+overhang_bp = 0
+description = "Wild-type Streptococcus pyogenes Cas9 canonical NGG PAM."
+
+[[pams]]
+id = "SpCas9_NAG"
+cas_system = "SpCas9_NAG"
+pattern = "NAG"
+pam_side = "3prime"
+spacer_len = 20
+cut_offset_from_pam = -3
+overhang_bp = 0
+description = "Non-canonical SpCas9 NAG PAM motif (off-target / alternative)."
+
+[[pams]]
+id = "SaCas9_NNGRRT"
+cas_system = "SaCas9"
+pattern = "NNGRRT"
+pam_side = "3prime"
+spacer_len = 21
+cut_offset_from_pam = -3
+overhang_bp = 0
+description = "Staphylococcus aureus Cas9 NNGRRT PAM."
+
+[[pams]]
+id = "Cas12a_TTTV"
+cas_system = "Cas12a_TTTV"
+pattern = "TTTV"
+pam_side = "5prime"
+spacer_len = 23
+cut_offset_from_pam = 18
+overhang_bp = 5
+description = "AsCas12a / LbCas12a 5' TTTV PAM yielding staggered 5-nt 5' overhang."
+
+[[pams]]
+id = "SpCas9_NG"
+cas_system = "SpCas9_NG"
+pattern = "NG"
+pam_side = "3prime"
+spacer_len = 20
+cut_offset_from_pam = -3
+overhang_bp = 0
+description = "Engineered SpCas9-NG relaxed 2-nt PAM."

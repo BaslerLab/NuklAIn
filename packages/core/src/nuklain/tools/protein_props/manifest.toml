@@ -1,0 +1,38 @@
+id = "protein_props"
+cli_name = "protein"
+version = "0.1.0"
+category = "sequence"
+summary = "Deterministic polypeptide physicochemical calculator (ExPASy MW, Bjellqvist pI, Pace A280, GRAVY, aliphaticity, instability) and endoprotease cleavage predictor."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+
+[[scientific_sources]]
+title = "Gasteiger E. et al. — Protein Identification and Analysis Tools on the ExPASy Server (The Proteomics Protocols Handbook, pp. 571–607)"
+doi = "10.1385/1-59259-890-0:571"
+year = 2005
+
+[[scientific_sources]]
+title = "Bjellqvist B. et al. — The focusing positions of polypeptides in immobilized pH gradients can be predicted from their amino acid sequences (Electrophoresis 14:1023–1031)"
+doi = "10.1002/elps.11501401163"
+year = 1993
+
+[[scientific_sources]]
+title = "Pace C.N. et al. — How to measure and predict the molar absorption coefficient of a protein (Protein Science 4:2411–2423)"
+doi = "10.1002/pro.5560041120"
+year = 1995
+
+[[scientific_sources]]
+title = "Kyte J. & Doolittle R.F. — A simple method for displaying the hydropathic character of a protein (J. Mol. Biol. 157:105–132)"
+doi = "10.1016/0022-2836(82)90515-0"
+year = 1982
+
+[[scientific_sources]]
+title = "Guruprasad K. et al. — Correlation between stability of a protein and its dipeptide composition: a novel approach for predicting in vivo stability of a protein from its primary sequence (Protein Eng. 4:155–161)"
+doi = "10.1093/protein/4.2.155"
+year = 1990
+
+[[scientific_sources]]
+title = "Ikai A. — Thermostability and aliphatic index of globular proteins (J. Biochem. 88:1895–1898)"
+doi = "10.1093/oxfordjournals.jbchem.a133168"
+year = 1980

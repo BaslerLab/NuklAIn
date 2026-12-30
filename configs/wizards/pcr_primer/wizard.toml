@@ -1,0 +1,174 @@
+# Wizard manifest for NuklAIn PCR & Primer Design Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "pcr_primer"
+title = "PCR & Primer Design Wizard"
+category = "pcr"
+summary = "Design thermodynamic primer pairs with optional 5' cloning tails or simulate PCR with existing primers, checking Tm delta, hairpins, dimers, and virtual gel mobility."
+version = "0.1.0"
+icon = "dna"
+driver = "builtin"
+handler = "pcr_primer"
+tags = ["pcr", "primers", "thermo", "gel", "cloning"]
+
+[[steps]]
+id = "template"
+title = "Select Template & Mode"
+description = "Choose the template construct and whether to auto-design primers or test existing oligos."
+field_ids = ["template", "input_mode"]
+
+[[steps]]
+id = "configure"
+title = "Configure Target & Tails"
+description = "Specify amplicon target coordinates or supply manual forward/reverse primers and optional 5' overhangs."
+field_ids = ["target_start", "target_end", "fwd_tail", "rev_tail", "fwd_primer", "rev_primer", "product_name"]
+
+[[fields]]
+id = "template"
+label = "Template Construct"
+type = "construct"
+required = true
+step_id = "template"
+help = "Construct ID from workspace, file path (.fa/.gb/.json), or raw DNA sequence."
+
+[[fields]]
+id = "input_mode"
+label = "Primer Input Mode"
+type = "select"
+required = false
+default = "design_pair"
+options = ["design_pair", "manual_primers"]
+step_id = "template"
+
+[[fields]]
+id = "target_start"
+label = "Target Start (0-based bp)"
+type = "integer"
+required = false
+default = 0
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "target_end"
+label = "Target End (0-based exclusive bp; 0 = full template)"
+type = "integer"
+required = false
+default = 0
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "fwd_tail"
+label = "Forward 5' Cloning Tail"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[fields]]
+id = "rev_tail"
+label = "Reverse 5' Cloning Tail"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[fields]]
+id = "fwd_primer"
+label = "Manual Forward Primer (5'->3')"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[fields]]
+id = "rev_primer"
+label = "Manual Reverse Primer (5'->3')"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[fields]]
+id = "product_name"
+label = "Amplicon Product Name"
+type = "text"
+required = false
+default = "pcr_amplicon"
+step_id = "configure"
+
+[[outputs]]
+id = "amplicon_construct"
+title = "Predicted PCR Amplicon"
+kind = "construct"
+
+[[outputs]]
+id = "primer_qc"
+title = "Primer Pair & Thermodynamic QC"
+kind = "table"
+
+[[outputs]]
+id = "amplicon_gel"
+title = "Virtual Agarose Gel"
+kind = "gel"
+
+[settings_schema.polymerase]
+type = "string"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+description = "DNA polymerase preset governing salt/Tm calculations and 3' A-tailing."
+
+[settings_schema.target_tm]
+type = "number"
+min = 40.0
+max = 75.0
+unit = "C"
+
+[settings_schema.tm_method]
+type = "string"
+options = ["santalucia1998", "breslauer1986"]
+
+[settings_schema.salt_correction]
+type = "string"
+options = ["owczarzy2008", "santalucia1998", "schildkraut1965"]
+
+[settings_schema.min_len]
+type = "integer"
+min = 12
+max = 45
+
+[settings_schema.max_len]
+type = "integer"
+min = 15
+max = 60
+
+[settings_schema.max_tm_delta]
+type = "number"
+min = 0.5
+max = 15.0
+unit = "C"
+
+[settings_schema.max_hairpin_tm]
+type = "number"
+min = 20.0
+max = 80.0
+unit = "C"
+
+[settings_schema.min_dimer_dg]
+type = "number"
+min = -25.0
+max = 0.0
+unit = "kcal/mol"
+
+[settings_schema.gc_clamp]
+type = "boolean"
+
+[settings_schema.gel_percent]
+type = "number"
+min = 0.5
+max = 3.5
+unit = "%"
+
+[settings_schema.ladder]
+type = "string"
+options = ["1kb_plus", "1kb", "100bp"]

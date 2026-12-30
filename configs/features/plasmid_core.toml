@@ -1,0 +1,594 @@
+# Canonical plasmid sequence feature dictionary for NuklAIn (`annotate`).
+# Compact (<200 KB) library covering promoters, operators, RBS, terminators, origins,
+# resistance markers, affinity/fluorescent tags, protease motifs, and primer sites.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+schema = "nklfeatures/1.0"
+library_id = "plasmid_core"
+description = "Canonical synthetic biology and molecular cloning plasmid parts."
+
+# ---------------------------------------------------------------------------
+# Promoters & Operators
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "T7_promoter"
+label = "T7 promoter"
+type = "promoter"
+category = "promoter"
+seq = "TAATACGACTCACTATAGGG"
+color = "#22C55E"
+is_coding = false
+description = "Bacteriophage T7 RNA polymerase consensus promoter."
+
+[[features]]
+id = "T3_promoter"
+label = "T3 promoter"
+type = "promoter"
+category = "promoter"
+seq = "AATTAACCCTCACTAAAGGG"
+color = "#22C55E"
+is_coding = false
+description = "Bacteriophage T3 RNA polymerase consensus promoter."
+
+[[features]]
+id = "SP6_promoter"
+label = "SP6 promoter"
+type = "promoter"
+category = "promoter"
+seq = "ATTTAGGTGACACTATAGAA"
+color = "#22C55E"
+is_coding = false
+description = "Bacteriophage SP6 RNA polymerase consensus promoter."
+
+[[features]]
+id = "lac_promoter_core"
+label = "lac promoter (core)"
+type = "promoter"
+category = "promoter"
+seq = "TTTACACTTTATGCTTCCGGCTCGTATGTTGTGTG"
+color = "#16A34A"
+is_coding = false
+description = "E. coli wild-type lac promoter -35 to -10 region."
+
+[[features]]
+id = "lacUV5_promoter_core"
+label = "lacUV5 promoter (core)"
+type = "promoter"
+category = "promoter"
+seq = "TTTACACTTTATGCTTCCGGCTCGTATAATGTGTG"
+color = "#16A34A"
+is_coding = false
+description = "E. coli lacUV5 mutant promoter with consensus -10 Pribnow box."
+
+[[features]]
+id = "tac_promoter"
+label = "tac promoter"
+type = "promoter"
+category = "promoter"
+seq = "TTGACAATTAATCATCGGCTCGTATAATGTGTGG"
+color = "#15803D"
+is_coding = false
+description = "Hybrid trp/lac IPTG-inducible bacterial promoter."
+
+[[features]]
+id = "trc_promoter"
+label = "trc promoter"
+type = "promoter"
+category = "promoter"
+seq = "TTGACAATTAATCATCCGGCTCGTATAATGTGTGG"
+color = "#15803D"
+is_coding = false
+description = "Hybrid trp/lac promoter with 17 bp consensus spacer."
+
+[[features]]
+id = "J23100_promoter"
+label = "J23100 promoter"
+type = "promoter"
+category = "promoter"
+seq = "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGC"
+color = "#22C55E"
+is_coding = false
+description = "Anderson constitutive bacterial promoter (high strength)."
+
+[[features]]
+id = "J23101_promoter"
+label = "J23101 promoter"
+type = "promoter"
+category = "promoter"
+seq = "TTTACAGCTAGCTCAGTCCTAGGTATTATGCTAGC"
+color = "#22C55E"
+is_coding = false
+description = "Anderson constitutive bacterial promoter (reference standard)."
+
+[[features]]
+id = "J23119_promoter"
+label = "J23119 promoter"
+type = "promoter"
+category = "promoter"
+seq = "TTGACAGCTAGCTCAGTCCTAGGTATAATGCTAGC"
+color = "#22C55E"
+is_coding = false
+description = "Anderson consensus bacterial constitutive promoter."
+
+[[features]]
+id = "lac_operator"
+label = "lacO operator"
+type = "protein_bind"
+category = "regulatory"
+seq = "AATTGTGAGCGGATAACAATT"
+color = "#EC4899"
+is_coding = false
+description = "LacI repressor binding operator site."
+
+[[features]]
+id = "tet_operator"
+label = "tetO operator"
+type = "protein_bind"
+category = "regulatory"
+seq = "TCCCTATCAGTGATAGAGA"
+color = "#EC4899"
+is_coding = false
+description = "TetR repressor binding operator site."
+
+# ---------------------------------------------------------------------------
+# Ribosome Binding Sites & Initiation Motifs
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "B0034_RBS"
+label = "BBa_B0034 RBS"
+type = "RBS"
+category = "rbs"
+seq = "AAAGAGGAGAAA"
+color = "#FB923C"
+is_coding = false
+description = "Elowitz strong bacterial ribosome binding site."
+
+[[features]]
+id = "B0030_RBS"
+label = "BBa_B0030 RBS"
+type = "RBS"
+category = "rbs"
+seq = "ATTAAAGAGGAGAAA"
+color = "#FB923C"
+is_coding = false
+description = "Strong bacterial ribosome binding site (Anderson/iGEM)."
+
+[[features]]
+id = "B0032_RBS"
+label = "BBa_B0032 RBS"
+type = "RBS"
+category = "rbs"
+seq = "TCACACAGGAAAG"
+color = "#FB923C"
+is_coding = false
+description = "Medium-strength bacterial ribosome binding site."
+
+[[features]]
+id = "T7_g10_RBS"
+label = "T7 gene 10 RBS"
+type = "RBS"
+category = "rbs"
+seq = "TTAACTTTAAGAAGGAGATATACAT"
+color = "#F97316"
+is_coding = false
+description = "Phage T7 gene 10 translational enhancer and Shine-Dalgarno leader."
+
+[[features]]
+id = "Kozak_consensus"
+label = "Kozak sequence"
+type = "regulatory"
+category = "rbs"
+pattern = "GCCRCCATGG"
+color = "#FB923C"
+is_coding = false
+description = "Vertebrate Kozak translation initiation consensus motif."
+
+# ---------------------------------------------------------------------------
+# Terminators & Polyadenylation Signals
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "T7_terminator"
+label = "T7 terminator"
+type = "terminator"
+category = "terminator"
+seq = "CTAGCATAACCCCTTGGGGCCTCTAAACGGGTCTTGAGGGGTTTTTTG"
+color = "#EF4444"
+is_coding = false
+description = "Bacteriophage T7 Tphi intrinsic stem-loop terminator."
+
+[[features]]
+id = "B0010_terminator"
+label = "rrnB T1 terminator (B0010)"
+type = "terminator"
+category = "terminator"
+seq = "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTC"
+color = "#EF4444"
+is_coding = false
+description = "E. coli rrnB T1 transcriptional terminator."
+
+[[features]]
+id = "B0012_terminator"
+label = "T7 TE terminator (B0012)"
+type = "terminator"
+category = "terminator"
+seq = "TCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA"
+color = "#EF4444"
+is_coding = false
+description = "Early T7 transcriptional terminator stem-loop."
+
+[[features]]
+id = "B0015_double_terminator"
+label = "BBa_B0015 double terminator"
+type = "terminator"
+category = "terminator"
+seq = "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA"
+color = "#DC2626"
+is_coding = false
+description = "Bidirectional rrnB T1 + T7 TE tandem transcriptional terminator."
+
+[[features]]
+id = "SV40_polyA_core"
+label = "SV40 poly(A) signal"
+type = "polyA_signal"
+category = "terminator"
+seq = "AACTTGTTTATTGCAGCTTATAATGGTTACAAATAAAGCAATAGCATCACAAATTTCACAAATAAAGCATTTTTTTCACTGCATTCTAGTTGTGGTTTGTCCAAACTCATCAATGTATCTTATCATGTCTG"
+color = "#F87171"
+is_coding = false
+description = "Simian virus 40 late polyadenylation signal."
+
+[[features]]
+id = "BGH_polyA_core"
+label = "BGH poly(A) signal"
+type = "polyA_signal"
+category = "terminator"
+seq = "CTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGAGTAGGTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGG"
+color = "#F87171"
+is_coding = false
+description = "Bovine growth hormone polyadenylation signal."
+
+# ---------------------------------------------------------------------------
+# Origins of Replication
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "ColE1_RNAI_ori"
+label = "ColE1 / pMB1 origin (RNA I)"
+type = "rep_origin"
+category = "origin"
+seq = "ACAGTATTTGGTATCTGCGCTCTGCTGAAGCCAGTTACCTTCGGAAAAAGAGTTGGTAGCTCTTGATCCGGCAAACAAACCACCGCTGGTAGCGGTGGTTTTTTTGTT"
+color = "#38BDF8"
+is_coding = false
+description = "High-copy ColE1/pMB1 replication origin RNA I/II primer control region."
+
+[[features]]
+id = "SV40_ori_core"
+label = "SV40 origin (core)"
+type = "rep_origin"
+category = "origin"
+seq = "GAGGCCGAGGCCGCCTCGGCCTCTGAGCTATTCCAGAAGTAGTGAGGAGGCTTTTTTGGAGGCCTAGGCTTTTGCAAA"
+color = "#0EA5E9"
+is_coding = false
+description = "SV40 large T-antigen binding core replication origin."
+
+# ---------------------------------------------------------------------------
+# Antibiotic Resistance Markers
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "AmpR"
+label = "AmpR (TEM-1)"
+type = "CDS"
+category = "resistance"
+seq = "ATGAGCATCCAGCATTTCCGCGTGGCGCTGATTCCGTTCTTCGCGGCGTTCTGCCTGCCGGTGTTCGCGCACCCGGAAACCCTGGTGAAAGTGAAAGACGCGGAAGACCAGCTGGGCGCGCGCGTGGGCTACATCGAACTGGACCTGAACAGCGGCAAAATCCTGGAAAGCTTCCGCCCGGAAGAACGTTTCCCGATGATGAGCACCTTCAAAGTGCTGCTGTGCGGCGCGGTGCTGAGCCGCGTGGACGCGGGCCAGGAACAGCTGGGCCGCCGCATCCATTACAGCCAGAACGACCTGGTGGAGTACAGCCCGGTGACCGAAAAACACCTGACCGACGGCATGACCGTGCGCGAGCTGTGCAGCGCGGCGATTACCATGAGCGACAACACCGCGGCGAACCTGCTGCTGACCACCATCGGCGGCCCGAAAGAACTGACCGCGTTCCTGCACAACATGGGCGACCACGTGACCCGCCTGGACCGCTGGGAACCGGAACTGAACGAAGCGATCCCGAACGACGAACGCGACACCACCATGCCGGTGGCGATGGCGACCACCCTGCGCAAACTGCTGACCGGCGAACTGCTGACCCTGGCGAGCCGCCAGCAGCTGATCGACTGGATGGAAGCGGACAAAGTGGCGGGCCCGCTGCTGCGCAGCGCGCTGCCGGCGGGCTGGTTCATCGCGGACAAAAGCGGCGCGGGCGAACGCGGCAGCCGCGGCATTATCGCGGCGCTGGGTCCGGACGGCAAACCGAGCCGCATCGTGGTGATCTATACCACCGGCAGCCAGGCGACCATGGACGAACGCAACCGCCAGATTGCGGAAATCGGCGCGAGCCTGATCAAACACTGG"
+protein_seq = "MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW"
+color = "#FACC15"
+is_coding = true
+description = "TEM-1 beta-lactamase conferring ampicillin/carbenicillin resistance."
+
+[[features]]
+id = "KanR"
+label = "KanR (APH(3')-Ia)"
+type = "CDS"
+category = "resistance"
+seq = "ATGAGCCATATTCAGCGCGAAACCAGCTGCAGCCGTCCGCGCCTGAACAGCAACATGGACGCGGACCTGTACGGCTACAAATGGGCGCGCGACAACGTGGGCCAGAGCGGCGCGACCATCTATCGCCTGTACGGCAAACCGGACGCGCCGGAACTGTTCCTGAAACACGGCAAGGGCAGCGTGGCGAACGACGTGACCGACGAAATGGTTCGCCTGAACTGGCTGACCGAATTCATGCCGCTGCCGACCATCAAACACTTTATCCGCACCCCGGACGACGCGTGGCTGCTGACCACCGCGATTCCGGGCAAAACCGCGTTTCAGGTGCTGGAAGAATACCCGGACAGCGGCGAAAACATCGTGGACGCGCTGGCGGTGTTCCTGCGCCGCCTGCACAGCATTCCGGTGTGCAACTGCCCGTTCAACAGCGACCGCGTGTTCCGCCTGGCGCAGGCGCAGAGCCGCATGAACAACGGCCTGGTGGACGCGAGCGACTTCGACGACGAACGCAACGGCTGGCCGGTGGAGCAGGTGTGGAAAGAAATGCACAAACTGCTGCCGTTCAGCCCGGACAGCGTGGTGACCCACGGCGATTTTAGCCTGGACAACCTGATTTTCGATGAAGGTAAACTGATCGGCTGCATCGACGTGGGCCGCGTGGGTATCGCGGACCGCTATCAGGATCTGGCGATTCTGTGGAACTGCCTGGGCGAATTCAGCCCGAGCCTGCAGAAACGCCTGTTTCAGAAATATGGCATCGACAACCCGGATATGAACAAACTGCAGTTCCACCTGATGCTGGATGAATTTTTC"
+protein_seq = "MSHIQRETSCSRPRLNSNMDADLYGYKWARDNVGQSGATIYRLYGKPDAPELFLKHGKGSVANDVTDEMVRLNWLTEFMPLPTIKHFIRTPDDAWLLTTAIPGKTAFQVLEEYPDSGENIVDALAVFLRRLHSIPVCNCPFNSDRVFRLAQAQSRMNNGLVDASDFDDERNGWPVEQVWKEMHKLLPFSPDSVVTHGDFSLDNLIFDEGKLIGCIDVGRVGIADRYQDLAILWNCLGEFSPSLQKRLFQKYGIDNPDMNKLQFHLMLDEFF"
+color = "#EAB308"
+is_coding = true
+description = "Aminoglycoside 3'-phosphotransferase conferring kanamycin resistance."
+
+[[features]]
+id = "CmR"
+label = "CmR (CAT)"
+type = "CDS"
+category = "resistance"
+seq = "ATGGAGAAAAAAATCACCGGCTACACCACCGTGGACATTAGCCAGTGGCACCGTAAAGAACATTTCGAAGCGTTTCAGAGCGTGGCGCAGTGCACCTACAACCAGACCGTGCAGCTGGACATTACCGCGTTCCTGAAAACCGTGAAAAAAAACAAACACAAATTCTACCCGGCGTTTATTCACATTCTGGCGCGTCTGATGAACGCGCATCCGGAATTTCGCATGGCGATGAAAGACGGCGAGCTTGTAATCTGGGACAGCGTTCACCCGTGCTACACCGTGTTCCACGAACAGACCGAAACCTTTAGCAGCCTGTGGAGCGAATACCACGACGATTTCCGCCAGTTCCTGCACATTTACAGCCAGGACGTGGCGTGCTACGGTGAAAACCTGGCGTATTTTCCGAAAGGCTTCATCGAAAACATGTTCTTCGTGAGCGCGAACCCGTGGGTTAGCTTTACCAGCTTCGACCTGAACGTGGCGAACATGGACAACTTCTTCGCGCCGGTGTTTACCATGGGCAAATACTACACCCAGGGCGACAAAGTGCTGATGCCGCTGGCGATTCAGGTGCACCACGCGGTGTGCGACGGCTTCCACGTGGGCCGCATGCTGAACGAACTGCAGCAGTATTGCGACGAATGGCAGGGCGGTGCG"
+protein_seq = "MEKKITGYTTVDISQWHRKEHFEAFQSVAQCTYNQTVQLDITAFLKTVKKNKHKFYPAFIHILARLMNAHPEFRMAMKDGELVIWDSVHPCYTVFHEQTETFSSLWSEYHDDFRQFLHIYSQDVACYGENLAYFPKGFIENMFFVSANPWVSFTSFDLNVANMDNFFAPVFTMGKYYTQGDKVLMPLAIQVHHAVCDGFHVGRMLNELQQYCDEWQGGA"
+color = "#EAB308"
+is_coding = true
+description = "Chloramphenicol acetyltransferase conferring chloramphenicol resistance."
+
+# ---------------------------------------------------------------------------
+# Fluorescent Reporters & Affinity / Localization Tags
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "eGFP"
+label = "EGFP"
+type = "CDS"
+category = "fluorescent_tag"
+seq = "ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCCTGACCTACGGCGTGCAGTGCTTCAGCCGCTACCCCGACCACATGAAGCAGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCAACTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTACAACAGCCACAACGTCTATATCATGGCCGACAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCCGCCACAACATCGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCACCCAGTCCGCCCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCGTGACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAG"
+protein_seq = "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITLGMDELYK"
+color = "#22C55E"
+is_coding = true
+description = "Enhanced green fluorescent protein (F64L/S65T)."
+
+[[features]]
+id = "sfGFP"
+label = "sfGFP"
+type = "CDS"
+category = "fluorescent_tag"
+seq = "ATGAGCAAAGGCGAAGAACTGTTTACCGGCGTTGTTCCGATTCTGGTGGAACTGGATGGCGACGTGAACGGCCACAAATTCAGCGTGCGCGGCGAAGGTGAAGGCGATGCGACCAACGGCAAACTGACCCTGAAATTCATTTGCACCACCGGCAAACTGCCGGTGCCGTGGCCGACCCTGGTGACCACCCTGACCTACGGCGTGCAGTGCTTCAGCCGCTACCCGGACCATATGAAACGCCACGACTTCTTTAAAAGCGCGATGCCGGAAGGTTATGTGCAGGAACGCACCATTAGCTTCAAAGATGACGGCACCTATAAAACCCGCGCGGAGGTGAAATTCGAAGGCGACACCCTGGTGAACCGCATTGAACTGAAAGGCATCGACTTTAAAGAAGATGGCAACATCCTGGGCCACAAACTGGAATACAACTTCAACAGCCACAACGTGTATATCACCGCGGACAAACAGAAAAACGGCATCAAAGCGAACTTCAAAATTCGTCACAATGTGGAAGATGGTAGCGTGCAGCTGGCGGATCACTATCAGCAGAACACCCCGATTGGCGATGGCCCGGTGCTGCTGCCGGATAACCACTATCTGAGCACCCAGAGCGTTCTGAGCAAAGATCCGAACGAAAAACGCGATCACATGGTTCTGCTGGAATTTGTGACCGCGGCGGGCATTACCCACGGTATGGATGAACTGTATAAA"
+protein_seq = "MSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGTYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNFNSHNVYITADKQKNGIKANFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYK"
+color = "#10B981"
+is_coding = true
+description = "Superfolder green fluorescent protein."
+
+[[features]]
+id = "mCherry"
+label = "mCherry"
+type = "CDS"
+category = "fluorescent_tag"
+seq = "ATGGTGAGCAAGGGCGAAGAGGACAACATGGCGATTATTAAAGAATTCATGCGCTTCAAAGTTCACATGGAAGGCAGCGTGAACGGTCACGAGTTTGAAGTGGAAGGCGAAGGCGAAGGCCGCCCGTACGAAGGTACCCAGACCGCGAAACTGAAAGTGACCAAAGGCGGTCCGCTGCCGTTTGCGTGGGACATCCTGAGCCCGCAGTTTATGTACGGCAGCAAAGCTTATGTGAAACACCCGGCGGATATTCCGGATTACCTGAAACTGAGCTTCCCGGAAGGGTTCAAATGGGAGCGCGTGATGAATTTCGAGGACGGTGGTGTGGTGACCGTGACCCAGGACAGCAGCCTGCAGGATGGCGAATTCATCTATAAAGTGAAACTGCGCGGCACCAACTTCCCGAGCGATGGCCCGGTGATGCAGAAAAAAACCATGGGCTGGGAAGCGAGCAGCGAACGTATGTATCCGGAAGACGGCGCGCTGAAAGGCGAAATTAAACAACGTCTGAAACTGAAAGACGGCGGCCACTACGATGCGGAAGTGAAAACCACCTACAAAGCGAAAAAACCGGTGCAGCTGCCGGGTGCGTACAACGTGAACATCAAACTGGACATCACCAGCCATAACGAGGACTATACCATTGTGGAACAATATGAGCGTGCGGAGGGCCGCCACAGCACCGGCGGTATGGACGAGCTGTACAAA"
+protein_seq = "MVSKGEEDNMAIIKEFMRFKVHMEGSVNGHEFEVEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFMYGSKAYVKHPADIPDYLKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQKKTMGWEASSERMYPEDGALKGEIKQRLKLKDGGHYDAEVKTTYKAKKPVQLPGAYNVNIKLDITSHNEDYTIVEQYERAEGRHSTGGMDELYK"
+color = "#EC4899"
+is_coding = true
+description = "Monomeric red fluorescent protein mCherry."
+
+[[features]]
+id = "His6_tag"
+label = "6xHis tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "CATCACCATCACCATCAC"
+protein_seq = "HHHHHH"
+color = "#38BDF8"
+is_coding = true
+description = "Hexahistidine immobilized metal affinity chromatography tag."
+
+[[features]]
+id = "His8_tag"
+label = "8xHis tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "CATCACCATCACCATCACCATCAC"
+protein_seq = "HHHHHHHH"
+color = "#38BDF8"
+is_coding = true
+description = "Octahistidine metal affinity purification tag."
+
+[[features]]
+id = "FLAG_tag"
+label = "FLAG tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "GACTACAAGGACGACGATGACAAG"
+protein_seq = "DYKDDDDK"
+color = "#06B6D4"
+is_coding = true
+description = "DYKDDDDK epitope affinity tag."
+
+[[features]]
+id = "3xFLAG_tag"
+label = "3xFLAG tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "GACTACAAAGACCATGACGGTGATTATAAAGATCATGACATCGATTACAAGGATGACGATGACAAG"
+protein_seq = "DYKDHDGDYKDHDIDYKDDDDK"
+color = "#06B6D4"
+is_coding = true
+description = "Tandem 3xFLAG high-affinity epitope tag."
+
+[[features]]
+id = "HA_tag"
+label = "HA tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "TACCCATACGATGTTCCAGATTACGCT"
+protein_seq = "YPYDVPDYA"
+color = "#0EA5E9"
+is_coding = true
+description = "Influenza hemagglutinin epitope tag."
+
+[[features]]
+id = "Myc_tag"
+label = "Myc tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "GAACAAAAACTCATCTCAGAAGAGGATCTG"
+protein_seq = "EQKLISEEDL"
+color = "#0EA5E9"
+is_coding = true
+description = "Human c-Myc 9E10 epitope tag."
+
+[[features]]
+id = "V5_tag"
+label = "V5 tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "GGTAAGCCTATCCCTAACCCTCTCCTCGGTCTCGATTCTACG"
+protein_seq = "GKPIPNPLLGLDST"
+color = "#0EA5E9"
+is_coding = true
+description = "Simian virus 5 Pk epitope tag."
+
+[[features]]
+id = "StrepTagII"
+label = "Strep-tag II"
+type = "CDS"
+category = "affinity_tag"
+seq = "TGGAGCCACCCGCAGTTCGAAAAA"
+protein_seq = "WSHPQFEK"
+color = "#0284C7"
+is_coding = true
+description = "Streptavidin/Strep-Tactin binding affinity octapeptide."
+
+[[features]]
+id = "TwinStrep_tag"
+label = "Twin-Strep-tag"
+type = "CDS"
+category = "affinity_tag"
+seq = "TGGAGCCACCCGCAGTTCGAAAAAGGTGGAGGTTCTGGTGGAGGTTCTGGTGGATCCGCTTGGAGCCACCCGCAGTTCGAAAAA"
+protein_seq = "WSHPQFEKGGGSGGGSGGSAWSHPQFEK"
+color = "#0284C7"
+is_coding = true
+description = "Tandem Strep-tag II with GS linker for high-affinity capture."
+
+[[features]]
+id = "AviTag"
+label = "AviTag"
+type = "CDS"
+category = "affinity_tag"
+seq = "GGCCTGAACGACATCTTCGAGGCCCAGAAGATCGAGTGGCACGAG"
+protein_seq = "GLNDIFEAQKIEWHE"
+color = "#0284C7"
+is_coding = true
+description = "BirA enzymatic site-specific biotinylation acceptor peptide."
+
+[[features]]
+id = "SpyTag"
+label = "SpyTag"
+type = "CDS"
+category = "affinity_tag"
+seq = "GCCCACATCGTGATGGTGGACGCCTACAAGCCGACGAAG"
+protein_seq = "AHIVMVDAYKPTK"
+color = "#0284C7"
+is_coding = true
+description = "Covalent SpyCatcher isopeptide-bond partner peptide."
+
+[[features]]
+id = "SV40_NLS"
+label = "SV40 NLS"
+type = "CDS"
+category = "localization"
+seq = "CCCAAGAAGAAGCGGAAGGTG"
+protein_seq = "PKKKRKV"
+color = "#6366F1"
+is_coding = true
+description = "SV40 large T-antigen monopartite nuclear localization signal."
+
+[[features]]
+id = "GS_linker_3xGGGGS"
+label = "3x(GGGGS) linker"
+type = "misc_feature"
+category = "linker"
+seq = "GGTGGAGGCGGTTCAGGCGGAGGTGGCTCTGGCGGTGGCGGATCG"
+protein_seq = "GGGGSGGGGSGGGGS"
+color = "#94A3B8"
+is_coding = true
+description = "Flexible 15-aa glycine-serine fusion linker."
+
+# ---------------------------------------------------------------------------
+# Protease Cleavage Motifs
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "TEV_site"
+label = "TEV cleavage site"
+type = "misc_feature"
+category = "protease_site"
+seq = "GAGAACCTGTACTTCCAGGGC"
+protein_seq = "ENLYFQG"
+color = "#14B8A6"
+is_coding = true
+description = "Tobacco etch virus protease recognition motif (ENLYFQ|G)."
+
+[[features]]
+id = "HRV3C_site"
+label = "HRV 3C cleavage site"
+type = "misc_feature"
+category = "protease_site"
+seq = "CTGGAAGTGCTGTTCCAGGGCCCC"
+protein_seq = "LEVLFQGP"
+color = "#14B8A6"
+is_coding = true
+description = "Human rhinovirus 3C / PreScission protease cleavage site (LEVLFQ|GP)."
+
+[[features]]
+id = "Thrombin_site"
+label = "Thrombin cleavage site"
+type = "misc_feature"
+category = "protease_site"
+seq = "CTGGTGCCGCGCGGCAGC"
+protein_seq = "LVPRGS"
+color = "#14B8A6"
+is_coding = true
+description = "Thrombin serine protease recognition motif (LVPR|GS)."
+
+[[features]]
+id = "FactorXa_site"
+label = "Factor Xa cleavage site"
+type = "misc_feature"
+category = "protease_site"
+seq = "ATCGAAGGCCGT"
+protein_seq = "IEGR"
+color = "#14B8A6"
+is_coding = true
+description = "Coagulation Factor Xa cleavage motif (IEGR|)."
+
+[[features]]
+id = "Enterokinase_site"
+label = "Enterokinase cleavage site"
+type = "misc_feature"
+category = "protease_site"
+seq = "GACGACGACGACAAG"
+protein_seq = "DDDDK"
+color = "#14B8A6"
+is_coding = true
+description = "Enteropeptidase cleavage motif (DDDDK|)."
+
+# ---------------------------------------------------------------------------
+# Standard Sequencing Primer Binding Sites
+# ---------------------------------------------------------------------------
+
+[[features]]
+id = "M13_fwd_primer"
+label = "M13 Forward (-20)"
+type = "primer_bind"
+category = "primer_bind"
+seq = "GTAAAACGACGGCCAGT"
+color = "#A855F7"
+is_coding = false
+description = "Universal M13(-20) forward sequencing primer site."
+
+[[features]]
+id = "M13_rev_primer"
+label = "M13 Reverse"
+type = "primer_bind"
+category = "primer_bind"
+seq = "CAGGAAACAGCTATGAC"
+color = "#A855F7"
+is_coding = false
+description = "Universal M13 reverse sequencing primer site."
+
+[[features]]
+id = "T7_term_primer"
+label = "T7 terminator primer"
+type = "primer_bind"
+category = "primer_bind"
+seq = "GCTAGTTATTGCTCAGCGG"
+color = "#A855F7"
+is_coding = false
+description = "Standard pET T7 terminator reverse sequencing primer binding site."
+
+[[features]]
+id = "CMV_fwd_primer"
+label = "CMV forward primer"
+type = "primer_bind"
+category = "primer_bind"
+seq = "CGCAAATGGGCGGTAGGCGTG"
+color = "#A855F7"
+is_coding = false
+description = "Standard CMV-IE forward sequencing primer binding site."

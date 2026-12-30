@@ -1,0 +1,132 @@
+# Wizard manifest for NuklAIn High-Throughput Combinatorial Campaign & Plate Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "high_throughput_campaign"
+title = "High-Throughput Campaign & Plate Wizard"
+category = "campaign"
+summary = "Expand combinatorial vectors x inserts x edits onto 96- or 384-well plates, run batched assembly/QC, generate an interactive plate heatmap, and export cherry-pick / primer order CSV files."
+version = "0.1.0"
+icon = "grid"
+driver = "builtin"
+handler = "high_throughput_campaign"
+tags = ["campaign", "96-well", "384-well", "plate", "heatmap", "csv", "echo"]
+
+[[steps]]
+id = "library"
+title = "Define Combinatorial Library"
+description = "Specify backbone vectors, donor inserts, and optional tag/variant edits."
+field_ids = ["vectors", "inserts", "edits"]
+
+[[steps]]
+id = "configure"
+title = "Configure Plate & Assembly"
+description = "Choose assembly strategy, 96- or 384-well format, and campaign export label."
+field_ids = ["assembly_method", "plate_format", "campaign_name"]
+
+[[fields]]
+id = "vectors"
+label = "Backbone Vectors"
+type = "sequence_list"
+required = true
+step_id = "library"
+
+[[fields]]
+id = "inserts"
+label = "Donor Inserts"
+type = "sequence_list"
+required = true
+step_id = "library"
+
+[[fields]]
+id = "edits"
+label = "Edits / Tags (optional; e.g. WT, His6, FLAG)"
+type = "text"
+required = false
+default = "WT"
+step_id = "library"
+
+[[fields]]
+id = "assembly_method"
+label = "Combinatorial Assembly Method"
+type = "select"
+default = "gibson"
+options = ["gibson", "golden_gate"]
+step_id = "configure"
+
+[[fields]]
+id = "plate_format"
+label = "Plate Format"
+type = "select"
+default = "96"
+options = ["96", "384"]
+step_id = "configure"
+
+[[fields]]
+id = "campaign_name"
+label = "Campaign Name"
+type = "text"
+default = "htp_campaign"
+step_id = "configure"
+
+[[outputs]]
+id = "plate_heatmap"
+title = "96 / 384 Plate QC Heatmap"
+kind = "plate_heatmap"
+
+[[outputs]]
+id = "campaign_plate"
+title = "Combinatorial Plate Table"
+kind = "table"
+
+[[outputs]]
+id = "plate_order_csv"
+title = "Cherry-Pick / Primer Order CSV"
+kind = "csv"
+
+[[outputs]]
+id = "qc_report"
+title = "HTML Campaign QC Summary Report"
+kind = "report"
+
+[[outputs]]
+id = "constructs_archive"
+title = "Assembled Constructs Archive (.nkl.json)"
+kind = "json"
+
+[settings_schema.plate_format]
+type = "string"
+options = ["96", "384"]
+
+[settings_schema.assembly_method]
+type = "string"
+options = ["gibson", "golden_gate"]
+
+[settings_schema.min_overlap_bp]
+type = "integer"
+min = 12
+max = 80
+unit = "bp"
+
+[settings_schema.golden_gate_enzyme]
+type = "string"
+options = ["BsaI", "BsmBI", "BbsI", "Esp3I"]
+
+[settings_schema.min_gc_pct]
+type = "number"
+min = 10.0
+max = 60.0
+unit = "%"
+
+[settings_schema.max_gc_pct]
+type = "number"
+min = 40.0
+max = 90.0
+unit = "%"
+
+[settings_schema.max_wells_per_plate]
+type = "integer"
+min = 1
+max = 384
+
+[settings_schema.include_cherrypick_csv]
+type = "boolean"

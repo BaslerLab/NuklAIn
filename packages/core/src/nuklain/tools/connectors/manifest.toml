@@ -1,0 +1,49 @@
+schema = "nkltool/1.0"
+id = "connectors"
+name = "Biological Database & BLAST Connectors"
+version = "0.1.0"
+cli_name = "fetch"
+category = "connectors"
+ui_view = "json"
+summary = "Fetch sequences, annotations, and 3D structure references from NCBI, UniProt, RCSB PDB, and AlphaFold DB, or query NCBI BLAST with SHA-256 disk caching and offline fixture replay."
+tags = ["ncbi", "uniprot", "pdb", "alphafold", "blast", "fetch", "structures"]
+
+[[scientific_sources]]
+authors = "Sayers EW, Bolton EE, Brister JR, Canese K, Chan J, Comeau DC, Farrell CM, Feldgarden M, Fine AM, Funk K, Hatcher E, Kannan S, Kelly C, Kim S, Klimke W, Landrum MJ, Lathrop S, Lu Z, Madden TL, Malheiro A, Marchler-Bauer A, Murphy TD, Phan L, Pujar S, Rangwala SH, Schneider VA, Tse T, Wang J, Ye J, Trawick BW, Pruitt KD, Sherry ST"
+year = 2023
+title = "Database resources of the National Center for Biotechnology Information in 2023"
+journal = "Nucleic Acids Research"
+doi = "10.1093/nar/gkac1032"
+note = "Entrez Programming Utilities (E-utilities) API conventions and GenBank/GenPept exchange formats."
+
+[[scientific_sources]]
+authors = "The UniProt Consortium"
+year = 2023
+title = "UniProt: the Universal Protein Knowledgebase in 2023"
+journal = "Nucleic Acids Research"
+doi = "10.1093/nar/gkac1052"
+note = "UniProtKB REST API entry JSON/FASTA schema and PDB cross-reference extraction."
+
+[[scientific_sources]]
+authors = "Berman HM, Westbrook J, Feng Z, Gilliland G, Bhat TN, Weissig H, Shindyalov IN, Bourne PE"
+year = 2000
+title = "The Protein Data Bank"
+journal = "Nucleic Acids Research"
+doi = "10.1093/nar/28.1.235"
+note = "RCSB PDB REST API and mmCIF polymer sequence / chain metadata schema."
+
+[[scientific_sources]]
+authors = "Varadi M, Bertoni D, Magana P, Paramval U, Pidruchna I, Radhakrishnan M, Tsenkov M, Nair S, Mirdita M, Yeo J, Kovalevskiy O, Tunyasuvunakool K, Laydon A, Zidek A, Tomlinson H, Hariharan D, Abrahamson J, Green T, Jumper J, Birney E, Steinegger M, Hassabis D, Velankar S"
+year = 2024
+title = "AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences"
+journal = "Nucleic Acids Research"
+doi = "10.1093/nar/gkad1011"
+note = "EMBL-EBI AlphaFold DB prediction REST endpoint and per-residue pLDDT confidence model metadata."
+
+[[scientific_sources]]
+authors = "Camacho C, Coulouris G, Avagyan V, Ma N, Papadopoulos J, Bealer K, Madden TL"
+year = 2009
+title = "BLAST+: architecture and applications"
+journal = "BMC Bioinformatics"
+doi = "10.1186/1471-2105-10-421"
+note = "QBlast REST protocol and BLAST+ JSON2/XML/tabular alignment hit representation."

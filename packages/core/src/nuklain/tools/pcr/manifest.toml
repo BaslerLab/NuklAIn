@@ -1,0 +1,23 @@
+id = "pcr"
+cli_name = "pcr"
+version = "0.1.0"
+category = "cloning"
+summary = "3'-anchored in-silico PCR amplification across linear and circular origin-wrapping templates with feature inheritance, off-target scanning, and History DAG provenance."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "sequence_edit"
+
+[[scientific_sources]]
+title = "Saiki R.K., Gelfand D.H., Stoffel S., Scharf S.J., Higuchi R., Horn G.T., Mullis K.B., Erlich H.A. — Primer-directed enzymatic amplification of DNA with a thermostable DNA polymerase (Science 239:487-491)"
+doi = "10.1126/science.2448875"
+year = 1988
+
+[[scientific_sources]]
+title = "SantaLucia J. Jr. — A unified view of polymer, dumbbell, and oligonucleotide DNA nearest-neighbor thermodynamics (PNAS 95:1460-1465)"
+doi = "10.1073/pnas.95.4.1460"
+year = 1998
+
+[[scientific_sources]]
+title = "Owczarzy R., Moreira B.G., You Y., Behlke M.A., Walder J.A. — Predicting stability of DNA duplexes in solutions containing magnesium and monovalent cations (Biochemistry 47:5336-5353)"
+doi = "10.1021/bi702363u"
+year = 2008

@@ -1,0 +1,95 @@
+# Publication-grade clean light figure preset for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+name = "publication_light"
+description = "Clean journal-ready vector map style with crisp monochrome accents and colorblind-safe feature palette."
+default_view_mode = "circular"
+
+[canvas]
+width = 1040.0
+height = 820.0
+padding = 36.0
+dpi = 300
+background = "#FFFFFF"
+surface = "#F8FAFC"
+border = "#CBD5E1"
+text_primary = "#0F172A"
+text_secondary = "#475569"
+axis_stroke = "#334155"
+leader_stroke = "#64748B"
+leader_width = 1.0
+tick_stroke = "#64748B"
+
+[typography]
+font_family = "DejaVu Sans, Liberation Sans, Arial, sans-serif"
+mono_font_family = "DejaVu Sans Mono, Liberation Mono, monospace"
+title_size = 18.0
+subtitle_size = 11.5
+label_size = 10.0
+tick_size = 8.5
+sequence_size = 11.0
+gel_label_size = 10.0
+
+[circular]
+backbone_radius = 185.0
+feature_ring_radius = 185.0
+feature_track_width = 15.0
+feature_track_gap = 5.0
+primer_ring_offset = 20.0
+tick_length = 6.0
+callout_offset = 54.0
+hemisphere_margin = 24.0
+max_ring_lanes = 4
+
+[linear]
+track_height = 16.0
+track_gap = 7.0
+ruler_height = 28.0
+lane_height = 18.0
+primer_height = 12.0
+enzyme_row_height = 18.0
+max_feature_lanes = 8
+
+[sequence]
+bases_per_row = 80
+row_height = 54.0
+char_width = 8.0
+annotation_track_height = 12.0
+max_rows = 40
+
+[gel]
+gel_background = "#0F172A"
+well_color = "#1E293B"
+band_color = "#E2E8F0"
+ladder_band_color = "#38BDF8"
+lane_width = 56.0
+lane_gap = 24.0
+top_margin = 76.0
+bottom_margin = 44.0
+gel_percent = 1.0
+min_bp = 100
+max_bp = 15000
+
+[solver]
+label_padding_x = 4.0
+label_padding_y = 2.5
+min_slot_gap = 4.0
+callout_column_gap = 18.0
+max_iterations = 400
+allow_canvas_expansion = true
+char_width_factor = 0.62
+
+[palette]
+CDS = "#2563EB"
+promoter = "#059669"
+terminator = "#DC2626"
+rep_origin = "#D97706"
+primer_bind = "#7C3AED"
+misc_feature = "#64748B"
+rbs = "#0D9488"
+gene = "#1D4ED8"
+regulatory = "#10B981"
+protein_bind = "#9333EA"
+primer = "#7C3AED"
+enzyme = "#B91C1C"
+default = "#475569"

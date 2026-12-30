@@ -1,0 +1,95 @@
+# High-density compact QC figure preset for NuklAIn automated pipelines.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+name = "compact_qc"
+description = "Compact high-density automated batch QC preset tuned for dense multi-feature plasmids."
+default_view_mode = "circular"
+
+[canvas]
+width = 800.0
+height = 640.0
+padding = 22.0
+dpi = 150
+background = "#FFFFFF"
+surface = "#F1F5F9"
+border = "#CBD5E1"
+text_primary = "#0F172A"
+text_secondary = "#475569"
+axis_stroke = "#334155"
+leader_stroke = "#64748B"
+leader_width = 0.9
+tick_stroke = "#94A3B8"
+
+[typography]
+font_family = "DejaVu Sans, Liberation Sans, Arial, sans-serif"
+mono_font_family = "DejaVu Sans Mono, Liberation Mono, monospace"
+title_size = 14.5
+subtitle_size = 9.5
+label_size = 8.5
+tick_size = 7.5
+sequence_size = 9.5
+gel_label_size = 8.5
+
+[circular]
+backbone_radius = 135.0
+feature_ring_radius = 135.0
+feature_track_width = 12.0
+feature_track_gap = 4.0
+primer_ring_offset = 16.0
+tick_length = 5.0
+callout_offset = 38.0
+hemisphere_margin = 16.0
+max_ring_lanes = 4
+
+[linear]
+track_height = 13.0
+track_gap = 5.0
+ruler_height = 24.0
+lane_height = 15.0
+primer_height = 10.0
+enzyme_row_height = 15.0
+max_feature_lanes = 10
+
+[sequence]
+bases_per_row = 100
+row_height = 46.0
+char_width = 7.0
+annotation_track_height = 10.0
+max_rows = 40
+
+[gel]
+gel_background = "#0F172A"
+well_color = "#1E293B"
+band_color = "#E2E8F0"
+ladder_band_color = "#22D3EE"
+lane_width = 46.0
+lane_gap = 18.0
+top_margin = 64.0
+bottom_margin = 36.0
+gel_percent = 1.2
+min_bp = 100
+max_bp = 12000
+
+[solver]
+label_padding_x = 3.5
+label_padding_y = 2.0
+min_slot_gap = 3.0
+callout_column_gap = 14.0
+max_iterations = 500
+allow_canvas_expansion = true
+char_width_factor = 0.62
+
+[palette]
+CDS = "#0284C7"
+promoter = "#16A34A"
+terminator = "#E11D48"
+rep_origin = "#EA580C"
+primer_bind = "#7C3AED"
+misc_feature = "#64748B"
+rbs = "#0D9488"
+gene = "#2563EB"
+regulatory = "#059669"
+protein_bind = "#C026D3"
+primer = "#6D28D9"
+enzyme = "#BE123C"
+default = "#475569"

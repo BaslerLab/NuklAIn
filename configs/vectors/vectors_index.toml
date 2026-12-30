@@ -1,0 +1,685 @@
+# Curated Permissive Standard Molecular Cloning Vector Library Index for NuklAIn
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+schema = "nklvectors/1.0"
+vector_count = 40
+
+[[vectors]]
+id = "pUC19"
+name = "pUC19"
+aliases = ["pUC-19"]
+file = "pUC19.nkl"
+length_bp = 2769
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["pMB1", "ColE1"]
+promoters = ["lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["EcoRI", "SacI", "KpnI", "SmaI", "BamHI", "XbaI", "SalI", "PstI", "SphI", "HindIII"]
+description = "High-copy E. coli cloning vector with pMB1 ori, AmpR (bla), and lacZalpha blue/white MCS."
+
+[[vectors]]
+id = "pUC18"
+name = "pUC18"
+aliases = ["pUC-18"]
+file = "pUC18.nkl"
+length_bp = 2712
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["pMB1", "ColE1"]
+promoters = ["lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["HindIII", "SphI", "PstI", "SalI", "XbaI", "BamHI", "SmaI", "KpnI", "SacI", "EcoRI"]
+description = "High-copy E. coli cloning vector identical to pUC19 with reversed MCS orientation."
+
+[[vectors]]
+id = "pBR322"
+name = "pBR322"
+aliases = ["pBR-322"]
+file = "pBR322.nkl"
+length_bp = 3713
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "medium"
+resistance = ["AmpR", "TetR"]
+ori = ["pMB1", "ColE1"]
+promoters = ["bla_P3", "tet_P"]
+tags = []
+mcs_enzymes = ["EcoRI", "HindIII", "BamHI", "SalI", "PstI"]
+description = "Classic medium-copy E. coli cloning vector carrying AmpR, TetR, pMB1 ori, and rop."
+
+[[vectors]]
+id = "pACYC184"
+name = "pACYC184"
+aliases = ["pACYC-184"]
+file = "pACYC184.nkl"
+length_bp = 3612
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "low"
+resistance = ["CmR", "TetR"]
+ori = ["p15A"]
+promoters = ["cat_P", "tet_P"]
+tags = []
+mcs_enzymes = ["EcoRI", "BamHI", "SalI", "HindIII"]
+description = "Low-copy p15A plasmid (compatible with ColE1 plasmids) carrying CmR and TetR markers."
+
+[[vectors]]
+id = "pACYC177"
+name = "pACYC177"
+aliases = ["pACYC-177"]
+file = "pACYC177.nkl"
+length_bp = 3680
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "low"
+resistance = ["AmpR", "KanR"]
+ori = ["p15A"]
+promoters = ["bla_P", "kan_P"]
+tags = []
+mcs_enzymes = ["HindIII", "BamHI", "XhoI", "SmaI", "PstI"]
+description = "Low-copy p15A plasmid compatible with ColE1 vectors, carrying AmpR and KanR markers."
+
+[[vectors]]
+id = "pBluescriptII_SK"
+name = "pBluescript II SK(+)"
+aliases = ["pBluescript_II_SK", "pBSK", "pBluescriptII_SK(+)"]
+file = "pBluescriptII_SK.nkl"
+length_bp = 2749
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["ColE1", "f1"]
+promoters = ["T7", "T3", "lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["KpnI", "XhoI", "EcoRI", "BamHI", "SpeI", "XbaI", "NotI", "SacI"]
+description = "High-copy phagemid vector with T7/T3 opposing promoters flanking lacZalpha MCS."
+
+[[vectors]]
+id = "pGEM_T_Easy"
+name = "pGEM-T Easy"
+aliases = ["pGEM-T_Easy", "pGEM_T"]
+file = "pGEM_T_Easy.nkl"
+length_bp = 2869
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["ColE1", "f1"]
+promoters = ["T7", "SP6", "lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["EcoRI", "NotI", "SpeI", "NcoI", "SalI", "PstI"]
+description = "TA-cloning vector flanked by dual EcoRI/NotI excision sites and T7/SP6 promoters."
+
+[[vectors]]
+id = "pSC101_ts"
+name = "pSC101-ts"
+aliases = ["pSC101", "pSC101ts"]
+file = "pSC101_ts.nkl"
+length_bp = 3079
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "very_low"
+resistance = ["CmR"]
+ori = ["pSC101ts"]
+promoters = ["cat_P"]
+tags = []
+mcs_enzymes = ["EcoRI", "BamHI", "HindIII", "NotI", "XhoI"]
+description = "Temperature-sensitive very-low-copy pSC101 vector (permissive 30 C, cured at 37-42 C)."
+
+[[vectors]]
+id = "pET28a"
+name = "pET-28a(+)"
+aliases = ["pET28a(+)", "pET-28a"]
+file = "pET28a.nkl"
+length_bp = 4104
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["KanR"]
+ori = ["pBR322", "ColE1", "f1"]
+promoters = ["T7", "lacI"]
+tags = ["His6", "Thrombin", "T7_tag"]
+mcs_enzymes = ["NcoI", "NdeI", "NheI", "BamHI", "EcoRI", "SacI", "SalI", "HindIII", "NotI", "XhoI"]
+description = "IPTG-inducible T7 bacterial expression vector with KanR, lacI, N-His6+Thrombin, and optional C-His6."
+
+[[vectors]]
+id = "pET21b"
+name = "pET-21b(+)"
+aliases = ["pET21b(+)", "pET-21b"]
+file = "pET21b.nkl"
+length_bp = 4090
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["AmpR"]
+ori = ["pBR322", "ColE1", "f1"]
+promoters = ["T7", "lacI"]
+tags = ["His6", "T7_tag"]
+mcs_enzymes = ["NdeI", "NheI", "BamHI", "EcoRI", "SacI", "SalI", "HindIII", "NotI", "XhoI"]
+description = "IPTG-inducible T7 bacterial expression vector with AmpR, lacI, N-T7 tag, and C-His6 tag."
+
+[[vectors]]
+id = "pET15b"
+name = "pET-15b"
+aliases = ["pET15b(+)"]
+file = "pET15b.nkl"
+length_bp = 3323
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["AmpR"]
+ori = ["pBR322", "ColE1"]
+promoters = ["T7", "lacI"]
+tags = ["His6", "Thrombin"]
+mcs_enzymes = ["NcoI", "NdeI", "XhoI", "BamHI"]
+description = "T7 bacterial expression vector encoding an N-terminal His6 tag and thrombin cleavage site."
+
+[[vectors]]
+id = "pET24a"
+name = "pET-24a(+)"
+aliases = ["pET24a(+)"]
+file = "pET24a.nkl"
+length_bp = 3496
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["KanR"]
+ori = ["pBR322", "ColE1", "f1"]
+promoters = ["T7", "lacI"]
+tags = ["His6"]
+mcs_enzymes = ["NdeI", "BamHI", "EcoRI", "HindIII", "NotI", "XhoI"]
+description = "KanR T7 expression vector with N-terminal T7 tag and optional C-terminal His6 tag."
+
+[[vectors]]
+id = "pGEX4T1"
+name = "pGEX-4T-1"
+aliases = ["pGEX4T-1", "pGEX-4T1"]
+file = "pGEX4T1.nkl"
+length_bp = 3722
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["AmpR"]
+ori = ["pBR322", "ColE1"]
+promoters = ["tac", "lacIq"]
+tags = ["GST", "Thrombin"]
+mcs_enzymes = ["BamHI", "EcoRI", "SmaI", "SalI", "XhoI", "NotI"]
+description = "tac-promoter bacterial GST-fusion expression vector with thrombin cleavage site."
+
+[[vectors]]
+id = "pCold_I"
+name = "pCold I"
+aliases = ["pCold-I", "pColdI"]
+file = "pCold_I.nkl"
+length_bp = 3183
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["AmpR"]
+ori = ["ColE1"]
+promoters = ["cspA", "lacI"]
+tags = ["His6", "Factor_Xa"]
+mcs_enzymes = ["NdeI", "SacI", "KpnI", "XhoI", "BamHI", "EcoRI", "HindIII", "XbaI"]
+description = "Cold-shock (15 C) E. coli expression vector driven by cspA promoter with N-His6 and Factor Xa."
+
+[[vectors]]
+id = "pMAL_c5X"
+name = "pMAL-c5X"
+aliases = ["pMALc5X"]
+file = "pMAL_c5X.nkl"
+length_bp = 3547
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["AmpR"]
+ori = ["pMB1", "ColE1"]
+promoters = ["tac", "lacIq"]
+tags = ["MBP", "Factor_Xa"]
+mcs_enzymes = ["NdeI", "EcoRI", "BamHI", "SalI", "HindIII", "NotI"]
+description = "Cytoplasmic maltose-binding protein (MBP) solubility-fusion vector with Factor Xa cleavage site."
+
+[[vectors]]
+id = "pTrc99a"
+name = "pTrc99a"
+aliases = ["pTrc99A"]
+file = "pTrc99a.nkl"
+length_bp = 3087
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["ColE1", "pMB1"]
+promoters = ["trc", "lacIq"]
+tags = []
+mcs_enzymes = ["NcoI", "EcoRI", "SacI", "KpnI", "SmaI", "BamHI", "XbaI", "SalI", "PstI", "HindIII"]
+description = "High-expression trc-promoter IPTG-inducible cloning vector with NcoI ATG start context."
+
+[[vectors]]
+id = "pRSFDuet_1"
+name = "pRSFDuet-1"
+aliases = ["pRSFDuet1"]
+file = "pRSFDuet_1.nkl"
+length_bp = 3017
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "high"
+resistance = ["KanR"]
+ori = ["RSF1030"]
+promoters = ["T7", "lacI"]
+tags = ["His6", "S_tag"]
+mcs_enzymes = ["NcoI", "BamHI", "EcoRI", "HindIII", "NotI", "NdeI", "KpnI", "XhoI"]
+description = "Dual-MCS T7 co-expression vector with RSF1030 origin (compatible with ColE1/p15A/CloDF13) and KanR."
+
+[[vectors]]
+id = "pCDFDuet_1"
+name = "pCDFDuet-1"
+aliases = ["pCDFDuet1"]
+file = "pCDFDuet_1.nkl"
+length_bp = 2951
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "medium"
+resistance = ["SpecR"]
+ori = ["CloDF13"]
+promoters = ["T7", "lacI"]
+tags = ["His6", "S_tag"]
+mcs_enzymes = ["NcoI", "BamHI", "EcoRI", "HindIII", "NotI", "NdeI", "KpnI", "XhoI"]
+description = "Dual-MCS T7 co-expression vector with CloDF13 origin and Spectinomycin/Streptomycin resistance."
+
+[[vectors]]
+id = "pCas9"
+name = "pCas9"
+aliases = []
+file = "pCas9.nkl"
+length_bp = 4749
+topology = "circular"
+host = "E. coli"
+category = "crispr_genome_editing"
+copy_number = "low"
+resistance = ["CmR"]
+ori = ["p15A"]
+promoters = ["native_cas9"]
+tags = ["SpCas9"]
+mcs_enzymes = ["BsaI"]
+description = "Low-copy p15A bacterial CRISPR plasmid expressing SpCas9, tracrRNA, and BsaI crRNA array."
+
+[[vectors]]
+id = "pTargetF"
+name = "pTargetF"
+aliases = ["pTarget"]
+file = "pTargetF.nkl"
+length_bp = 1947
+topology = "circular"
+host = "E. coli"
+category = "crispr_genome_editing"
+copy_number = "high"
+resistance = ["SpecR"]
+ori = ["pMB1", "ColE1"]
+promoters = ["J23119"]
+tags = []
+mcs_enzymes = ["SpeI", "EcoRI", "HindIII"]
+description = "High-copy bacterial sgRNA delivery plasmid with constitutive J23119 promoter and SpecR marker."
+
+[[vectors]]
+id = "pKD46"
+name = "pKD46"
+aliases = []
+file = "pKD46.nkl"
+length_bp = 4540
+topology = "circular"
+host = "E. coli"
+category = "recombineering"
+copy_number = "very_low"
+resistance = ["AmpR"]
+ori = ["pSC101ts"]
+promoters = ["ParaB"]
+tags = ["Lambda_Red"]
+mcs_enzymes = []
+description = "Arabinose-inducible Lambda Red (gam, bet, exo) recombineering helper plasmid with ts pSC101 ori."
+
+[[vectors]]
+id = "pKD4"
+name = "pKD4"
+aliases = []
+file = "pKD4.nkl"
+length_bp = 2626
+topology = "circular"
+host = "E. coli (pir+)"
+category = "recombineering"
+copy_number = "medium"
+resistance = ["AmpR", "KanR"]
+ori = ["R6Kgamma"]
+promoters = ["kan_P"]
+tags = ["FRT"]
+mcs_enzymes = []
+description = "R6Kgamma suicide template vector containing an FRT-flanked KanR cassette for Lambda Red knockouts."
+
+[[vectors]]
+id = "pCP20"
+name = "pCP20"
+aliases = []
+file = "pCP20.nkl"
+length_bp = 3779
+topology = "circular"
+host = "E. coli"
+category = "recombineering"
+copy_number = "very_low"
+resistance = ["AmpR", "CmR"]
+ori = ["pSC101ts"]
+promoters = ["lambda_PR"]
+tags = ["FLP"]
+mcs_enzymes = []
+description = "Temperature-sensitive FLP recombinase expression plasmid for excising FRT-flanked markers."
+
+[[vectors]]
+id = "pSB1C3"
+name = "pSB1C3"
+aliases = ["iGEM_pSB1C3"]
+file = "pSB1C3.nkl"
+length_bp = 2464
+topology = "circular"
+host = "E. coli"
+category = "bacterial_cloning"
+copy_number = "high"
+resistance = ["CmR"]
+ori = ["pMB1", "ColE1"]
+promoters = ["J23100"]
+tags = ["BioBrick", "sfGFP"]
+mcs_enzymes = ["EcoRI", "XbaI", "SpeI", "PstI"]
+description = "Standard high-copy iGEM BioBrick assembly backbone (RFC10 EcoRI/XbaI/SpeI/PstI) with CmR."
+
+[[vectors]]
+id = "pcDNA3_1"
+name = "pcDNA3.1(+)"
+aliases = ["pcDNA3.1(+)", "pcDNA3.1", "pcDNA3_1(+)"]
+file = "pcDNA3_1.nkl"
+length_bp = 3712
+topology = "circular"
+host = "Mammalian / E. coli"
+category = "mammalian_expression"
+copy_number = "high"
+resistance = ["AmpR", "NeoR"]
+ori = ["ColE1", "SV40", "f1"]
+promoters = ["CMV", "T7", "SV40"]
+tags = []
+mcs_enzymes = ["HindIII", "KpnI", "BamHI", "EcoRI", "XhoI", "NotI", "XbaI"]
+description = "Standard mammalian expression vector with CMV promoter, T7 promoter, BGH polyA, and G418 (NeoR)."
+
+[[vectors]]
+id = "pEGFP_N1"
+name = "pEGFP-N1"
+aliases = ["pEGFP-N1"]
+file = "pEGFP_N1.nkl"
+length_bp = 3180
+topology = "circular"
+host = "Mammalian / E. coli"
+category = "mammalian_expression"
+copy_number = "high"
+resistance = ["KanR", "NeoR"]
+ori = ["pUC", "ColE1", "SV40"]
+promoters = ["CMV", "SV40"]
+tags = ["eGFP"]
+mcs_enzymes = ["XhoI", "EcoRI", "KpnI", "BamHI"]
+description = "Mammalian expression vector for N-terminal fusion to C-terminal eGFP reporter."
+
+[[vectors]]
+id = "pEGFP_C1"
+name = "pEGFP-C1"
+aliases = ["pEGFP-C1"]
+file = "pEGFP_C1.nkl"
+length_bp = 3177
+topology = "circular"
+host = "Mammalian / E. coli"
+category = "mammalian_expression"
+copy_number = "high"
+resistance = ["KanR", "NeoR"]
+ori = ["pUC", "ColE1", "SV40"]
+promoters = ["CMV", "SV40"]
+tags = ["eGFP"]
+mcs_enzymes = ["BglII", "XhoI", "HindIII", "EcoRI", "KpnI", "BamHI"]
+description = "Mammalian expression vector encoding an N-terminal eGFP upstream of the MCS."
+
+[[vectors]]
+id = "pLentiCRISPR_v2"
+name = "pLentiCRISPR v2"
+aliases = ["lentiCRISPR_v2", "lentiCRISPRv2", "pLentiCRISPRv2"]
+file = "pLentiCRISPR_v2.nkl"
+length_bp = 6494
+topology = "circular"
+host = "Mammalian / E. coli"
+category = "mammalian_crispr"
+copy_number = "high"
+resistance = ["AmpR", "PuroR"]
+ori = ["ColE1", "pUC"]
+promoters = ["U6", "EFS"]
+tags = ["SpCas9", "FLAG", "SV40_NLS", "P2A"]
+mcs_enzymes = ["BsmBI"]
+description = "All-in-one lentiviral CRISPR-Cas9 vector with U6 BsmBI sgRNA cassette and EFS-SpCas9-P2A-PuroR."
+
+[[vectors]]
+id = "pX330"
+name = "pX330"
+aliases = ["pX330-U6-Chimeric_BB-CBh-hSpCas9"]
+file = "pX330.nkl"
+length_bp = 5233
+topology = "circular"
+host = "Mammalian / E. coli"
+category = "mammalian_crispr"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["ColE1", "pUC"]
+promoters = ["U6", "CBh"]
+tags = ["SpCas9", "3xFLAG", "SV40_NLS"]
+mcs_enzymes = ["BbsI", "AgeI", "EcoRI"]
+description = "Mammalian CRISPR-Cas9 plasmid with U6 BbsI sgRNA cassette and CBh-driven 3xFLAG-hSpCas9."
+
+[[vectors]]
+id = "pBabe_puro"
+name = "pBabe-puro"
+aliases = ["pBabe-puro", "pBABE-puro"]
+file = "pBabe_puro.nkl"
+length_bp = 3537
+topology = "circular"
+host = "Mammalian / E. coli"
+category = "mammalian_expression"
+copy_number = "high"
+resistance = ["AmpR", "PuroR"]
+ori = ["ColE1", "pUC"]
+promoters = ["MoMLV_LTR", "SV40"]
+tags = []
+mcs_enzymes = ["BamHI", "EcoRI", "SnaBI", "SalI"]
+description = "Retroviral expression vector with MoMLV 5'/3' LTRs and SV40-driven Puromycin resistance."
+
+[[vectors]]
+id = "pRS316"
+name = "pRS316"
+aliases = ["pRS-316"]
+file = "pRS316.nkl"
+length_bp = 3326
+topology = "circular"
+host = "S. cerevisiae / E. coli"
+category = "yeast_shuttle"
+copy_number = "low (CEN)"
+resistance = ["AmpR", "URA3"]
+ori = ["ColE1", "CEN6_ARSH4", "f1"]
+promoters = ["T7", "T3", "lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["KpnI", "XhoI", "SalI", "EcoRI", "BamHI", "XbaI", "NotI", "SacI"]
+description = "Low-copy CEN6/ARSH4 yeast-E. coli shuttle vector with URA3 auxotrophic marker and AmpR."
+
+[[vectors]]
+id = "pRS426"
+name = "pRS426"
+aliases = ["pRS-426"]
+file = "pRS426.nkl"
+length_bp = 4278
+topology = "circular"
+host = "S. cerevisiae / E. coli"
+category = "yeast_shuttle"
+copy_number = "high (2micron)"
+resistance = ["AmpR", "URA3"]
+ori = ["ColE1", "2micron", "f1"]
+promoters = ["T7", "T3", "lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["KpnI", "XhoI", "SalI", "EcoRI", "BamHI", "XbaI", "NotI", "SacI"]
+description = "High-copy 2-micron yeast-E. coli shuttle vector with URA3 auxotrophic marker and AmpR."
+
+[[vectors]]
+id = "pRS315"
+name = "pRS315"
+aliases = ["pRS-315"]
+file = "pRS315.nkl"
+length_bp = 3617
+topology = "circular"
+host = "S. cerevisiae / E. coli"
+category = "yeast_shuttle"
+copy_number = "low (CEN)"
+resistance = ["AmpR", "LEU2"]
+ori = ["ColE1", "CEN6_ARSH4", "f1"]
+promoters = ["T7", "T3", "lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["KpnI", "XhoI", "SalI", "EcoRI", "BamHI", "XbaI", "NotI", "SacI"]
+description = "Low-copy CEN6/ARSH4 yeast-E. coli shuttle vector with LEU2 auxotrophic marker and AmpR."
+
+[[vectors]]
+id = "pRS413"
+name = "pRS413"
+aliases = ["pRS-413"]
+file = "pRS413.nkl"
+length_bp = 3185
+topology = "circular"
+host = "S. cerevisiae / E. coli"
+category = "yeast_shuttle"
+copy_number = "low (CEN)"
+resistance = ["AmpR", "HIS3"]
+ori = ["ColE1", "CEN6_ARSH4", "f1"]
+promoters = ["T7", "T3", "lac"]
+tags = ["lacZ_alpha"]
+mcs_enzymes = ["KpnI", "XhoI", "SalI", "EcoRI", "BamHI", "XbaI", "NotI", "SacI"]
+description = "Low-copy CEN6/ARSH4 yeast-E. coli shuttle vector with HIS3 auxotrophic marker and AmpR."
+
+[[vectors]]
+id = "pYTK001"
+name = "pYTK001"
+aliases = ["YTK001", "pYTK-001"]
+file = "pYTK001.nkl"
+length_bp = 2487
+topology = "circular"
+host = "E. coli"
+category = "golden_gate_moclo"
+copy_number = "high"
+resistance = ["CmR"]
+ori = ["ColE1"]
+promoters = ["J23100"]
+tags = ["sfGFP", "MoClo_Entry"]
+mcs_enzymes = ["BsmBI", "BsaI"]
+description = "Yeast Toolkit (YTK) Level 0 MoClo entry vector with BsmBI/BsaI sfGFP green-white dropout cassette."
+
+[[vectors]]
+id = "pDEST17"
+name = "pDEST17"
+aliases = ["pDEST-17"]
+file = "pDEST17.nkl"
+length_bp = 3079
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "high"
+resistance = ["AmpR", "CmR"]
+ori = ["pUC", "ColE1"]
+promoters = ["T7"]
+tags = ["His6", "Gateway_attR"]
+mcs_enzymes = ["attR1", "attR2"]
+description = "Gateway T7 bacterial N-His6 destination vector carrying attR1-CmR-ccdB-attR2 dropout cassette."
+
+[[vectors]]
+id = "pBAD24"
+name = "pBAD24"
+aliases = ["pBAD-24"]
+file = "pBAD24.nkl"
+length_bp = 2819
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["ColE1", "pBR322"]
+promoters = ["pBAD"]
+tags = ["araC", "RBS"]
+mcs_enzymes = ["NheI", "EcoRI", "NcoI", "KpnI", "SmaI", "BamHI", "XbaI", "SalI", "PstI", "SphI", "HindIII"]
+description = "Arabinose-inducible (araC/pBAD) bacterial expression vector with ColE1 ori, AmpR, optimized RBS, and NcoI ATG MCS."
+
+[[vectors]]
+id = "pBAD18"
+name = "pBAD18"
+aliases = ["pBAD-18"]
+file = "pBAD18.nkl"
+length_bp = 2821
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["ColE1", "pBR322"]
+promoters = ["pBAD"]
+tags = ["araC"]
+mcs_enzymes = ["NheI", "EcoRI", "SacI", "KpnI", "SmaI", "BamHI", "XbaI", "SalI", "PstI", "SphI", "HindIII"]
+description = "Arabinose-inducible (araC/pBAD) bacterial expression vector with ColE1 ori, AmpR, and extended pUC18-style MCS."
+
+[[vectors]]
+id = "pBAD33"
+name = "pBAD33"
+aliases = ["pBAD-33"]
+file = "pBAD33.nkl"
+length_bp = 2556
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "low"
+resistance = ["CmR"]
+ori = ["p15A"]
+promoters = ["pBAD"]
+tags = ["araC"]
+mcs_enzymes = ["SacI", "KpnI", "SmaI", "BamHI", "XbaI", "SalI", "PstI", "SphI", "HindIII"]
+description = "Low-copy p15A arabinose-inducible (araC/pBAD) vector carrying CmR, compatible with ColE1 plasmids."
+
+[[vectors]]
+id = "pETDuet_1"
+name = "pETDuet-1"
+aliases = ["pETDuet1", "pETDuet-1"]
+file = "pETDuet_1.nkl"
+length_bp = 2847
+topology = "circular"
+host = "E. coli"
+category = "bacterial_expression"
+copy_number = "high"
+resistance = ["AmpR"]
+ori = ["ColE1", "pBR322"]
+promoters = ["T7_1", "T7_2"]
+tags = ["His6"]
+mcs_enzymes = ["NcoI", "BamHI", "EcoRI", "SacI", "SalI", "HindIII", "NotI", "NdeI", "BglII", "KpnI", "XhoI", "AvrII"]
+description = "Dual-MCS T7 co-expression vector with ColE1 ori and AmpR resistance."

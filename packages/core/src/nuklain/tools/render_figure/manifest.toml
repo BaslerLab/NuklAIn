@@ -1,0 +1,23 @@
+id = "render_figure"
+cli_name = "render"
+version = "0.1.0"
+category = "visualization"
+summary = "Headless deterministic plasmid map, sequence view, and virtual agarose gel renderer exporting SVG, PDF, PNG, and JPG with zero-collision layout."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "figure"
+
+[[scientific_sources]]
+title = "Helling RB, Goodman HM, Boyer HW (1974) Analysis of endonuclease R-EcoRI fragments of DNA from lambdoid bacteriophages and other viruses by agarose-gel electrophoresis"
+url = "https://pubmed.ncbi.nlm.nih.gov/4372357/"
+year = 1974
+
+[[scientific_sources]]
+title = "Southern EM (1979) Measurement of molecular length by gel electrophoresis"
+doi = "10.1016/0003-2697(79)90235-5"
+year = 1979
+
+[[scientific_sources]]
+title = "NuklAIn Circular Modular Interval & Deterministic AABB Callout Solver Specification"
+url = "https://www.biozentrum.unibas.ch/basler"
+year = 2026

@@ -1,0 +1,183 @@
+# Wizard manifest for NuklAIn Restriction Digest & Ligation Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "restriction_ligation"
+title = "Restriction Digest & Ligation Wizard"
+category = "cloning"
+summary = "Digest vector and insert with REBASE enzymes, select target backbone/insert fragments, verify sticky-end compatibility and directionality, simulate ligation, and recommend colony screening."
+version = "0.1.0"
+icon = "scissors"
+driver = "builtin"
+handler = "restriction_ligation"
+tags = ["digest", "ligation", "restriction", "colony_pcr", "gel"]
+
+[[steps]]
+id = "inputs"
+title = "Select Vector & Insert"
+description = "Choose recipient backbone vector and donor insert constructs."
+field_ids = ["vector", "insert", "vector_enzymes", "insert_enzymes"]
+
+[[steps]]
+id = "configure"
+title = "Fragment Selection & Ligation"
+description = "Configure fragment selection policy, vector dephosphorylation, and product naming."
+field_ids = [
+  "vector_fragment_policy",
+  "vector_fragment_index",
+  "vector_target_bp",
+  "insert_fragment_policy",
+  "insert_fragment_index",
+  "insert_target_bp",
+  "dephosphorylate_vector",
+  "product_name",
+]
+
+[[fields]]
+id = "vector"
+label = "Vector Backbone"
+type = "construct"
+required = true
+step_id = "inputs"
+
+[[fields]]
+id = "insert"
+label = "Donor Insert"
+type = "construct"
+required = true
+step_id = "inputs"
+
+[[fields]]
+id = "vector_enzymes"
+label = "Vector Restriction Enzyme(s)"
+type = "text"
+required = true
+step_id = "inputs"
+help = "Comma-separated REBASE enzyme names, e.g. EcoRI, BamHI."
+
+[[fields]]
+id = "insert_enzymes"
+label = "Insert Restriction Enzyme(s)"
+type = "text"
+required = false
+default = ""
+step_id = "inputs"
+help = "Leave blank to reuse vector enzymes."
+
+[[fields]]
+id = "vector_fragment_policy"
+label = "Vector Fragment Selection"
+type = "select"
+default = "largest"
+options = ["largest", "index_0", "target_bp"]
+step_id = "configure"
+
+[[fields]]
+id = "vector_fragment_index"
+label = "Explicit Vector Fragment Index"
+type = "integer"
+required = false
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "vector_target_bp"
+label = "Target Vector Backbone Size (bp)"
+type = "integer"
+required = false
+min = 50
+step_id = "configure"
+
+[[fields]]
+id = "insert_fragment_policy"
+label = "Insert Fragment Selection"
+type = "select"
+default = "largest"
+options = ["largest", "smallest", "target_bp", "index_0"]
+step_id = "configure"
+
+[[fields]]
+id = "insert_fragment_index"
+label = "Explicit Insert Fragment Index"
+type = "integer"
+required = false
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "insert_target_bp"
+label = "Target Insert Fragment Size (bp)"
+type = "integer"
+required = false
+min = 20
+step_id = "configure"
+
+[[fields]]
+id = "dephosphorylate_vector"
+label = "Dephosphorylate Digested Vector (CIP/rSAP)"
+type = "boolean"
+default = true
+step_id = "configure"
+
+[[fields]]
+id = "product_name"
+label = "Ligated Construct Name"
+type = "text"
+default = "ligated_construct"
+step_id = "configure"
+
+[[outputs]]
+id = "ligated_construct"
+title = "Ligated Plasmid Construct"
+kind = "construct"
+
+[[outputs]]
+id = "selected_fragments"
+title = "Selected Fragments & Sticky Ends"
+kind = "table"
+
+[[outputs]]
+id = "colony_screening"
+title = "Colony Screening Recommendations"
+kind = "table"
+
+[[outputs]]
+id = "digest_gel"
+title = "Digest & Diagnostic Gel"
+kind = "gel"
+
+[settings_schema.allow_blunt]
+type = "boolean"
+
+[settings_schema.require_5_phosphate]
+type = "boolean"
+
+[settings_schema.allow_nicked_ligation]
+type = "boolean"
+
+[settings_schema.allow_klenow_fill]
+type = "boolean"
+
+[settings_schema.circular_only]
+type = "boolean"
+
+[settings_schema.dephosphorylate_default]
+type = "boolean"
+
+[settings_schema.gel_percent]
+type = "number"
+min = 0.5
+max = 3.5
+
+[settings_schema.ladder]
+type = "string"
+options = ["1kb_plus", "1kb", "100bp"]
+
+[settings_schema.colony_pcr_amplicon_min]
+type = "integer"
+min = 80
+max = 5000
+
+[settings_schema.colony_pcr_amplicon_max]
+type = "integer"
+min = 200
+max = 10000

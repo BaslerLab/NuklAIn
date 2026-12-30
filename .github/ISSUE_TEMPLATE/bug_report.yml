@@ -1,0 +1,79 @@
+# Bug report form for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+name: Bug Report
+description: Report a bug, reproducibility discrepancy, or packaging issue in NuklAIn.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue in **NuklAIn**!
+        **Confidentiality Reminder:** Never paste or attach private/unpublished plasmid files or proprietary sequences. Use minimal synthetic sequences (`ATGC...`) to demonstrate the issue.
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected Surface
+      description: Which NuklAIn surface exhibited the problem?
+      options:
+        - "CLI (nkl / nuklain)"
+        - "Desktop Wrapper (Tauri v2)"
+        - "Browser / Web UI"
+        - "MCP Server (nuklain)"
+        - "Fred Copilot"
+        - "Python API / Core Library"
+        - "Batch Campaign (.nklplan.toml)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating System
+      options:
+        - "Linux (x86_64)"
+        - "Linux (arm64)"
+        - "Windows 11 (x86_64)"
+        - "WSL2"
+        - "macOS (Apple Silicon)"
+        - "macOS (Intel)"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: NuklAIn Version
+      description: Output of `pixi run nkl -- --version` or desktop About dialog.
+      placeholder: "NuklAIn 0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description & Reproduction Steps
+      description: Clear steps, CLI flags or TOML settings, and minimal synthetic input sequence.
+      placeholder: |
+        1. Run `nkl ...`
+        2. Expected output: ...
+        3. Actual output: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Output / Logs
+      description: Relevant error traceback or `nkl logs show <run_id>` output (with secrets redacted).
+      render: shell
+
+  - type: checkboxes
+    id: confidentiality
+    attributes:
+      label: Confidentiality & Hygiene Confirmation
+      options:
+        - label: "I confirm this report contains no confidential sequences, private files, or API keys."
+          required: true

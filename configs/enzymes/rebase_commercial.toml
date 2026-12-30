@@ -1,0 +1,1374 @@
+# Commercial Type II & Type IIS Restriction Enzyme Catalog (REBASE / NEB Reference)
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+#
+# Coordinates:
+#   cut_top    = 0-based phosphodiester cut offset on top (+1) strand relative to site start
+#   cut_bottom = 0-based phosphodiester cut offset on bottom (-1) strand along the +1 coordinate frame
+#   Type IIS offsets extend past len(site), e.g., BsaI GGTCTC(1/5) -> cut_top = 7, cut_bottom = 11.
+
+schema = "nkl-enzymes/1.0"
+source = "REBASE Commercial Type II and Type IIS Reference Set"
+
+[enzymes.EcoRI]
+site = "GAATTC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^AATTC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["MfeI"]
+isoschizomers = []
+star_activity_notes = "Star activity possible at high glycerol (>5%), low ionic strength, or Mn2+; minimal with HF variant."
+
+[enzymes.BamHI]
+site = "GGATCC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^GATCC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BglII", "BclI", "MboI", "Sau3AI"]
+isoschizomers = []
+star_activity_notes = "WT BamHI can show star activity in >5% glycerol; BamHI-HF shows virtually zero star activity."
+
+[enzymes.HindIII]
+site = "AAGCTT"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^AGCTT"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "CCCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Requires >=3 bp 5' flank for efficient PCR fragment cleavage."
+
+[enzymes.NdeI]
+site = "CATATG"
+cut_top = 2
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CA^TATG"
+min_5prime_flank_bp = 7
+recommended_clamp_seq = "GCAACTG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["AseI"]
+isoschizomers = []
+star_activity_notes = "Extremely poor cleavage (<10%) when located <7 bp from linear DNA ends."
+
+[enzymes.XhoI]
+site = "CTCGAG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^TCGAG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SalI"]
+isoschizomers = ["PaeR7I"]
+star_activity_notes = "Blocked by overlapping CpG methylation; avoid adjacent CG."
+
+[enzymes.NcoI]
+site = "CCATGG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^CATGG"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "ACTG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BspHI", "PciI"]
+isoschizomers = []
+star_activity_notes = "Requires >=3 bp 5' flank for quantitative cleavage on PCR amplicons."
+
+[enzymes.NotI]
+site = "GCGGCCGC"
+cut_top = 2
+cut_bottom = 6
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GC^GGCCGC"
+min_5prime_flank_bp = 8
+recommended_clamp_seq = "ATAGTCAG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["EagI", "PspOMI"]
+isoschizomers = ["CciNI"]
+star_activity_notes = "Requires >=8 bp 5' flank near linear DNA ends for >90% digestion."
+
+[enzymes.SalI]
+site = "GTCGAC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^TCGAC"
+min_5prime_flank_bp = 4
+recommended_clamp_seq = "ACGT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["XhoI"]
+isoschizomers = []
+star_activity_notes = "Cuts linear DNA ends poorly without >=3-4 bp flanking DNA."
+
+[enzymes.SpeI]
+site = "ACTAGT"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^CTAGT"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["XbaI", "NheI", "AvrII"]
+isoschizomers = ["BcuI"]
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.XbaI]
+site = "TCTAGA"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = true
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "T^CTAGA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SpeI", "NheI", "AvrII"]
+isoschizomers = []
+star_activity_notes = "Blocked by overlapping Dam methylation (GATC overlapping TC or GA edge)."
+
+[enzymes.PstI]
+site = "CTGCAG"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CTGCA^G"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["NsiI", "SbfI"]
+isoschizomers = []
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.KpnI]
+site = "GGTACC"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GGTAC^C"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["Acc65I"]
+star_activity_notes = "Generates 3' GTAC overhang (incompatible with 5' GTAC Acc65I); WT KpnI can show star activity at high enzyme/glycerol."
+
+[enzymes.SacI]
+site = "GAGCTC"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GAGCT^C"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["EcoICRI"]
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.SmaI]
+site = "CCCGGG"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 25
+is_type_iis = false
+rebase_notation = "CCC^GGG"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "TCC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["EcoRV", "PvuII", "ScaI", "DraI", "StuI", "HpaI", "NruI", "PmeI", "SwaI"]
+isoschizomers = ["XmaI"]
+star_activity_notes = "Optimal digestion at 25 C; enzyme loses activity quickly at 37 C and is CpG-blocked."
+
+[enzymes.EcoRV]
+site = "GATATC"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GAT^ATC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "PvuII", "ScaI", "DraI", "StuI", "HpaI", "NruI", "PmeI", "SwaI"]
+isoschizomers = ["Eco32I"]
+star_activity_notes = "WT EcoRV can exhibit star activity at high glycerol or pH; HF variant eliminates star activity."
+
+[enzymes.PvuII]
+site = "CAGCTG"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CAG^CTG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "ScaI", "DraI", "StuI", "HpaI", "NruI", "PmeI", "SwaI"]
+isoschizomers = []
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.DpnI]
+site = "GATC"
+cut_top = 2
+cut_bottom = 2
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = "dam"
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GA^TC"
+min_5prime_flank_bp = 1
+recommended_clamp_seq = "CGC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "ScaI", "DraI", "StuI", "HpaI", "NruI"]
+isoschizomers = ["MboI", "Sau3AI"]
+star_activity_notes = "Requires Dam-methylated Gm6ATC; selectively destroys parental plasmid after PCR without touching unmethylated amplicon."
+
+[enzymes.BglII]
+site = "AGATCT"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^GATCT"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "GAA"
+rcutsmart_activity_pct = 10
+compatible_cohesive_enzymes = ["BamHI", "BclI", "MboI", "Sau3AI"]
+isoschizomers = []
+star_activity_notes = "Low activity (10%) in rCutSmart; optimal (100%) in NEBuffer r3.1. BamHI+BglII hybrid scar GGATCT resists both enzymes."
+
+[enzymes.AgeI]
+site = "ACCGGT"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^CCGGT"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["XmaI"]
+isoschizomers = ["BshTI", "PinAI"]
+star_activity_notes = "Blocked by CpG methylation."
+
+[enzymes.NheI]
+site = "GCTAGC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^CTAGC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CTA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SpeI", "XbaI", "AvrII"]
+isoschizomers = []
+star_activity_notes = "Minimal star activity with NheI-HF in rCutSmart."
+
+[enzymes.MluI]
+site = "ACGCGT"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^CGCGT"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Blocked by CpG methylation."
+
+[enzymes.ApaI]
+site = "GGGCCC"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = true
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 25
+is_type_iis = false
+rebase_notation = "GGGCC^C"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "TTA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["PspOMI"]
+star_activity_notes = "Optimal digestion at 25 C; blocked by overlapping Dcm and CpG methylation."
+
+[enzymes.PacI]
+site = "TTAATTAA"
+cut_top = 5
+cut_bottom = 3
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "TTAAT^TAA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CCT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Requires >=2 bp flanking AT-rich 8-cutter motif."
+
+[enzymes.AscI]
+site = "GGCGCGCC"
+cut_top = 2
+cut_bottom = 6
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GG^CGCGCC"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "TTG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["SgsI"]
+star_activity_notes = "Blocked by CpG methylation."
+
+[enzymes.SbfI]
+site = "CCTGCAGG"
+cut_top = 6
+cut_bottom = 2
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CCTGCA^GG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GGA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["PstI", "NsiI"]
+isoschizomers = []
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.AvrII]
+site = "CCTAGG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^CTAGG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SpeI", "XbaI", "NheI"]
+isoschizomers = ["BlnI", "XmaJI"]
+star_activity_notes = "Not heat-inactivatable; spin-column purify after digestion."
+
+[enzymes.ClaI]
+site = "ATCGAT"
+cut_top = 2
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = true
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "AT^CGAT"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CCA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BstBI"]
+isoschizomers = ["Bsu15I"]
+star_activity_notes = "Blocked by overlapping Dam (GATC) and CpG methylation; propagate plasmid in dam-/dcm- strain if Dam overlaps."
+
+[enzymes.ScaI]
+site = "AGTACT"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "AGT^ACT"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "AAA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "DraI", "StuI", "HpaI", "NruI", "PmeI", "SwaI"]
+isoschizomers = []
+star_activity_notes = "Star activity possible in prolonged digestions; ScaI-HF avoids star activity."
+
+[enzymes.BsaI]
+site = "GGTCTC"
+cut_top = 7
+cut_bottom = 11
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "GGTCTC(1/5)"
+min_5prime_flank_bp = 4
+recommended_clamp_seq = "GCAA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BsmBI", "Esp3I", "BbsI", "PaqCI"]
+isoschizomers = ["Eco31I", "Bso31I", "BspTNI"]
+star_activity_notes = "Type IIS enzyme; leave >=4 bp 5' of GGTCTC on PCR primers and avoid internal CpG."
+
+[enzymes.BbsI]
+site = "GAAGAC"
+cut_top = 8
+cut_bottom = 12
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "GAAGAC(2/6)"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "GCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BsaI", "BsmBI", "Esp3I", "PaqCI"]
+isoschizomers = ["BpiI"]
+star_activity_notes = "Type IIS enzyme; BbsI-HF is 100% active in rCutSmart."
+
+[enzymes.BsmBI]
+site = "CGTCTC"
+cut_top = 7
+cut_bottom = 11
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 55
+is_type_iis = true
+rebase_notation = "CGTCTC(1/5)"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "GCG"
+rcutsmart_activity_pct = 25
+compatible_cohesive_enzymes = ["Esp3I", "BsaI", "BbsI", "PaqCI"]
+isoschizomers = ["Esp3I"]
+star_activity_notes = "Optimal at 55 C in NEBuffer r3.1 (~25% in rCutSmart); use isoschizomer Esp3I for 37 C rCutSmart Golden Gate."
+
+[enzymes.Esp3I]
+site = "CGTCTC"
+cut_top = 7
+cut_bottom = 11
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "CGTCTC(1/5)"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "GCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BsmBI", "BsaI", "BbsI", "PaqCI"]
+isoschizomers = ["BsmBI"]
+star_activity_notes = "37 C rCutSmart isoschizomer of BsmBI; 100% active at 37 C."
+
+[enzymes.SapI]
+site = "GCTCTTC"
+cut_top = 8
+cut_bottom = 11
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "GCTCTTC(1/4)"
+min_5prime_flank_bp = 4
+recommended_clamp_seq = "GCTA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["BspQI", "LguI"]
+star_activity_notes = "Type IIS 7-bp cutter leaving 3-nt 5' overhangs; blocked by CpG methylation."
+
+[enzymes.PaqCI]
+site = "CACCTGC"
+cut_top = 11
+cut_bottom = 15
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = true
+rebase_notation = "CACCTGC(4/8)"
+min_5prime_flank_bp = 4
+recommended_clamp_seq = "GCAA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BsaI", "BsmBI", "Esp3I", "BbsI"]
+isoschizomers = ["AarI"]
+star_activity_notes = "Requires activator oligonucleotide (supplied with PaqCI) for efficient cleavage."
+
+[enzymes.SphI]
+site = "GCATGC"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GCATG^C"
+min_5prime_flank_bp = 4
+recommended_clamp_seq = "ACAT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Needs >=4 bp 5' flank near linear ends."
+
+[enzymes.XmaI]
+site = "CCCGGG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^CCGGG"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "TCC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["AgeI"]
+isoschizomers = ["SmaI", "Cfr9I", "TspMI"]
+star_activity_notes = "Neoschizomer of SmaI generating 5' CCGG overhangs at 37 C; insensitive to CpG methylation (unlike SmaI)."
+
+[enzymes.MfeI]
+site = "CAATTG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^AATTG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["EcoRI"]
+isoschizomers = ["MunI"]
+star_activity_notes = "Compatible with EcoRI (AATT); MfeI+EcoRI ligation yields CAATTC scar resistant to both."
+
+[enzymes.AflII]
+site = "CTTAAG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^TTAAG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["BfrI", "BspTI"]
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.PmeI]
+site = "GTTTAAAC"
+cut_top = 4
+cut_bottom = 4
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GTTT^AAAC"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "AGC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "ScaI", "DraI", "StuI", "HpaI", "NruI", "SwaI"]
+isoschizomers = ["MssI"]
+star_activity_notes = "8-bp blunt rare cutter."
+
+[enzymes.SwaI]
+site = "ATTTAAAT"
+cut_top = 4
+cut_bottom = 4
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 25
+is_type_iis = false
+rebase_notation = "ATTT^AAAT"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "GCC"
+rcutsmart_activity_pct = 50
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "ScaI", "DraI", "StuI", "HpaI", "NruI", "PmeI"]
+isoschizomers = ["SmiI"]
+star_activity_notes = "Optimal at 25 C in NEBuffer r3.1 (~50% in rCutSmart)."
+
+[enzymes.FseI]
+site = "GGCCGGCC"
+cut_top = 6
+cut_bottom = 2
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = true
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GGCCGG^CC"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "TTA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Blocked by Dcm and CpG methylation."
+
+[enzymes.DraI]
+site = "TTTAAA"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "TTT^AAA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "ScaI", "StuI", "HpaI", "NruI", "PmeI", "SwaI"]
+isoschizomers = ["AhaIII"]
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.StuI]
+site = "AGGCCT"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = true
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "AGG^CCT"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "ScaI", "DraI", "HpaI", "NruI", "PmeI", "SwaI"]
+isoschizomers = ["Eco147I"]
+star_activity_notes = "Blocked by overlapping Dcm methylation."
+
+[enzymes.HpaI]
+site = "GTTAAC"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GTT^AAC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "ScaI", "DraI", "StuI", "NruI", "PmeI", "SwaI"]
+isoschizomers = ["KspAI"]
+star_activity_notes = "Not heat-inactivatable."
+
+[enzymes.NruI]
+site = "TCGCGA"
+cut_top = 3
+cut_bottom = 3
+overhang_type = "blunt"
+dam_blocked = true
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "TCG^CGA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAT"
+rcutsmart_activity_pct = 50
+compatible_cohesive_enzymes = ["SmaI", "EcoRV", "PvuII", "ScaI", "DraI", "StuI", "HpaI", "PmeI", "SwaI"]
+isoschizomers = []
+star_activity_notes = "Blocked by Dam and CpG methylation; best in NEBuffer r3.1."
+
+[enzymes.SacII]
+site = "CCGCGG"
+cut_top = 4
+cut_bottom = 2
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CCGC^GG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["KspI", "Sfr303I"]
+star_activity_notes = "Blocked by CpG methylation."
+
+[enzymes.EagI]
+site = "CGGCCG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "C^GGCCG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["NotI"]
+isoschizomers = ["Eco52I"]
+star_activity_notes = "Blocked by CpG methylation; compatible with NotI 5' GGCC overhang."
+
+[enzymes.BclI]
+site = "TGATCA"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = true
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 50
+is_type_iis = false
+rebase_notation = "T^GATCA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BamHI", "BglII", "MboI", "Sau3AI"]
+isoschizomers = ["FbaI", "Ksp22I"]
+star_activity_notes = "Completely blocked by Dam methylation (prepare DNA in dam- host); optimal 50 C (BclI-HF works at 37 C)."
+
+[enzymes.NsiI]
+site = "ATGCAT"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "ATGCA^T"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["PstI", "SbfI"]
+isoschizomers = ["Mph1103I"]
+star_activity_notes = "Minimal star activity in rCutSmart."
+
+[enzymes.BsiWI]
+site = "CGTACG"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 55
+is_type_iis = false
+rebase_notation = "C^GTACG"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["Acc65I", "BsrGI"]
+isoschizomers = ["Pfl23II", "SplI"]
+star_activity_notes = "Optimal 55 C (WT) or 37 C (BsiWI-HF); CpG-blocked."
+
+[enzymes.BstBI]
+site = "TTCGAA"
+cut_top = 2
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 65
+is_type_iis = false
+rebase_notation = "TT^CGAA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCG"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["ClaI"]
+isoschizomers = ["Csp45I", "SfuI"]
+star_activity_notes = "Optimal at 65 C; not heat-inactivatable."
+
+[enzymes.AvaII]
+site = "GGWCC"
+cut_top = 1
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = true
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^GWCC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["SinI"]
+star_activity_notes = "Blocked by overlapping Dcm and CpG methylation."
+
+[enzymes.EcoRII]
+site = "CCWGG"
+cut_top = 0
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = true
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = false
+heat_inactivation_temp_c = 0
+heat_inactivation_min = 0
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "^CCWGG"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "GAT"
+rcutsmart_activity_pct = 50
+compatible_cohesive_enzymes = []
+isoschizomers = ["PspGI", "BstNI"]
+star_activity_notes = "Blocked by Dcm methylation; use neoschizomer BstNI or PspGI in dcm+ E. coli."
+
+[enzymes.HinfI]
+site = "GANTC"
+cut_top = 1
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^ANTC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Blocked by overlapping CpG methylation."
+
+[enzymes.BstXI]
+site = "CCANNNNNNTGG"
+cut_top = 8
+cut_bottom = 4
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "CCANNNNN^NTGG"
+min_5prime_flank_bp = 3
+recommended_clamp_seq = "GCA"
+rcutsmart_activity_pct = 50
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Best in NEBuffer r3.1 (~50% in rCutSmart); degenerate NNNNNN spacer yields asymmetric non-palindromic overhangs."
+
+[enzymes.Acc65I]
+site = "GGTACC"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = true
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "G^GTACC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "TTG"
+rcutsmart_activity_pct = 25
+compatible_cohesive_enzymes = ["BsiWI", "BsrGI"]
+isoschizomers = ["KpnI", "Asp718I"]
+star_activity_notes = "5' GTAC overhang neoschizomer of KpnI; best in NEBuffer r3.1, blocked by Dcm and CpG."
+
+[enzymes.AatII]
+site = "GACGTC"
+cut_top = 5
+cut_bottom = 1
+overhang_type = "3prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "GACGT^C"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "TTT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = ["ZraI"]
+star_activity_notes = "Blocked by CpG methylation; ZraI is a blunt-cutting neoschizomer."
+
+[enzymes.BspEI]
+site = "TCCGGA"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = true
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "T^CCGGA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "AAT"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["AgeI", "XmaI"]
+isoschizomers = ["Kpn2I", "MroI"]
+star_activity_notes = "Blocked by overlapping Dam and CpG methylation."
+
+[enzymes.BsrGI]
+site = "TGTACA"
+cut_top = 1
+cut_bottom = 5
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 80
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "T^GTACA"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CGC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["Acc65I", "BsiWI"]
+isoschizomers = ["Bsp1407I"]
+star_activity_notes = "Minimal star activity with BsrGI-HF in rCutSmart."
+
+[enzymes.MboI]
+site = "GATC"
+cut_top = 0
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = true
+dcm_blocked = false
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "^GATC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CCC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BamHI", "BglII", "BclI", "Sau3AI"]
+isoschizomers = ["Sau3AI", "DpnII", "DpnI"]
+star_activity_notes = "Blocked by Dam methylation; swap to Sau3AI if DNA comes from dam+ E. coli."
+
+[enzymes.Sau3AI]
+site = "GATC"
+cut_top = 0
+cut_bottom = 4
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = false
+cpg_blocked = true
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "^GATC"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "CCC"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = ["BamHI", "BglII", "BclI", "MboI"]
+isoschizomers = ["MboI", "DpnII", "DpnI"]
+star_activity_notes = "Insensitive to Dam methylation (unlike MboI/DpnII) but blocked by CpG methylation."
+
+[enzymes.SexAI]
+site = "ACCWGGT"
+cut_top = 1
+cut_bottom = 6
+overhang_type = "5prime"
+dam_blocked = false
+dcm_blocked = true
+cpg_blocked = false
+methylation_required = ""
+heat_inactivatable = true
+heat_inactivation_temp_c = 65
+heat_inactivation_min = 20
+opt_temp_c = 37
+is_type_iis = false
+rebase_notation = "A^CCWGGT"
+min_5prime_flank_bp = 2
+recommended_clamp_seq = "GCA"
+rcutsmart_activity_pct = 100
+compatible_cohesive_enzymes = []
+isoschizomers = []
+star_activity_notes = "Completely blocked by Dcm methylation in standard E. coli strains."

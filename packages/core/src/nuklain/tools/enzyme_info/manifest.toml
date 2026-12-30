@@ -1,0 +1,20 @@
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+schema = "nkltool/1.0"
+id = "enzyme_info"
+cli_name = "enzyme-info"
+version = "0.1.0"
+category = "cloning"
+summary = "Authoritative REBASE + Bio.Restriction commercial enzyme lookup, overhang compatibility, isoschizomer swap, non-cutter/unique-cutter screening, and 5'-flank clamp checker."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+
+[[scientific_sources]]
+title = "Roberts R.J., Vincze T., Posfai J., Macelis D. — REBASE: a database for DNA restriction and modification: enzymes, genes and genomes (Nucleic Acids Research 51:D629-D634)"
+doi = "10.1093/nar/gkac975"
+year = 2023
+
+[[scientific_sources]]
+title = "Pingoud A., Jeltsch A. — Structure and function of type II restriction endonucleases (Nucleic Acids Research 29:3705-3727)"
+doi = "10.1093/nar/29.18.3705"
+year = 2001

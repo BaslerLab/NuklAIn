@@ -1,0 +1,70 @@
+# Pure headless core package manifest for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nuklain"
+version = "0.2.0"
+description = "NuklAIn — deterministic, human- and AI-agent collaborative workbench for sequence manipulation, cloning, and analysis."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Marek Basler — Biozentrum, University of Basel" },
+]
+dependencies = [
+  "pydantic>=2.9",
+  "typer>=0.12",
+  "rich>=13.7",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "websockets>=13.0",
+  "httpx>=0.27",
+  "mcp>=1.2",
+  "openai>=1.50",
+  "keyring>=25.0",
+  "tomli-w>=1.0",
+  "sgffp",
+  "biopython>=1.84",
+  "primer3-py>=2.0",
+  "resvg-py",
+  "pillow>=10.4",
+  "reportlab>=4.2",
+  "markdown-it-py[linkify]>=3.0",
+  "pygments>=2.18",
+]
+
+[project.urls]
+Homepage = "https://www.biozentrum.unibas.ch/basler"
+Repository = "https://github.com/BaslerLab/NuklAIn"
+
+[project.scripts]
+nkl = "nuklain.cli.app:main"
+nuklain = "nuklain.cli.app:main"
+nuklain-daemon = "nuklain.daemon.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nuklain"]
+artifacts = [
+  "src/nuklain/tools/*/*.toml",
+  "src/nuklain/tools/*/README.*",
+  "src/nuklain/tools/*/tests/**",
+]
+
+[tool.hatch.build.targets.wheel.force-include]
+"../../configs" = "nuklain/_data/configs"
+"../../plugins/example_gc_window" = "nuklain/_data/plugins/example_gc_window"
+"../../packages/ui/dist" = "nuklain/_data/ui_dist"
+"../../docs" = "nuklain/_data/docs"
+"../../README.md" = "nuklain/_data/README.md"
+"../../identity.toml" = "nuklain/_data/identity.toml"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/nuklain",
+  "README.md",
+  "pyproject.toml",
+]

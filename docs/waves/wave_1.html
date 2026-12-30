@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn — Wave 1 Completion &amp; Verification Record</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/waves/wave_1.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-wave-1-completion-verification-record">NuklAIn — Wave 1 Completion &amp; Verification Record</a></li>
+      <li class="toc-item toc-level-2"><a href="#summary">Summary</a></li>
+      <li class="toc-item toc-level-2"><a href="#pod-status-deliverables">Pod Status &amp; Deliverables</a></li>
+      <li class="toc-item toc-level-3"><a href="#1-core-storage-history-dag-pluggable-storage-nkl-serializer-verified">1. @core-storage — History DAG, Pluggable Storage &amp; .nkl Serializer (VERIFIED)</a></li>
+      <li class="toc-item toc-level-3"><a href="#2-format-io-multi-format-io-convertseqedit-anonymous-examples-suite-verified">2. @format-io — Multi-Format I/O, convert/seq_edit &amp; Anonymous Examples/ Suite (VERIFIED)</a></li>
+      <li class="toc-item toc-level-3"><a href="#3-surface-fred-registry-executionrecorder-cli-mcp-fred-agent-daemon-verified">3. @surface-fred — Registry, ExecutionRecorder, CLI, MCP, Fred Agent &amp; Daemon (VERIFIED)</a></li>
+      <li class="toc-item toc-level-3"><a href="#4-verifier-integrated-wave-1-bio-qa-audit-verified-21">4. @verifier — Integrated Wave 1 Bio-QA Audit (VERIFIED · #21)</a></li>
+      <li class="toc-item toc-level-2"><a href="#merged-wave-1-full-repository-gate-results-21-post-20-re-check">Merged Wave 1 Full-Repository Gate Results (#21 Post-#20 Re-Check)</a></li>
+      <li class="toc-item toc-level-3"><a href="#pytest-breakdown-42-42-passing">pytest Breakdown (42 / 42 Passing)</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-wave-1-completion-verification-record">NuklAIn — Wave 1 Completion &amp; Verification Record<a class="header-anchor" href="#nuklain-wave-1-completion-verification-record" aria-hidden="true">#</a></h1>
+<p><a href="../dev_history/progress.html">Development Progress Dashboard</a> · <a href="../dev_history/plan.html">Architecture &amp; Swarm Plan</a> · <a href="wave_0.html">Wave 0 Record</a> · <a href="wave_5.html">Wave 5 Record</a> · <a href="../agentic_mcp_guide.html">Agentic &amp; MCP Guide</a> · <a href="../../README.html">Repository README</a></p>
+<hr />
+<h2 id="summary">Summary<a class="header-anchor" href="#summary" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Wave:</strong> Wave 1 — Core History/Storage, Multi-Format I/O, CLI, MCP, Fred &amp; Daemon</li>
+<li><strong>Status:</strong> <code>COMPLETED</code> (<code>[Wave 1 Verified]</code> · <code>#21</code>)</li>
+<li><strong>Verified Pods:</strong> <code>3 / 3</code> implementation pods audited (<code>@core-storage</code>, <code>@format-io</code>, <code>@surface-fred</code>) plus full post-doc-sync Wave 1 Bio-QA verification (<code>#21</code>)</li>
+</ul>
+<hr />
+<h2 id="pod-status-deliverables">Pod Status &amp; Deliverables<a class="header-anchor" href="#pod-status-deliverables" aria-hidden="true">#</a></h2>
+<h3 id="1-core-storage-history-dag-pluggable-storage-nkl-serializer-verified">1. <code>@core-storage</code> — History DAG, Pluggable Storage &amp; <code>.nkl</code> Serializer (<code>VERIFIED</code>)<a class="header-anchor" href="#1-core-storage-history-dag-pluggable-storage-nkl-serializer-verified" aria-hidden="true">#</a></h3>
+<p>Audited by <code>@verifier</code> (<code>#13</code>, matching handoff <code>#12</code>):</p>
+<ul>
+<li><strong>Owned Files (12 created/updated; <code>storage/protocols.py</code> intact):</strong>
+<ul>
+<li><code>packages/core/src/nuklain/history/__init__.py</code>, <code>packages/core/src/nuklain/history/dag.py</code> (<code>apply_patch_fwd</code>, <code>apply_patch_rev</code>, <code>record_operation</code>, <code>checkout_state</code> &lt; 1 ms across 50 ops on 10 kb plasmid, <code>diff_states</code>, <code>diff_ops</code>)</li>
+<li><code>packages/core/src/nuklain/io/nkl_json.py</code> (<code>dumps_nkl</code>, <code>loads_nkl</code>, <code>save_nkl</code>, <code>load_nkl</code> supporting <code>.nkl</code> / <code>.nkl.gz</code> with <code>mtime=0</code>, omitted defaults/<code>None</code>, 80-col <code>current.seq</code>, single-line sorted <code>features</code>/<code>primers</code>/<code>structures_3d</code>/DAG-toposorted <code>history</code>)</li>
+<li><code>packages/core/src/nuklain/storage/__init__.py</code>, <code>inline_store.py</code> (<code>InlineHistoryStore</code>), <code>sqlite_history.py</code> (<code>SQLiteHistoryStore</code> WAL with SHA-256 ancestor deduplication, <code>HybridHistoryStore</code> with <code>embed_full_history</code>), <code>jsonl_logs.py</code> (<code>JsonlLogStore</code> with size rotation + backup count), <code>sqlite_logs.py</code> (<code>SQLiteLogStore</code> WAL with <code>query</code>, <code>get_run</code>, <code>stats_by_tool</code> p50/p95, <code>prune</code> + vacuum), <code>factory.py</code> (<code>create_history_store</code>, <code>create_log_store</code>, <code>load_storage_config</code>, <code>load_logging_config</code>)</li>
+<li><code>tests/unit/test_history_and_storage.py</code>, <code>tests/property/__init__.py</code>, <code>tests/property/test_circular_and_dag.py</code></li>
+</ul>
+</li>
+<li><strong>Observed Verification Results (<code>#13</code>):</strong>
+<ul>
+<li><code>ruff check</code>: <strong>PASSED</strong></li>
+<li><code>mypy --strict</code>: <strong>PASSED</strong> (<code>10</code> audited package source files)</li>
+<li><code>pytest</code>: <strong>15 passed, 0 skipped</strong> (<code>7</code> unit tests in <code>test_history_and_storage.py</code>, <code>3</code> Hypothesis property tests in <code>test_circular_and_dag.py</code>, <code>5</code> Wave 0 tests in <code>test_wave0_spine.py</code>)</li>
+<li><code>scripts/check_attribution_and_docs.py</code>: <strong>PASSED</strong> (<code>119</code> repository files checked)</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-format-io-multi-format-io-convertseqedit-anonymous-examples-suite-verified">2. <code>@format-io</code> — Multi-Format I/O, <code>convert</code>/<code>seq_edit</code> &amp; Anonymous <code>Examples/</code> Suite (<code>VERIFIED</code>)<a class="header-anchor" href="#2-format-io-multi-format-io-convertseqedit-anonymous-examples-suite-verified" aria-hidden="true">#</a></h3>
+<p>Audited by <code>@verifier</code> (<code>#16</code>, matching handoff <code>#14</code>):</p>
+<ul>
+<li><strong>Owned Files (32 created/updated; <code>io/nkl_json.py</code> untouched):</strong>
+<ul>
+<li><code>packages/core/src/nuklain/io/</code> (<code>__init__.py</code>, <code>dispatch.py</code>, <code>fasta.py</code>, <code>genbank.py</code>, <code>embl.py</code>, <code>gff3.py</code>, <code>opencloning.py</code>, <code>snapgene_io.py</code>): <code>load_sequence</code>, <code>load_sequences</code>, <code>save_sequence</code>, <code>save_sequences</code>, <code>detect_format</code>, <code>normalize_format</code>, <code>default_extension</code> across <code>.nkl</code>/<code>.nkl.gz</code> (via <code>nuklain.io.nkl_json</code>), SnapGene <code>.dna</code>/<code>.rna</code>/<code>.prot</code> (<code>sgffp</code>), GenBank/EMBL (incl. origin-spanning <code>join(...)</code>/<code>complement(...)</code>), FASTA/multi-FASTA, GFF3, OpenCloning <code>.oc.json</code>, and TSV/CSV; integrated with <code>nuklain.history.dag</code>.</li>
+<li><code>packages/core/src/nuklain/tools/__init__.py</code></li>
+<li><code>packages/core/src/nuklain/tools/convert/</code> (<code>__init__.py</code>, <code>manifest.toml</code>, <code>README.md</code>, <code>README.html</code>, <code>schema.py</code>, <code>tool.py</code> exporting <code>SPEC</code>, <code>tests/__init__.py</code>, <code>tests/test_convert.py</code>, <code>cli_name = &quot;convert&quot;</code>)</li>
+<li><code>packages/core/src/nuklain/tools/seq_edit/</code> (<code>__init__.py</code>, <code>manifest.toml</code>, <code>README.md</code>, <code>README.html</code>, <code>schema.py</code>, <code>tool.py</code> exporting <code>SPEC</code>, <code>tests/__init__.py</code>, <code>tests/test_seq_edit.py</code>, <code>cli_name = &quot;edit&quot;</code>)</li>
+<li><code>tests/fixtures/</code> (<code>6</code> synthetic public fixtures: <code>synthetic_multi.fa</code>, <code>origin_spanning.gb</code>, <code>origin_spanning.embl</code>, <code>synthetic_plasmid.gff3</code>, <code>synthetic_cloning.oc.json</code>, <code>synthetic_construct.dna</code>)</li>
+<li><code>tests/unit/test_examples_anonymous.py</code> (audited: numeric indices only, cleans temp files, logs/stores zero filenames/stems/sequences/metadata, ran non-skipped)</li>
+</ul>
+</li>
+<li><strong>Observed Verification Results (<code>#16</code>):</strong>
+<ul>
+<li><code>ruff check</code>: <strong>PASSED</strong></li>
+<li><code>mypy --strict</code>: <strong>PASSED</strong> (<code>20</code> source files)</li>
+<li><code>pytest</code>: <strong>12 passed, 0 skipped</strong> (<code>6</code> convert, <code>5</code> seq_edit incl. Hypothesis, <code>1</code> anonymous <code>Examples/</code> round-trip)</li>
+<li><code>scripts/md_to_html.py --check</code> (<code>convert/README.md</code>, <code>seq_edit/README.md</code>): <strong>PASSED</strong> (<code>2/2</code>)</li>
+<li><code>scripts/check_attribution_and_docs.py</code>: <strong>PASSED</strong> (<code>124</code> repository files checked)</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-surface-fred-registry-executionrecorder-cli-mcp-fred-agent-daemon-verified">3. <code>@surface-fred</code> — Registry, ExecutionRecorder, CLI, MCP, Fred Agent &amp; Daemon (<code>VERIFIED</code>)<a class="header-anchor" href="#3-surface-fred-registry-executionrecorder-cli-mcp-fred-agent-daemon-verified" aria-hidden="true">#</a></h3>
+<p>Audited by <code>@verifier</code> (<code>#19</code>, matching handoff <code>#18</code>):</p>
+<ul>
+<li><strong>Owned Files (<code>registry/spec.py</code> and <code>tools/__init__.py</code> untouched):</strong>
+<ul>
+<li><code>packages/core/src/nuklain/registry/</code>: <code>__init__.py</code>, <code>loader.py</code> (<code>ToolRegistry.discover</code>, <code>validate_tool_dir</code>, <code>format_tool_docs</code>), <code>recorder.py</code> (<code>ExecutionRecorder</code>, <code>run_tool</code>, <code>BiologicalFailureError</code>, wired to <code>nuklain.storage.factory.create_log_store</code> + JSONL fallback)</li>
+<li><code>packages/core/src/nuklain/tools/logs/</code>: <code>__init__.py</code>, <code>manifest.toml</code>, <code>README.md</code>, <code>README.html</code>, <code>schema.py</code>, <code>tool.py</code> (<code>SPEC</code>), <code>tests/__init__.py</code>, <code>tests/test_logs.py</code></li>
+<li><code>packages/core/src/nuklain/cli/</code>: <code>__init__.py</code>, <code>app.py</code> (<code>create_app</code>, <code>main</code>, <code>--version</code>, attribution epilog, dynamic ActionSpec mounting), <code>auto_typer.py</code>, <code>commands_core.py</code> (<code>about</code>, <code>inspect</code>, <code>history</code>, <code>logs tail|stats|show|replay</code>, <code>docs</code>, <code>plugin list|check|run</code>, <code>fred</code>, <code>mcp</code>, <code>ui</code>, <code>daemon</code>; <code>NO_STANDALONE_FRED_OK</code> — <code>nkl</code>, <code>nuklain</code>, <code>nuklain-daemon</code> only)</li>
+<li><code>packages/core/src/nuklain/mcp/</code>: <code>__init__.py</code>, <code>server.py</code> (<code>create_mcp_server</code> using <code>mcp.server.mcpserver.MCPServer</code>, ActionSpec tools, <code>nuklain://docs/&lt;tool_id&gt;</code> resources, <code>logs_query</code>, <code>logs_stats</code>, <code>logs_replay</code>)</li>
+<li><code>packages/core/src/nuklain/agent/</code>: <code>__init__.py</code>, <code>fred.py</code> (<code>FredAgent</code>, <code>load_llm_profile</code>, <code>resolve_api_key</code> via env/keyring only, <code>hydrate_workspace_context</code>, typed events <code>thinking_delta</code>/<code>tool_call_started</code>/<code>tool_call_finished</code>/<code>assistant_done</code>, <code>checkpoint</code>/<code>revert</code> DAG undo)</li>
+<li><code>packages/core/src/nuklain/daemon/</code>: <code>__init__.py</code>, <code>server.py</code> (<code>create_daemon_app</code>, unauthenticated <code>/api/health</code>, bearer-protected <code>GET /api/tools</code>, <code>POST /api/tools/{tool_id}</code>, WebSocket <code>/ws/fred</code>)</li>
+<li><code>plugins/</code>: <code>__init__.py</code>, <code>example_gc_window/{__init__.py, manifest.toml, README.md, README.html, schema.py, tool.py, tests/__init__.py, tests/test_example_gc_window.py}</code></li>
+<li><code>tests/</code>: <code>unit/test_surfaces_and_fred.py</code>, <code>parity/__init__.py</code>, <code>parity/test_five_path_determinism.py</code></li>
+</ul>
+</li>
+<li><strong>Pod &amp; Surface Smoke Verification (<code>#18</code>, <code>#19</code>):</strong>
+<ul>
+<li><code>pytest</code> across <code>@surface-fred</code> suites (<code>test_logs.py</code>, <code>test_example_gc_window.py</code>, <code>test_surfaces_and_fred.py</code>, <code>test_five_path_determinism.py</code>): <strong>15 passed, 0 skipped</strong></li>
+<li><code>mypy --strict</code> on owned modules + <code>plugins</code>: <strong>25 source files clean</strong> (<code>#18</code>)</li>
+<li>CLI/Plugin smoke checks (<code>#19</code>): <code>nkl docs logs --json</code>, <code>nkl example-gc-window --help</code>, <code>nkl plugin list --all --json</code> (discovers <code>convert</code>, <code>example_gc_window</code>, <code>logs</code>, <code>seq_edit</code>), <code>nkl plugin check --json</code> (<code>ok: true</code>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-verifier-integrated-wave-1-bio-qa-audit-verified-21">4. <code>@verifier</code> — Integrated Wave 1 Bio-QA Audit (<code>VERIFIED</code> · <code>#21</code>)<a class="header-anchor" href="#4-verifier-integrated-wave-1-bio-qa-audit-verified-21" aria-hidden="true">#</a></h3>
+<ul>
+<li class="task-item"><input type="checkbox" disabled checked> Audited <code>@core-storage</code> isolation (<code>12</code> files) and gates (<code>#13</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Audited <code>@format-io</code> isolation (<code>32</code> files), confidentiality, and gates (<code>#16</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Audited <code>@surface-fred</code> ownership, 5-file contracts, <code>NO_STANDALONE_FRED_OK</code>, and cross-module integration (<code>storage.factory</code>, <code>history.dag</code>, <code>io.dispatch</code>, <code>io.nkl_json</code>) (<code>#19</code>, <code>#21</code>).</li>
+<li class="task-item"><input type="checkbox" disabled checked> Audited <code>@progress</code> doc sync (<code>#20</code>) and emitted <code>@coordinator [Wave 1 Verified]</code> after final full-repo gate re-check (<code>#21</code>).</li>
+</ul>
+<hr />
+<h2 id="merged-wave-1-full-repository-gate-results-21-post-20-re-check">Merged Wave 1 Full-Repository Gate Results (<code>#21</code> Post-<code>#20</code> Re-Check)<a class="header-anchor" href="#merged-wave-1-full-repository-gate-results-21-post-20-re-check" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Gate Command</th>
+<th style="text-align:left">Observed Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>ruff check packages scripts tests plugins</code></td>
+<td style="text-align:left"><strong>PASSED</strong> (<code>All checks passed!</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>mypy --strict packages/core/src/nuklain</code></td>
+<td style="text-align:left"><strong>PASSED</strong> (<code>Success: no issues found in 54 source files</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>mypy --strict packages/core/src/nuklain plugins</code></td>
+<td style="text-align:left"><strong>PASSED</strong> (<code>Success: no issues found in 60 source files</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pytest -v</code></td>
+<td style="text-align:left"><strong>PASSED (<code>42 passed, 1 warning in 4.71s</code>; 0 failed, 0 skipped)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>python -B scripts/md_to_html.py --check</code></td>
+<td style="text-align:left"><strong>PASSED</strong> (<code>13 Markdown file(s) up to date</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>python -B scripts/check_attribution_and_docs.py</code></td>
+<td style="text-align:left"><strong>PASSED</strong> (<code>124 repository file(s)</code> checked; attribution, contracts &amp; confidentiality passed)</td>
+</tr>
+<tr>
+<td style="text-align:left">CLI &amp; Plugin Integration Checks</td>
+<td style="text-align:left"><code>.pixi/envs/default/bin/{nkl,nuklain,nuklain-daemon}</code> (<code>NO_STANDALONE_FRED_OK</code>); <code>nkl --version</code>, <code>nkl --help</code> (<code>13</code> commands + attribution epilog), <code>nkl plugin list --all --json</code> (<code>count: 4</code>), <code>nkl plugin check --json</code> (<code>ok: true</code>), <code>nkl docs logs --json</code>, <code>nkl example-gc-window --help</code> all exited <code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pytest-breakdown-42-42-passing"><code>pytest</code> Breakdown (<code>42 / 42</code> Passing)<a class="header-anchor" href="#pytest-breakdown-42-42-passing" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>tests/unit/test_wave0_spine.py</code>: <code>5</code></li>
+<li><code>tests/unit/test_history_and_storage.py</code>: <code>7</code></li>
+<li><code>tests/property/test_circular_and_dag.py</code>: <code>3</code></li>
+<li><code>packages/core/src/nuklain/tools/convert/tests/</code>: <code>6</code></li>
+<li><code>packages/core/src/nuklain/tools/seq_edit/tests/</code>: <code>5</code></li>
+<li><code>tests/unit/test_examples_anonymous.py</code>: <code>1</code> <em>(non-skipped)</em></li>
+<li><code>packages/core/src/nuklain/tools/logs/tests/</code>: <code>1</code></li>
+<li><code>plugins/example_gc_window/tests/</code>: <code>4</code></li>
+<li><code>tests/unit/test_surfaces_and_fred.py</code>: <code>8</code></li>
+<li><code>tests/parity/test_five_path_determinism.py</code>: <code>2</code></li>
+</ul>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

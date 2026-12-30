@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>digest — Restriction Endonuclease Digestion &amp; Virtual Gel Simulation</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">packages/core/src/nuklain/tools/digest/README.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#digest-restriction-endonuclease-digestion-virtual-gel-simulation">digest — Restriction Endonuclease Digestion &amp; Virtual Gel Simulation</a></li>
+      <li class="toc-item toc-level-2"><a href="#1-purpose-scope">1. Purpose &amp; Scope</a></li>
+      <li class="toc-item toc-level-2"><a href="#2-scientific-basis-equations">2. Scientific Basis &amp; Equations</a></li>
+      <li class="toc-item toc-level-3"><a href="#21-strand-aware-iupac-recognition-phosphodiester-cut-coordinates">2.1 Strand-Aware IUPAC Recognition &amp; Phosphodiester Cut Coordinates</a></li>
+      <li class="toc-item toc-level-3"><a href="#22-terminal-overhang-geometry-polarity">2.2 Terminal Overhang Geometry &amp; Polarity</a></li>
+      <li class="toc-item toc-level-3"><a href="#23-dam-dcm-cpg-methylation-rules">2.3 Dam, Dcm &amp; CpG Methylation Rules</a></li>
+      <li class="toc-item toc-level-3"><a href="#24-helling-southern-agarose-gel-relative-mobility">2.4 Helling / Southern Agarose Gel Relative Mobility</a></li>
+      <li class="toc-item toc-level-2"><a href="#3-settings-reference">3. Settings Reference</a></li>
+      <li class="toc-item toc-level-2"><a href="#4-runnable-examples">4. Runnable Examples</a></li>
+      <li class="toc-item toc-level-3"><a href="#python-api-example-digest---ligation-round-trip-preparation">Python API Example (digest -&gt; ligation round-trip preparation)</a></li>
+      <li class="toc-item toc-level-3"><a href="#cli-examples-nkl-digest">CLI Examples (nkl digest)</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="digest-restriction-endonuclease-digestion-virtual-gel-simulation"><code>digest</code> — Restriction Endonuclease Digestion &amp; Virtual Gel Simulation<a class="header-anchor" href="#digest-restriction-endonuclease-digestion-virtual-gel-simulation" aria-hidden="true">#</a></h1>
+<hr />
+<h2 id="1-purpose-scope">1. Purpose &amp; Scope<a class="header-anchor" href="#1-purpose-scope" aria-hidden="true">#</a></h2>
+<p>The <code>digest</code> tool performs deterministic, REBASE-aligned in silico Type II and Type IIS restriction digestion on linear and circular DNA molecules (<code>SequenceRecord</code>, sequence file via <code>input_path</code>, or raw <code>sequence</code>), tracks host Dam/Dcm/CpG methylation blocking and <code>DpnI</code> Dam-dependent cleavage, computes agarose gel electrophoretic mobilities, and materializes every digested fragment as an independent linear <code>SequenceRecord</code> carrying full terminal overhang metadata (<code>left_end</code>, <code>right_end</code>) and <code>HistoryNode(tool=&quot;digest&quot;, ...)</code> DAG provenance.</p>
+<ul>
+<li><strong>Catalog support</strong>: Merges Biopython's full <code>Bio.Restriction.CommOnly</code> database (~623 commercial restriction enzymes via <code>get_merged_rebase_catalog(preset=...)</code>) with curated NEB/REBASE metadata in <code>configs/enzymes/rebase_commercial.toml</code> (62 commercial Type II &amp; Type IIS enzymes, including <code>min_5prime_flank_bp</code>, <code>recommended_clamp_seq</code>, rCutSmart % activity, compatible cohesive partners, and star-activity notes), <code>configs/enzymes/lab_freezer_sample.toml</code>, custom workspace TOML overrides, <code>&quot;all&quot;</code>, or inline <code>Name:SITE:cut_top:cut_bottom</code> specifications.</li>
+<li><strong>Circular topology invariance &amp; linear 5'-flank QC</strong>: Scans origin-spanning recognition sites seamlessly on both <code>+1</code> and <code>-1</code> strands without duplicating palindromic sites, warns when a cleavage site on a linear amplicon sits closer than <code>min_5prime_flank_bp</code> to a physical DNA end, and resolves inherited <code>left_end</code>/<code>right_end</code> overhangs from <code>digest</code>, <code>pcr</code>, and <code>soe_pcr</code> history nodes.</li>
+<li><strong>Diagnostic Digest Mode</strong>: Supports <code>action=&quot;suggest_diagnostic&quot;</code> to rank single/double enzyme digests that separate plasmids by band separation ratio and gel window <code>[desired_min_band_bp, desired_max_band_bp]</code>.</li>
+<li><strong>Downstream compatibility</strong>: Writes terminal overhang metadata (<code>__nkl_left_end</code>, <code>__nkl_right_end</code> features) onto every fragment <code>SequenceRecord</code> and returns <code>DigestFragment</code> models plus <code>gel_lanes</code> JSON ready for <code>ligation</code> and <code>render_figure(view_mode=&quot;gel&quot;)</code>.</li>
+</ul>
+<hr />
+<h2 id="2-scientific-basis-equations">2. Scientific Basis &amp; Equations<a class="header-anchor" href="#2-scientific-basis-equations" aria-hidden="true">#</a></h2>
+<h3 id="21-strand-aware-iupac-recognition-phosphodiester-cut-coordinates">2.1 Strand-Aware IUPAC Recognition &amp; Phosphodiester Cut Coordinates<a class="header-anchor" href="#21-strand-aware-iupac-recognition-phosphodiester-cut-coordinates" aria-hidden="true">#</a></h3>
+<p>Each enzyme specifies an IUPAC recognition motif $S$ of length $L$, top-strand cut offset $\text{cut}<em>{\text{top}}$ relative to site start, and bottom-strand cut offset $\text{cut}</em>{\text{bottom}}$ in top-strand coordinates (extending outside $[0, L)$ for Type IIS enzymes such as <code>BsaI</code> <code>GGTCTC</code> with $\text{cut}<em>{\text{top}} = 7, \text{cut}</em>{\text{bottom}} = 11$).</p>
+<ul>
+<li><strong>Top strand (<code>+1</code>)</strong> match starting at $p$:</li>
+</ul>
+<p>$$\text{top_cut} = (p + \text{cut}<em>{\text{top}}) \bmod N, \qquad \text{bot_cut} = (p + \text{cut}</em>{\text{bottom}}) \bmod N$$</p>
+<ul>
+<li><strong>Bottom strand (<code>-1</code>)</strong> match of reverse-complement $\overline{S}$ starting at $p$ (skipped when $S$ is palindromic to prevent duplicate cleavage events):</li>
+</ul>
+<p>$$\text{top_cut} = (p + L - \text{cut}<em>{\text{bottom}}) \bmod N, \qquad \text{bot_cut} = (p + L - \text{cut}</em>{\text{top}}) \bmod N$$</p>
+<h3 id="22-terminal-overhang-geometry-polarity">2.2 Terminal Overhang Geometry &amp; Polarity<a class="header-anchor" href="#22-terminal-overhang-geometry-polarity" aria-hidden="true">#</a></h3>
+<p>On every cut between $\text{top_cut}$ and $\text{bot_cut}$, <code>TerminalEnd.overhang_seq</code> always stores the $5' \to 3'$ sequence of the protruding single strand:</p>
+<ul>
+<li><strong>5' overhang</strong> ($\text{cut}<em>{\text{top}} &lt; \text{cut}</em>{\text{bottom}}$ on <code>+1</code>): let $O = \text{seq}[\text{top_cut} : \text{bot_cut}]$. The upstream fragment's <code>right_end</code> carries $\text{rc}(O)$ (<code>5prime</code>), and the downstream fragment's <code>left_end</code> carries $O$ (<code>5prime</code>).</li>
+<li><strong>3' overhang</strong> ($\text{cut}<em>{\text{top}} &gt; \text{cut}</em>{\text{bottom}}$ on <code>+1</code>): let $O = \text{seq}[\text{bot_cut} : \text{top_cut}]$. The upstream fragment's <code>right_end</code> carries $O$ (<code>3prime</code>), and the downstream fragment's <code>left_end</code> carries $\text{rc}(O)$ (<code>3prime</code>).</li>
+<li><strong>Blunt</strong> ($\text{cut}<em>{\text{top}} = \text{cut}</em>{\text{bottom}}$): both ends carry empty <code>overhang_seq = &quot;&quot;</code> (<code>blunt</code>).</li>
+</ul>
+<p>Two terminal ends $A$ and $B$ anneal cleanly iff $A.\text{overhang_type} = B.\text{overhang_type}$ and $A.\text{overhang_seq} = \text{rc}(B.\text{overhang_seq})$ (or both are <code>blunt</code>).</p>
+<h3 id="23-dam-dcm-cpg-methylation-rules">2.3 Dam, Dcm &amp; CpG Methylation Rules<a class="header-anchor" href="#23-dam-dcm-cpg-methylation-rules" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Dam</strong> methylates $N^6$-adenine in palindromic <code>GATC</code> sites (<code>A</code> at offsets $+1$ on <code>+1</code> strand and $+2$ on <code>-1</code> strand).</li>
+<li><strong>Dcm</strong> methylates $C^5$-cytosine at internal cytosines in <code>CCWGG</code> ($W \in {A, T}$, offsets $+1$ and $+3$).</li>
+<li><strong>CpG</strong> methylates $C^5$-cytosine at <code>CG</code> dinucleotides (offsets $0$ and $+1$).</li>
+</ul>
+<p>A site is marked blocked in <code>OutputModel.blocked_sites</code> whenever an active methylated position falls inside the closed recognition footprint $[p, p + L)$ and the enzyme flag (<code>dam_blocked</code>, <code>dcm_blocked</code>, or <code>cpg_blocked</code>) is true. Conversely, enzymes with <code>methylation_required = &quot;dam&quot;</code> (such as <code>DpnI</code>) cleave only when an overlapping <code>GATC</code> site is Dam-methylated.</p>
+<h3 id="24-helling-southern-agarose-gel-relative-mobility">2.4 Helling / Southern Agarose Gel Relative Mobility<a class="header-anchor" href="#24-helling-southern-agarose-gel-relative-mobility" aria-hidden="true">#</a></h3>
+<p>Relative electrophoretic migration $R_f \in [0.04, 0.96]$ follows logarithmic molecular-weight scaling (Helling, Goodman &amp; Boyer 1974; Southern 1979) parameterized by agarose percentage $c$ (<code>gel_percent</code>) and ladder span $[\text{bp}<em>{\min}, \text{bp}</em>{\max}]$:</p>
+<p>$$u(L) = \frac{\log_{10}(\text{bp}<em>{\max}) - \log</em>{10}(\text{clamp}(L, \text{bp}<em>{\min}, \text{bp}</em>{\max}))}{\log_{10}(\text{bp}<em>{\max}) - \log</em>{10}(\text{bp}_{\min})}$$</p>
+<p>$$\alpha(c) = \max\bigl(0.55,; 1.0 + 0.18,(c - 1.0)\bigr), \qquad R_f(L, c) = 0.04 + 0.92 \cdot u(L)^{\alpha(c)}$$</p>
+<p>Larger agarose concentration $c$ steepens sieving retardation ($\alpha(c) &gt; 1$), compressing high-molecular-weight migration relative to smaller bands.</p>
+<hr />
+<h2 id="3-settings-reference">3. Settings Reference<a class="header-anchor" href="#3-settings-reference" aria-hidden="true">#</a></h2>
+<p>Settings are exposed in <code>SettingsModel</code> (inheriting <code>deterministic: bool = True</code> and <code>seed: int = 0</code> from <code>BaseToolSettings</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enzyme_catalog</code></td>
+<td><code>str</code></td>
+<td><code>&quot;configs/enzymes/rebase_commercial.toml&quot;</code></td>
+<td>Catalog path (workspace-first, repo fallback) or preset <code>&quot;rebase_commercial&quot;</code> / <code>&quot;lab_freezer_sample&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>methylation_state</code></td>
+<td><code>dict[str, bool]</code></td>
+<td><code>{&quot;dam&quot;: true, &quot;dcm&quot;: true, &quot;cpg&quot;: false}</code></td>
+<td>Host methylation profile (<code>dam</code>, <code>dcm</code>, <code>cpg</code>) controlling site blocking and <code>DpnI</code> activity.</td>
+</tr>
+<tr>
+<td><code>use_record_methylation</code></td>
+<td><code>bool</code></td>
+<td><code>true</code></td>
+<td>Overlay non-empty <code>record.current.methylation</code> entries on top of <code>methylation_state</code>.</td>
+</tr>
+<tr>
+<td><code>gel_percent</code></td>
+<td><code>float</code></td>
+<td><code>1.0</code></td>
+<td>Agarose concentration (% w/v, bounded <code>[0.3, 4.0]</code>) for Helling/Southern $R_f$ calculation.</td>
+</tr>
+<tr>
+<td><code>ladder</code></td>
+<td><code>str</code></td>
+<td><code>&quot;1kb_plus&quot;</code></td>
+<td>Reference DNA ladder (<code>&quot;1kb_plus&quot;</code>, <code>&quot;1kb&quot;</code>, <code>&quot;100bp&quot;</code>, <code>&quot;lambda_hindiii&quot;</code>, or comma-separated bp sizes).</td>
+</tr>
+<tr>
+<td><code>inherit_features</code></td>
+<td><code>bool</code></td>
+<td><code>true</code></td>
+<td>Remap and truncate parent <code>features</code>, <code>primers</code>, and <code>structures_3d</code> onto each fragment.</td>
+</tr>
+<tr>
+<td><code>sort_by</code></td>
+<td><code>&quot;size&quot; | &quot;position&quot;</code></td>
+<td><code>&quot;size&quot;</code></td>
+<td>Fragment output ordering (largest-first vs. 5'-to-3' parent cut coordinate order).</td>
+</tr>
+<tr>
+<td><code>dephosphorylate</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>Simulate alkaline phosphatase (CIP/rSAP) removal of 5'-phosphates on digested termini.</td>
+</tr>
+<tr>
+<td><code>deterministic</code></td>
+<td><code>bool</code></td>
+<td><code>true</code></td>
+<td>Enforce deterministic execution and ordering (inherited from <code>BaseToolSettings</code>).</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>Deterministic PRNG seed (inherited from <code>BaseToolSettings</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-runnable-examples">4. Runnable Examples<a class="header-anchor" href="#4-runnable-examples" aria-hidden="true">#</a></h2>
+<h3 id="python-api-example-digest---ligation-round-trip-preparation">Python API Example (<code>digest</code> -&gt; <code>ligation</code> round-trip preparation)<a class="header-anchor" href="#python-api-example-digest---ligation-round-trip-preparation" aria-hidden="true">#</a></h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nuklain.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">SequenceRecord</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nuklain.registry.spec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nuklain.tools.digest</span><span class="w"> </span><span class="kn">import</span> <span class="n">InputModel</span><span class="p">,</span> <span class="n">SettingsModel</span><span class="p">,</span> <span class="n">execute</span>
+
+<span class="n">construct</span> <span class="o">=</span> <span class="n">SequenceRecord</span><span class="o">.</span><span class="n">from_sequence</span><span class="p">(</span>
+    <span class="nb">id</span><span class="o">=</span><span class="s2">"nkl_syn_vector"</span><span class="p">,</span>
+    <span class="n">sequence</span><span class="o">=</span><span class="s2">"AAAAGAATTCCCCCCCGGATCCAATTTTT"</span><span class="p">,</span>
+    <span class="n">topology</span><span class="o">=</span><span class="s2">"circular"</span><span class="p">,</span>
+    <span class="n">molecule</span><span class="o">=</span><span class="s2">"DNA"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ctx</span> <span class="o">=</span> <span class="n">ActionContext</span><span class="p">(</span><span class="n">workspace_root</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">))</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">execute</span><span class="p">(</span>
+    <span class="n">InputModel</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="n">construct</span><span class="p">,</span> <span class="n">enzymes</span><span class="o">=</span><span class="p">[</span><span class="s2">"EcoRI"</span><span class="p">,</span> <span class="s2">"BamHI"</span><span class="p">]),</span>
+    <span class="n">SettingsModel</span><span class="p">(</span><span class="n">gel_percent</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">ladder</span><span class="o">=</span><span class="s2">"1kb_plus"</span><span class="p">,</span> <span class="n">sort_by</span><span class="o">=</span><span class="s2">"size"</span><span class="p">),</span>
+    <span class="n">ctx</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">([(</span><span class="n">frag</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">frag</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="n">frag</span><span class="o">.</span><span class="n">left_end</span><span class="o">.</span><span class="n">overhang_seq</span><span class="p">,</span> <span class="n">frag</span><span class="o">.</span><span class="n">rf</span><span class="p">)</span> <span class="k">for</span> <span class="n">frag</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">fragments</span><span class="p">])</span>
+</code></pre>
+<h3 id="cli-examples-nkl-digest">CLI Examples (<code>nkl digest</code>)<a class="header-anchor" href="#cli-examples-nkl-digest" aria-hidden="true">#</a></h3>
+<pre><code class="language-bash"><span class="c1"># Digest a plasmid with EcoRI and BamHI on a 1.0% agarose gel and export JSON summary</span>
+nkl<span class="w"> </span>digest<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-path<span class="w"> </span>nkl_syn_plasmid.nkl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enzymes<span class="w"> </span>EcoRI,BamHI<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--gel-percent<span class="w"> </span><span class="m">1</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ladder<span class="w"> </span>1kb_plus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-path<span class="w"> </span>digest_summary.json
+
+<span class="c1"># Simulate alkaline phosphatase (CIP) vector dephosphorylation with the lab freezer enzyme set</span>
+nkl<span class="w"> </span>digest<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input-path<span class="w"> </span>nkl_syn_plasmid.nkl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enzymes<span class="w"> </span>EcoRI,NotI<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enzyme-catalog<span class="w"> </span>configs/enzymes/lab_freezer_sample.toml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dephosphorylate<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>digested_fragments/
+</code></pre>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

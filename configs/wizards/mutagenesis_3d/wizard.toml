@@ -1,0 +1,188 @@
+# Wizard manifest for NuklAIn Site-Directed Mutagenesis & 3D Residue Mapping Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "mutagenesis_3d"
+title = "Site-Directed Mutagenesis & 3D Mapping Wizard"
+category = "editing"
+summary = "Design overlapping or back-to-back site-directed mutagenesis primers from codon or DNA edits, construct the annotated mutant plasmid, and map mutated residues into 3D Mol* coordinates."
+version = "0.1.0"
+icon = "atom"
+driver = "builtin"
+handler = "mutagenesis_3d"
+tags = ["sdm", "mutagenesis", "3d", "molstar", "primers"]
+
+[[steps]]
+id = "construct"
+title = "Select Construct & Mode"
+description = "Choose the target plasmid and specify amino-acid codon swap or direct nucleotide editing."
+field_ids = ["construct", "edit_mode", "cds_feature_id"]
+
+[[steps]]
+id = "configure"
+title = "Specify Mutation & Primers"
+description = "Enter residue/codon target, batch scan range, or nucleotide coordinates and choose SDM primer topology."
+field_ids = [
+  "residue_index",
+  "target_aa",
+  "residue_range",
+  "plate_format",
+  "mutation_pos",
+  "mutation_end",
+  "alt_sequence",
+  "sdm_style",
+  "product_name",
+]
+
+[[fields]]
+id = "construct"
+label = "Target Construct"
+type = "construct"
+required = true
+step_id = "construct"
+
+[[fields]]
+id = "edit_mode"
+label = "Mutation Input Mode"
+type = "select"
+default = "codon_swap"
+options = ["codon_swap", "nucleotide_edit", "alanine_scan", "site_saturation"]
+step_id = "construct"
+
+[[fields]]
+id = "cds_feature_id"
+label = "CDS Feature ID (optional)"
+type = "text"
+required = false
+default = ""
+step_id = "construct"
+
+[[fields]]
+id = "residue_index"
+label = "1-Based Residue Index"
+type = "integer"
+required = false
+min = 1
+step_id = "configure"
+
+[[fields]]
+id = "target_aa"
+label = "Target Amino Acid (1-letter or *)"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[fields]]
+id = "residue_range"
+label = "Batch Residue Range (e.g. 2-5 or 2,4,6)"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[fields]]
+id = "plate_format"
+label = "Batch Plate Format (96 / 384)"
+type = "select"
+required = false
+default = "96"
+options = ["96", "384"]
+step_id = "configure"
+
+[[fields]]
+id = "mutation_pos"
+label = "DNA Mutation Start (0-based bp)"
+type = "integer"
+required = false
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "mutation_end"
+label = "DNA Mutation End (0-based exclusive)"
+type = "integer"
+required = false
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "alt_sequence"
+label = "Replacement DNA Bases"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[fields]]
+id = "sdm_style"
+label = "SDM Primer Geometry"
+type = "select"
+default = "overlapping"
+options = ["overlapping", "back_to_back"]
+step_id = "configure"
+
+[[fields]]
+id = "product_name"
+label = "Mutant Construct Name"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[outputs]]
+id = "mutant_construct"
+title = "Mutant Construct"
+kind = "construct"
+
+[[outputs]]
+id = "sdm_primers"
+title = "SDM Primers"
+kind = "table"
+
+[[outputs]]
+id = "residue_3d_mapping"
+title = "Codon & 3D Residue Mapping"
+kind = "table"
+
+[[outputs]]
+id = "molstar_highlights"
+title = "3D Mol* Residue Highlights"
+kind = "molstar_3d"
+
+[[outputs]]
+id = "plate_heatmap"
+title = "Batch Mutagenesis Plate Heatmap"
+kind = "plate_heatmap"
+
+[[outputs]]
+id = "mutagenesis_oligos_csv"
+title = "Batch Mutagenesis Oligo Plate CSV"
+kind = "csv"
+
+[settings_schema.polymerase]
+type = "string"
+options = ["Q5", "Phusion", "Taq", "Platinum_II"]
+
+[settings_schema.target_tm]
+type = "number"
+min = 45.0
+max = 75.0
+unit = "C"
+
+[settings_schema.sdm_style]
+type = "string"
+options = ["overlapping", "back_to_back"]
+
+[settings_schema.genetic_code]
+type = "integer"
+min = 1
+max = 33
+
+[settings_schema.highlight_color]
+type = "string"
+
+[settings_schema.neighbor_radius_angstrom]
+type = "number"
+min = 2.0
+max = 20.0
+unit = "A"

@@ -1,0 +1,95 @@
+# Classic vivid molecular biology plasmid map preset for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+name = "snapgene_classic"
+description = "Vivid plasmid map theme with bright saturated feature arrows, bold backbone, and crisp callout leaders."
+default_view_mode = "circular"
+
+[canvas]
+width = 1080.0
+height = 860.0
+padding = 36.0
+dpi = 150
+background = "#FFFFFF"
+surface = "#F8FAFC"
+border = "#94A3B8"
+text_primary = "#111827"
+text_secondary = "#374151"
+axis_stroke = "#1F2937"
+leader_stroke = "#4B5563"
+leader_width = 1.1
+tick_stroke = "#4B5563"
+
+[typography]
+font_family = "DejaVu Sans, Liberation Sans, Arial, sans-serif"
+mono_font_family = "DejaVu Sans Mono, Liberation Mono, monospace"
+title_size = 18.0
+subtitle_size = 11.5
+label_size = 10.5
+tick_size = 9.0
+sequence_size = 11.0
+gel_label_size = 10.0
+
+[circular]
+backbone_radius = 195.0
+feature_ring_radius = 195.0
+feature_track_width = 17.0
+feature_track_gap = 5.5
+primer_ring_offset = 22.0
+tick_length = 7.0
+callout_offset = 58.0
+hemisphere_margin = 26.0
+max_ring_lanes = 4
+
+[linear]
+track_height = 18.0
+track_gap = 8.0
+ruler_height = 30.0
+lane_height = 19.0
+primer_height = 13.0
+enzyme_row_height = 19.0
+max_feature_lanes = 8
+
+[sequence]
+bases_per_row = 80
+row_height = 56.0
+char_width = 8.2
+annotation_track_height = 13.0
+max_rows = 40
+
+[gel]
+gel_background = "#090D16"
+well_color = "#1E293B"
+band_color = "#F8FAFC"
+ladder_band_color = "#60A5FA"
+lane_width = 58.0
+lane_gap = 24.0
+top_margin = 78.0
+bottom_margin = 44.0
+gel_percent = 1.0
+min_bp = 100
+max_bp = 15000
+
+[solver]
+label_padding_x = 4.5
+label_padding_y = 2.5
+min_slot_gap = 4.0
+callout_column_gap = 20.0
+max_iterations = 400
+allow_canvas_expansion = true
+char_width_factor = 0.62
+
+[palette]
+CDS = "#FACC15"
+promoter = "#22C55E"
+terminator = "#EF4444"
+rep_origin = "#38BDF8"
+primer_bind = "#A855F7"
+misc_feature = "#94A3B8"
+rbs = "#FB923C"
+gene = "#EAB308"
+regulatory = "#14B8A6"
+protein_bind = "#EC4899"
+primer = "#9333EA"
+enzyme = "#1E40AF"
+default = "#64748B"

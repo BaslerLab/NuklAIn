@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn — Wave 5 Architecture, UI Simplification, Agentic Harness &amp; Extensible Cloning Plan</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/dev_history/wave5_plan.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-wave-5-architecture-ui-simplification-agentic-harness-extensible-cloning-plan">NuklAIn — Wave 5 Architecture, UI Simplification, Agentic Harness &amp; Extensible Cloning Plan</a></li>
+      <li class="toc-item toc-level-2"><a href="#1-executive-summary-wave-5-goals">1. Executive Summary &amp; Wave 5 Goals</a></li>
+      <li class="toc-item toc-level-2"><a href="#2-empirical-incident-crash-post-mortem-inc-001inc-008-documentation-audit">2. Empirical Incident &amp; Crash Post-Mortem (INC-001–INC-008) &amp; Documentation Audit</a></li>
+      <li class="toc-item toc-level-3"><a href="#existing-documentation-audit-tracking-upgrades">Existing Documentation Audit &amp; Tracking Upgrades</a></li>
+      <li class="toc-item toc-level-2"><a href="#3-pillar-1-simplified-canvas-first-ui-shell-bottom-tabs-100-toml-visuals">3. Pillar 1 — Simplified Canvas-First UI Shell, Bottom Tabs &amp; 100% TOML Visuals</a></li>
+      <li class="toc-item toc-level-3"><a href="#31-shell-simplification-panel-ergonomics">3.1 Shell Simplification &amp; Panel Ergonomics</a></li>
+      <li class="toc-item toc-level-3"><a href="#32-auto-expiring-notifications-notifications-in-configsuisettingstoml">3.2 Auto-Expiring Notifications ([notifications] in configs/ui_settings.toml)</a></li>
+      <li class="toc-item toc-level-3"><a href="#33-complete-plain-text-toml-externalization-configsuitoml">3.3 Complete Plain-Text TOML Externalization (configs/ui_*.toml)</a></li>
+      <li class="toc-item toc-level-2"><a href="#4-pillar-2-automated-settings-cycle-visual-visibility-harness-nkl-ui-audit">4. Pillar 2 — Automated Settings-Cycle &amp; Visual Visibility Harness (nkl ui audit)</a></li>
+      <li class="toc-item toc-level-2"><a href="#5-pillar-3-universal-dna-clickability-2-click-digest-8-context-menus">5. Pillar 3 — Universal DNA Clickability, 2-Click Digest &amp; 8 Context Menus</a></li>
+      <li class="toc-item toc-level-2"><a href="#6-pillar-4-scalable-pilot-1---scale-all-cloning-wizards-modular-modifiers">6. Pillar 4 — Scalable &quot;Pilot-1 -&gt; Scale-All&quot; Cloning Wizards &amp; Modular Modifiers</a></li>
+      <li class="toc-item toc-level-3"><a href="#61-universal-2-stage-engine-pilotone---batchscale">6.1 Universal 2-Stage Engine (pilot_one -&gt; batch_scale)</a></li>
+      <li class="toc-item toc-level-3"><a href="#62-new-flexible-toml-wizards-configswizards-wave-5-total-12-wizards">6.2 New Flexible TOML Wizards (configs/wizards/, Wave 5 Total = 12 Wizards)</a></li>
+      <li class="toc-item toc-level-2"><a href="#7-pillar-5-comprehensive-cloning-lineage-visualization-protocol-export">7. Pillar 5 — Comprehensive Cloning Lineage Visualization &amp; Protocol Export</a></li>
+      <li class="toc-item toc-level-2"><a href="#8-pillar-6-declarative-configsagentsmd-zero-sequence-fred-harness-live-mcp-control">8. Pillar 6 — Declarative configs/agents/*.md, Zero-Sequence Fred Harness &amp; Live MCP Control</a></li>
+      <li class="toc-item toc-level-3"><a href="#81-declarative-configsagentsmd-subagent-provider-system-nuklainagents">8.1 Declarative configs/agents/*.md Subagent &amp; Provider System (nuklain.agents)</a></li>
+      <li class="toc-item toc-level-3"><a href="#82-native-fred-vs-external-mcp-design-choice">8.2 Native Fred vs. External MCP Design Choice</a></li>
+      <li class="toc-item toc-level-3"><a href="#83-new-agentic-tools-guards-context-firewall-15k-tokens-guaranteed">8.3 New Agentic Tools, Guards &amp; Context Firewall (&lt;= 15k Tokens Guaranteed)</a></li>
+      <li class="toc-item toc-level-2"><a href="#9-multi-phase-execution-roadmap-test-matrix-ready-for-swarm-dispatch">9. Multi-Phase Execution Roadmap &amp; Test Matrix (Ready for Swarm Dispatch)</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-wave-5-architecture-ui-simplification-agentic-harness-extensible-cloning-plan">NuklAIn — Wave 5 Architecture, UI Simplification, Agentic Harness &amp; Extensible Cloning Plan<a class="header-anchor" href="#nuklain-wave-5-architecture-ui-simplification-agentic-harness-extensible-cloning-plan" aria-hidden="true">#</a></h1>
+<p><a href="plan.html">Architecture &amp; Swarm Plan</a> · <a href="ui_plan.html">Wave 4 UI &amp; Wizards Plan</a> · <a href="progress.html">Development Progress &amp; Wave Log</a> · <a href="../../README.html">Repository README</a> · <a href="../waves/wave_0.html">Wave 0</a> · <a href="../waves/wave_1.html">Wave 1</a> · <a href="../waves/wave_2.html">Wave 2</a> · <a href="../waves/wave_3.html">Wave 3</a> · <a href="../waves/wave_4_ui.html">Wave 4</a> · <a href="wave6_plan.html">Wave 6 Plan</a></p>
+<div class="alert alert-note" role="note">
+  <div class="alert-title">Note</div>
+  <div class="alert-body"><p><strong>Document Status:</strong> Reference specification locked for <strong>Wave 5</strong> after empirical log auditing, live Fred testing, UI UX inspection, and brainstorming. <strong>No Wave 5 application code is modified yet</strong> — this blueprint guides the Wave 5 parallel coding swarm and automated verification gates.</p>
+</div>
+</div>
+<hr />
+<h2 id="1-executive-summary-wave-5-goals">1. Executive Summary &amp; Wave 5 Goals<a class="header-anchor" href="#1-executive-summary-wave-5-goals" aria-hidden="true">#</a></h2>
+<p>While Wave 4 delivered the foundational plain-text TOML UI config, 8 cloning wizards, atomic <code>ChangeJournal</code>, Bubblewrap (<code>bwrap</code>) runner, and initial desktop workbench shell, real-world usage exposed critical bottlenecks in <strong>visual clarity</strong>, <strong>panel ergonomics</strong>, <strong>Fred token consumption (&gt;100k tokens)</strong>, <strong>thinking-loop stalls</strong>, <strong>crash logging</strong>, and <strong>genome-scale wizard automation</strong>.</p>
+<p>Wave 5 addresses every failure end-to-end across six integrated pillars:</p>
+<ol>
+<li><strong>Canvas-First Simplified Workbench UI &amp; 100% TOML Visuals:</strong> Replace 7 stacked horizontal chrome bars with a clean <strong>36 px Top Bar</strong> (menu bar + <strong>Open Constructs dropdown switcher</strong> + search + visibility toggles), a hideable <strong>44 px Left Tool Icon Rail</strong> with toggleable flyout drawers, a <strong>32 px Bottom View Switcher Bar</strong>, universal scrollability (<code>min-height: 0; overflow: auto</code>), <strong>100% hideable panels (including Fred Copilot -&gt; <code>0 px</code>)</strong>, clamping drag-resizers on every boundary, auto-expiring toast notifications, default hidden complement strand (<code>show_complement_strand = false</code>), and zero hardcoded colors or dimensions in <code>.ts</code>/<code>.css</code>.</li>
+<li><strong>Automated Settings-Cycle &amp; Visual Visibility Harness (<code>nkl ui audit</code>):</strong> Inspect live DOM bounding boxes, zero-clipping invariants, hit-test unobstructed clickability (<code>elementFromPoint</code>), canvas pixel shifts upon TOML palette/setting edits, and viewport responsiveness across <code>1024x768</code>, <code>1280x720</code>, and <code>1920x1080</code>.</li>
+<li><strong>Universal DNA Clickability, 2-Click Digest &amp; 8 Context Menus:</strong> Make every annotation on Circular, Linear, and Sequence views clickable/hoverable (including outer restriction enzyme labels + cut ticks), add <strong>2-Click Restriction Digest</strong>, and implement 8 rich right-click context menus (including virtual gel band extraction &amp; instant feature recoloring).</li>
+<li><strong>Scalable &quot;Pilot-1 -&gt; Scale-All&quot; Cloning Wizards &amp; Modular Sequence Modifiers:</strong> Support bacterial whole-genome or multi-locus cloning (<code>genome_orf_library</code>) where biologists preview/validate <strong>1 representative gene first</strong> (showing assembled map, junction translation, oligos, and warnings) and then scale identically to <strong>all $N$ annotated genes</strong> across 96/384-well plates — engineered with a declarative modifier pipeline (<code>start</code>/<code>stop</code> stripping, start normalization, tag fusion, future secretion-signal hooks).</li>
+<li><strong>Comprehensive Cloning Pedigree &amp; Provenance Visualization + On-Demand Protocol Export:</strong> Subway-style mini-plasmid pedigree graph, <strong>Color-by-Ancestor Provenance</strong> ring mode highlighting seam junctions, visual node-to-node ring/sequence diff, and deterministic bench protocol / <em>&quot;Materials &amp; Methods&quot;</em> export when requested.</li>
+<li><strong>Declarative <code>configs/agents/*.md</code> Harness, Zero-Sequence Context Firewall, <code>agy</code>/<code>opencode</code> Support &amp; Live <code>nkl mcp --attach-ui</code>:</strong> Fix the WebSocket Stop/Reset deadlock, cut turn-0 tool schema overhead from <code>~42k</code> to <code>&lt; 3.5k</code> tokens, prevent raw DNA dumping via handle-first <code>ResultCompactor</code> + <code>seq_inspect</code> + <code>NoRawDnaWriteGuard</code>, support env-var API keys alongside declarative <code>.md</code>-defined CLI subagents (<code>agy</code>, <code>opencode</code>, and <code>bwrap</code> wrappers), attach external MCP harnesses directly to a running UI session, and document all crashes and incidents transparently.</li>
+</ol>
+<hr />
+<h2 id="2-empirical-incident-crash-post-mortem-inc-001inc-008-documentation-audit">2. Empirical Incident &amp; Crash Post-Mortem (<code>INC-001</code>–<code>INC-008</code>) &amp; Documentation Audit<a class="header-anchor" href="#2-empirical-incident-crash-post-mortem-inc-001inc-008-documentation-audit" aria-hidden="true">#</a></h2>
+<p>Inspecting source files and anonymous execution telemetry in <code>.nuklain/execution.jsonl*</code> identified the exact mechanical causes behind every observed failure:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Incident</th>
+<th style="text-align:left">Observed Symptom</th>
+<th style="text-align:left">Verified Root Cause in Code &amp; Logs</th>
+<th style="text-align:left">Wave 5 Permanent Fix &amp; Regression Guard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>INC-001</code></strong></td>
+<td style="text-align:left"><strong>42k tokens consumed before Turn 1 starts</strong></td>
+<td style="text-align:left"><code>build_openai_tools()</code> (<code>fred.py</code>) embeds 15 full copies of <code>SequenceRecord</code> JSON <code>$defs</code> across tool schemas (<strong>168,262 chars / ~42,065 tokens</strong>).</td>
+<td style="text-align:left"><code>build_compact_agent_tools()</code> uses compact string handles (<code>construct_id</code>, <code>path</code>, ranges) and deduplicated schemas (<strong>target <code>&lt; 3,500</code> tokens</strong>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>INC-002</code></strong></td>
+<td style="text-align:left"><strong>&gt;100k token overload, multi-MB JSONL lines &amp; OOM risk</strong></td>
+<td style="text-align:left"><code>fred.py</code> appends full <code>res.model_dump(mode=&quot;json&quot;)</code> (including <code>replay_spec</code> and full <code>output.record</code>) into <code>_messages</code>; <code>.nuklain/execution.jsonl.5</code> logged a <strong>29,551,140-byte</strong> <code>primer_design</code> record and <strong>80–131 KB</strong> routine calls.</td>
+<td style="text-align:left"><code>ResultCompactor</code> strips <code>replay_spec</code> and replaces full <code>SequenceRecord</code> payloads with <code>&lt; 400</code>-token <code>ConstructDigestCard</code> summaries; <code>ExecutionRecorder</code> stores large inputs in content-addressed <code>.nuklain/blobs/&lt;sha256&gt;.json</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>INC-003</code></strong></td>
+<td style="text-align:left"><strong>vLLM HTTP 400 / context overflow on local models</strong></td>
+<td style="text-align:left"><code>configs/llm_profiles.toml</code> sets <code>max_tokens = 131072</code> and <code>fred.py</code> forwards it verbatim without subtracting <code>prompt_tokens</code>.</td>
+<td style="text-align:left">Preflight token budget estimator clamps <code>max_tokens = max(512, min(profile.max_tokens, model_ctx_limit - est_prompt_tokens - safety_margin))</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>INC-004</code></strong></td>
+<td style="text-align:left"><strong>LLM stuck in <code>&lt;think&gt;</code> loop; <code>Stop</code>/<code>Reset</code> buttons unresponsive</strong></td>
+<td style="text-align:left"><code>/ws/fred</code> in <code>daemon/server.py</code> runs <code>await websocket.receive_json()</code> in the <strong>same</strong> coroutine that <code>async for</code> awaits <code>agent.stream_turn()</code>, so <code>stop</code>/<code>reset</code> WS frames sit unread until streaming ends; no thinking-loop guard exists.</td>
+<td style="text-align:left">Dual-task WS dispatcher (<code>reader_task</code> + cancellable <code>runner_task</code>) + out-of-band <code>POST /api/fred/stop</code> &amp; <code>/reset</code> (<code>&lt; 50 ms</code> cancellation) + <code>ReasoningLoopGuard</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>INC-005</code></strong></td>
+<td style="text-align:left"><strong>UI sluggishness &amp; crashes on backticks / formatting</strong></td>
+<td style="text-align:left"><code>fred.py</code> calls bare <code>json.loads()</code> on fenced <code>```json</code> tool arguments; <code>fred_dock.ts</code> re-parses full <code>currentReasoningText</code> Markdown on every token ($O(N^2)$); regex scanning in <code>markdown_render.ts</code> backtracks on unclosed delimiters.</td>
+<td style="text-align:left">Fence-tolerant JSON parser in <code>fred.py</code>, <code>requestAnimationFrame</code>-throttled append-only streaming in <code>fred_dock.ts</code>, and linear-time safe Markdown tokenizer with unit fuzzing (<code>100 KB</code> unbalanced backticks <code>&lt; 15 ms</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>INC-006</code></strong></td>
+<td style="text-align:left"><strong>WebSocket frame overflow / lag when sending prompts on large constructs</strong></td>
+<td style="text-align:left"><code>fred_dock.ts</code> forwards <strong>both</strong> <code>records</code> AND <code>open_records</code> in every WS <code>prompt</code> payload instead of referencing already-synced daemon construct hashes.</td>
+<td style="text-align:left">Delta sync via <code>sha256</code> handle inventory; <code>prompt</code> frames only send <code>[construct_id, sha256]</code> + selection/UI focus metadata (<code>&lt; 2 KB</code>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>INC-007</code></strong></td>
+<td style="text-align:left"><strong>Cramped panels, unscrollable clipped views, unclickable enzyme labels &amp; immortal toasts</strong></td>
+<td style="text-align:left">7 stacked chrome bars consume ~280 px vertically; inner panes lack <code>min-height: 0; overflow: auto</code>; <code>hitTestCircularCut</code> ignores text labels; toast stack in <code>main.ts</code> has no auto-dismiss timer.</td>
+<td style="text-align:left">2-bar shell + bottom view tabs + collapsible left icon rail, universal flex scrolling, full label bounding-box hit-testing, and configurable <code>[notifications]</code> auto-expiry timers.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>INC-008</code></strong></td>
+<td style="text-align:left"><strong>Hardcoded visual styles ignore TOML settings</strong></td>
+<td style="text-align:left"><code>FEATURE_COLORS</code>, complement strand visibility (<code>3'</code> row), stroke widths, and canvas colors are hardcoded in <code>circular_map.ts</code>, <code>linear_map.ts</code>, and <code>sequence_editor.ts</code>.</td>
+<td style="text-align:left">Move 100% of colors, stroke widths, fonts, visibility flags, and complement default (<code>false</code>) to <code>configs/ui_*.toml</code> + enforce via <code>nkl ui audit</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="existing-documentation-audit-tracking-upgrades">Existing Documentation Audit &amp; Tracking Upgrades<a class="header-anchor" href="#existing-documentation-audit-tracking-upgrades" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Verified Present &amp; Synced:</strong> <a href="plan.html">plan.md</a>, <a href="ui_plan.html">ui_plan.md</a>, <a href="progress.html">progress.md</a>, <a href="../../README.html">README.md</a>, and <a href="../waves/wave_0.html">wave_0.md</a> through <a href="../waves/wave_4_ui.html">wave_4_ui.md</a> (<code>43</code> <code>.md</code>/<code>.html</code> pairs synced cleanly in Wave 4).</li>
+<li><strong>Hygiene &amp; Tracking Gaps Fixed in Wave 5 (<code>Phase 5.0</code>):</strong>
+<ol>
+<li>Add <code>Agents_Scripts/</code> to <code>.gitignore</code>, <code>scripts/md_to_html.py</code> (<code>IGNORED_DIRS</code>), and <code>scripts/check_attribution_and_docs.py</code> (<code>SKIP_DIRS</code>) so user reference scratch scripts do not pollute attribution checks.</li>
+<li>Create <strong><a href="../incidents_and_fixes.html">docs/incidents_and_fixes.md</a></strong> (<code>INC-001</code>–<code>INC-008</code> permanent post-mortem + automatic crash writer <code>.nuklain/crashes.jsonl</code>).</li>
+<li>Create <strong><a href="../agentic_mcp_guide.html">docs/agentic_mcp_guide.md</a></strong> documenting CLI/MCP parity, <code>configs/agents/*.md</code>, <code>bwrap</code> execution, and live UI attachment.</li>
+<li>Standardize forward/backward navigation headers across <code>docs/waves/wave_0.md</code>..<code>wave_5.md</code>, add <code>Wave 4</code> verified full-suite pass total (<code>286 passed</code>), and maintain live <strong>Wave 5</strong> progress inside <a href="progress.html">progress.md</a> &amp; <a href="../waves/wave_5.html">docs/waves/wave_5.md</a>.</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h2 id="3-pillar-1-simplified-canvas-first-ui-shell-bottom-tabs-100-toml-visuals">3. Pillar 1 — Simplified Canvas-First UI Shell, Bottom Tabs &amp; 100% TOML Visuals<a class="header-anchor" href="#3-pillar-1-simplified-canvas-first-ui-shell-bottom-tabs-100-toml-visuals" aria-hidden="true">#</a></h2>
+<figure class="visual-diagram">
+<svg viewBox="0 0 1120 660" width="1120" height="660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NuklAIn Wave 5 Simplified Canvas-First Workbench Architecture">
+  <defs>
+    <linearGradient id="w5Hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <marker id="w5Arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+  <!-- Outer Shell -->
+  <rect x="8" y="8" width="1104" height="644" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Single 36px Top Bar -->
+  <rect x="8" y="8" width="1104" height="36" rx="10" fill="url(#w5Hdr)"/>
+  <rect x="8" y="28" width="1104" height="16" fill="url(#w5Hdr)"/>
+  <text x="24" y="31" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#38BDF8">NuklAIn</text>
+  <text x="98" y="30" font-family="system-ui, sans-serif" font-size="12" fill="#E2E8F0">File   Edit   View   Cloning   Wizards   Tools   Fred   Help</text>
+  <!-- Open Construct Dropdown Switcher (replaces Left Open Constructs box) -->
+  <rect x="468" y="13" width="238" height="25" rx="6" fill="#1E3A8A" stroke="#60A5FA"/>
+  <text x="480" y="30" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#EFF6FF">CIRC pSynReporter (2.4 kb)  [v]  [+]</text>
+  <!-- Top Right Compact Controls -->
+  <rect x="718" y="14" width="132" height="24" rx="5" fill="#334155" stroke="#475569"/>
+  <text x="728" y="30" font-family="ui-monospace, monospace" font-size="11" fill="#CBD5E1">Ctrl+K Palette</text>
+  <rect x="858" y="14" width="66" height="24" rx="5" fill="#334155" stroke="#475569"/>
+  <text x="870" y="30" font-family="system-ui, sans-serif" font-size="11" fill="#E2E8F0">Split</text>
+  <rect x="932" y="14" width="76" height="24" rx="5" fill="#059669"/>
+  <text x="942" y="30" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Undo (2)</text>
+  <rect x="1016" y="14" width="84" height="24" rx="5" fill="#0284C7"/>
+  <text x="1028" y="30" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Fred [Hide]</text>
+  <!-- 44px Left Tool Icon Rail (Hideable) -->
+  <rect x="8" y="44" width="44" height="548" fill="#E2E8F0" stroke="#CBD5E1"/>
+  <rect x="14" y="54" width="32" height="30" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="30" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0284C7">Files</text>
+  <rect x="14" y="92" width="32" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="111" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">Wiz</text>
+  <rect x="14" y="130" width="32" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">Cut</text>
+  <rect x="14" y="168" width="32" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="187" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">PCR</text>
+  <rect x="14" y="206" width="32" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="225" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">Ann</text>
+  <rect x="14" y="244" width="32" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="263" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">Net</text>
+  <rect x="14" y="282" width="32" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="301" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">Hist</text>
+  <rect x="14" y="514" width="32" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="533" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">TOML</text>
+  <rect x="14" y="552" width="32" height="30" rx="6" fill="#CBD5E1" stroke="#94A3B8"/>
+  <text x="30" y="571" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E293B">&lt;&lt;</text>
+  <!-- Optional Left Tool Flyout Drawer (shown for Files/Tools) -->
+  <rect x="52" y="44" width="168" height="548" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="52" y="44" width="168" height="26" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="62" y="61" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155">FILES &amp; TOOLS</text>
+  <text x="202" y="61" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748B">x</text>
+  <rect x="60" y="78" width="152" height="24" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="72" y="94" font-family="system-ui, sans-serif" font-size="11" fill="#1D4ED8">Upload / Drag &amp; Drop</text>
+  <text x="62" y="124" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F172A">Workspace Scroll Area</text>
+  <text x="62" y="144" font-family="ui-monospace, monospace" font-size="10.5" fill="#334155">* pSynReporter.nkl</text>
+  <text x="62" y="162" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">  ecoli_syn_chr.gb</text>
+  <text x="62" y="180" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">  pET28a_entry.nkl</text>
+  <rect x="60" y="200" width="152" height="56" rx="5" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="70" y="218" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Quick Wizards</text>
+  <text x="70" y="236" font-family="system-ui, sans-serif" font-size="10" fill="#0369A1">- Whole Genome ORFs</text>
+  <text x="70" y="250" font-family="system-ui, sans-serif" font-size="10" fill="#0369A1">- 2-Click PCR / Digest</text>
+  <!-- Resizer 1 -->
+  <rect x="220" y="44" width="6" height="548" fill="#E2E8F0"/>
+  <line x1="223" y1="295" x2="223" y2="335" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Main Canvas Area (No Stacked Bars!) -->
+  <rect x="226" y="44" width="548" height="516" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <!-- Slim 26px Contextual Overlay Strip -->
+  <rect x="226" y="44" width="548" height="26" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="236" y="61" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Layers: [Features] [Enzymes: Unique] [Primers] [Ancestors]   |   Complement 3': OFF (ui_settings.toml)</text>
+  <!-- Primary Canvas Map / Clickable Annotations -->
+  <circle cx="496" cy="296" r="142" fill="none" stroke="#334155" stroke-width="3"/>
+  <!-- Clickable Feature Arc -->
+  <path d="M 496 154 A 142 142 0 0 1 638 296" fill="none" stroke="#2563EB" stroke-width="14"/>
+  <text x="588" y="198" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">synGFP (click / r-click)</text>
+  <!-- Clickable Primer Arrow -->
+  <path d="M 484 134 A 162 162 0 0 1 542 141" fill="none" stroke="#0284C7" stroke-width="3.5" marker-end="url(#w5Arrow)"/>
+  <text x="488" y="124" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0369A1">synGFP_F</text>
+  <!-- Clickable Outer Enzyme Label -->
+  <line x1="358" y1="260" x2="322" y2="250" stroke="#DC2626" stroke-width="1.5"/>
+  <rect x="252" y="238" width="70" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="287" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#B91C1C">EcoRI 186</text>
+  <line x1="598" y1="395" x2="624" y2="420" stroke="#DC2626" stroke-width="1.5"/>
+  <rect x="618" y="418" width="78" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="657" y="432" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#B91C1C">BamHI 931</text>
+<p><text x="496" y="290" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">pSynReporter</text>
+<text x="496" y="310" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#475569">2,400 bp circular</text></p>
+  <!-- 2-Click Digest / PCR Contextual Pill -->
+  <rect x="242" y="476" width="516" height="28" rx="6" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="254" y="494" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">2-Click Digest Armed: EcoRI (186) + BamHI (931) -&gt; 745 bp &amp; 1,655 bp   [Simulate Digest] [Gel]</text>
+  <!-- Auto-Expiring Notification Toast (Bottom-Right) -->
+  <rect x="528" y="512" width="234" height="38" rx="7" fill="#0F172A" fill-opacity="0.92" stroke="#38BDF8"/>
+  <text x="540" y="529" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#34D399">Saved pSynReporter.nkl</text>
+  <text x="540" y="543" font-family="system-ui, sans-serif" font-size="9.5" fill="#94A3B8">Auto-dismisses in 4.0s (hover pauses)</text>
+  <text x="748" y="530" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">x</text>
+  <!-- 32px Bottom View Switcher Bar -->
+  <rect x="226" y="560" width="548" height="32" fill="#E2E8F0" stroke="#CBD5E1"/>
+  <rect x="234" y="564" width="52" height="24" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="260" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0369A1">Map</text>
+  <rect x="292" y="564" width="54" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="319" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Linear</text>
+  <rect x="352" y="564" width="66" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="385" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Sequence</text>
+  <rect x="424" y="564" width="64" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="456" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Enzymes</text>
+  <rect x="494" y="564" width="58" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="523" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Primers</text>
+  <rect x="558" y="564" width="44" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="580" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Gel</text>
+  <rect x="608" y="564" width="60" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="638" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Lineage</text>
+  <rect x="674" y="564" width="40" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="694" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">3D</text>
+  <rect x="720" y="564" width="48" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="744" y="580" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Plate</text>
+  <!-- Resizer 2 (Fred Panel) -->
+  <rect x="774" y="44" width="6" height="548" fill="#E2E8F0"/>
+  <line x1="777" y1="295" x2="777" y2="335" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Hideable Fred Copilot Panel (0px when closed) -->
+  <rect x="780" y="44" width="332" height="548" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="780" y="44" width="332" height="30" fill="#EFF6FF" stroke="#CBD5E1"/>
+  <text x="792" y="63" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Fred Copilot</text>
+  <rect x="886" y="49" width="122" height="20" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="894" y="63" font-family="ui-monospace, monospace" font-size="10" fill="#1D4ED8">agent: agy-pro [v]</text>
+  <rect x="1084" y="49" width="20" height="20" rx="4" fill="#DBEAFE"/>
+  <text x="1094" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E40AF">x</text>
+  <rect x="788" y="80" width="316" height="26" fill="#F8FAFC"/>
+  <rect x="788" y="80" width="76" height="22" rx="4" fill="#FEE2E2" stroke="#EF4444"/>
+  <text x="826" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">Stop Now</text>
+  <rect x="870" y="80" width="60" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="900" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">Reset</text>
+  <text x="942" y="95" font-family="ui-monospace, monospace" font-size="10" fill="#059669">Budget: 3.8k / 131k</text>
+  <rect x="788" y="114" width="316" height="390" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="796" y="124" width="300" height="44" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="806" y="141" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#065F46">seq_inspect(overview)  2.1ms  190 tok</text>
+  <text x="806" y="157" font-family="ui-monospace, monospace" font-size="10" fill="#047857">wizard_run(genome_orf_library)  pilot: ok</text>
+  <text x="798" y="190" font-family="system-ui, sans-serif" font-size="11" fill="#0F172A">Piloted dnaA into pET28a via Gibson</text>
+  <text x="798" y="206" font-family="system-ui, sans-serif" font-size="11" fill="#0F172A">(in-frame 1..1404, 0 stops). Ready to scale?</text>
+  <rect x="788" y="512" width="316" height="72" rx="6" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="798" y="532" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">Ask Fred via tools (handles only, no raw DNA)...</text>
+  <rect x="1044" y="556" width="52" height="22" rx="4" fill="#0284C7"/>
+  <text x="1070" y="571" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#FFFFFF">Send</text>
+  <!-- 26px Slim Status Footer -->
+  <rect x="8" y="592" width="1104" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="20" y="616" font-family="ui-monospace, monospace" font-size="10.5" fill="#334155">Active: pSynReporter (2,400 bp circular) | Sel: 200..920 (721 bp) | 3D: A:42 | Layout saved to configs/ui_settings.toml</text>
+  <text x="20" y="638" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">Developed with Google Antigravity by Marek Basler -- Biozentrum, University of Basel | Daemon OK | Notifications: 0 unread</text>
+</svg>
+<figcaption><strong>Figure 1.</strong> Simplified Wave 5 Workbench Shell: 36 px top bar with Open Constructs dropdown switcher, hideable 44 px Left Tool Icon Rail + collapsible flyout, unobstructed scrollable main canvas, 32 px Bottom View Switcher, 100% hideable Fred Copilot (`0 px` when dismissed), auto-expiring toast stack, and live token budget readout.</figcaption>
+</figure>
+<h3 id="31-shell-simplification-panel-ergonomics">3.1 Shell Simplification &amp; Panel Ergonomics<a class="header-anchor" href="#31-shell-simplification-panel-ergonomics" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Remove Cluttered Inner Bars &amp; Left Open-Construct List:</strong>
+<ul>
+<li>Replace the dual top toolbars (<code>MenuBar</code> + <code>topBar</code> + <code>constructBar</code> + <code>statusStrip</code> + <code>layerStrip</code> + inner <code>pane-tabs</code> = ~280 px) with a <strong>36 px Top Header</strong> (<code>Menu Bar</code> + <strong><code>Open Constructs [v] [+] </code> Dropdown Switcher</strong> + <code>⌘K</code> + <code>Split</code> + <code>Undo</code> + <code>Fred</code>) and an optional <strong>26 px Layer Strip</strong> inside map/sequence views.</li>
+<li>Move open constructs into the Top Switcher + <code>File -&gt; Open Constructs...</code> menu (<code>Alt+1..9</code>, <code>Ctrl+Tab</code>).</li>
+<li>Convert the left sidebar into a <strong>44 px Icon Activity Rail</strong> (<code>Files</code>, <code>Wizards</code>, <code>Enzymes</code>, <code>Primers</code>, <code>Annotate</code>, <code>Fetch/BLAST</code>, <code>Campaigns</code>, <code>History/Journal</code>, <code>UI Settings</code>) that opens a cleanly scrollable <strong>Flyout Drawer</strong> on demand and collapses to <code>0 px</code> via <code>View -&gt; Hide Activity Rail</code>.</li>
+</ul>
+</li>
+<li><strong>Bottom View Switcher (<code>[layout] view_tabs_position = &quot;bottom&quot;</code>):</strong>
+<ul>
+<li>Renders clean tabs along the bottom of the workspace: <code>Map</code> · <code>Linear</code> · <code>Sequence</code> · <code>Enzymes</code> · <code>Primers</code> · <code>Features</code> · <code>Virtual Gel</code> · <code>Lineage</code> · <code>3D</code> · <code>Plate QC</code>.</li>
+<li><code>Click</code> activates in main canvas; <code>Shift+Click</code> or right-click <em>&quot;Open in Split&quot;</em> displays primary + secondary panes side-by-side (<code>split_orientation = &quot;horizontal&quot; | &quot;vertical&quot;</code>).</li>
+</ul>
+</li>
+<li><strong>100% Hideable Panels &amp; Universal Scrollbars:</strong>
+<ul>
+<li>Every panel (<code>Left Icon Rail</code>, <code>Flyout Drawer</code>, <code>Layer Strip</code>, <code>Bottom View Bar</code>, <code>Secondary Split</code>, <code>Footer</code>, and <strong><code>Fred Copilot</code></strong>) toggles cleanly to <code>0 px</code> width/height via header <code>×</code>, <code>View</code> menu, keyboard shortcuts (<code>Ctrl+J</code> for Fred, <code>Ctrl+B</code> for Rail, <code>F11</code> Zen Mode), or Fred's <code>ui_control</code> tool.</li>
+<li>Every scrollable body (<code>flyout</code>, <code>dock-grid</code> panes, <code>table-wrap</code>, <code>wizard</code> steps, <code>fred-timeline</code>) explicitly applies <code>min-height: 0; min-width: 0; overflow: auto</code> with viewport-aware resizer clamping so small laptop windows (<code>1024x768</code>) never clip or hide action buttons off-screen.</li>
+</ul>
+</li>
+</ul>
+<h3 id="32-auto-expiring-notifications-notifications-in-configsuisettingstoml">3.2 Auto-Expiring Notifications (<code>[notifications]</code> in <code>configs/ui_settings.toml</code>)<a class="header-anchor" href="#32-auto-expiring-notifications-notifications-in-configsuisettingstoml" aria-hidden="true">#</a></h3>
+<ul>
+<li>Configure <code>info_timeout_ms = 4000</code>, <code>warning_timeout_ms = 6500</code>, <code>error_timeout_ms = 10000</code>, <code>max_visible = 3</code>, <code>pause_on_hover = true</code>, <code>position = &quot;bottom-right&quot;</code>.</li>
+<li>Users (and Fred) can dismiss early (<code>×</code>) or inspect the last 50 dismissed messages in the footer Notification Center bell drawer.</li>
+</ul>
+<h3 id="33-complete-plain-text-toml-externalization-configsuitoml">3.3 Complete Plain-Text TOML Externalization (<code>configs/ui_*.toml</code>)<a class="header-anchor" href="#33-complete-plain-text-toml-externalization-configsuitoml" aria-hidden="true">#</a></h3>
+<p>Zero hardcoded colors, font sizes, spacing tokens, or default toggles remain in TypeScript or CSS:</p>
+<ul>
+<li><strong><code>configs/ui_settings.toml</code> extensions:</strong>
+<ul>
+<li><code>[layout]</code>: <code>view_tabs_position = &quot;bottom&quot;</code>, <code>split_orientation = &quot;vertical&quot;</code>, <code>show_activity_rail = true</code>, <code>show_layer_strip = true</code>, <code>show_status_footer = true</code>, <code>visible_bottom_tabs = [...]</code>, <code>flyout_width_px = 260</code>, <code>rail_width_px = 44</code>.</li>
+<li><code>[sequence_view]</code>: <strong><code>show_complement_strand = false</code></strong> (hidden cleanly by default; 1-click toggle in Sequence toolbar / View menu / TOML), <code>translation_mode = &quot;cds_only&quot;</code>, <code>bases_per_row = 80</code>, <code>font_size_px = 13</code>, <code>row_gap_px = 6</code>, <code>show_ruler = true</code>.</li>
+<li><code>[circular_map]</code> &amp; <code>[linear_map]</code>: <code>ring_stroke_px</code>, <code>feature_arc_width_px</code>, <code>enzyme_tick_px</code>, <code>label_font_size_px</code>, <code>max_visible_labels</code>, <code>color_mode = &quot;feature_type&quot; | &quot;ancestor_origin&quot;</code>, <code>show_direction_arrows = true</code>.</li>
+<li><code>[notifications]</code> &amp; <code>[fred_guards]</code> sections driving runtime timeouts, context limits, and max inline DNA thresholds.</li>
+</ul>
+</li>
+<li><strong><code>configs/ui_palettes.toml</code> extensions:</strong>
+<ul>
+<li>Unified <code>[light]</code> and <code>[dark]</code> CSS variable blocks (<code>bg</code>, <code>surface</code>, <code>surface_alt</code>, <code>border</code>, <code>fg</code>, <code>fg_muted</code>, <code>accent</code>, <code>ok</code>, <code>warn</code>, <code>danger</code>, <code>selection_fill</code>, <code>selection_stroke</code>, <code>canvas_bg</code>), <code>[feature_colors]</code>, and <code>[ancestor_palette]</code> (distinct accessible colors for <code>Vector Backbone</code>, <code>PCR Insert</code>, <code>Synthetic Tail/Linker</code>, <code>Genome Locus</code>, <code>CRISPR Donor</code>).</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="4-pillar-2-automated-settings-cycle-visual-visibility-harness-nkl-ui-audit">4. Pillar 2 — Automated Settings-Cycle &amp; Visual Visibility Harness (<code>nkl ui audit</code>)<a class="header-anchor" href="#4-pillar-2-automated-settings-cycle-visual-visibility-harness-nkl-ui-audit" aria-hidden="true">#</a></h2>
+<p>To allow coding agents (and humans) to verify visual fixes rapidly in automated edit-test cycles:</p>
+<ol>
+<li><strong>In-App DOM &amp; Canvas Inspector (<code>packages/ui/src/diagnostics/ui_inspector.ts</code>):</strong>
+<ul>
+<li>Exposed under <code>window.__NUKLAIN_AUDIT__</code> and <code>GET /api/ui/diagnostics</code>, performing four machine-checkable audits:
+<ul>
+<li><strong>Overflow &amp; Scroll Audit:</strong> Walks every visible panel and asserts either <code>scrollHeight &lt;= clientHeight + 2</code> OR <code>overflowY in [&quot;auto&quot;, &quot;scroll&quot;]</code> (zero trap-clipped containers). Ensures no active button lies outside <code>0..window.innerWidth</code>.</li>
+<li><strong>Element Visibility &amp; Obscuration Probe (<code>elementFromPoint</code>):</strong> Verifies that every active icon on the Left Rail, Bottom View Tabs, Open Construct Switcher, Fred <code>Stop</code>/<code>Reset</code> buttons, and rendered annotation hit targets are visible (<code>rect.width &gt;= 16</code>, <code>rect.height &gt;= 16</code>) and not intercepted by overlapping z-index elements.</li>
+<li><strong>Annotation Geometry Registry:</strong> Exposes last rendered bounding boxes for every clickable enzyme label/tick, feature arc/arrow, primer arrow, and lineage node so Playwright tests click real painted canvas labels deterministically instead of blind guesses.</li>
+<li><strong>Tool Surface Readiness Check:</strong> Confirms every registered ActionSpec / Wizard / Context Action maps cleanly to its UI trigger and executes without console errors.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>TOML Settings-Cycle Runner (<code>scripts/ui_visual_cycle.py</code> / <code>nkl ui audit</code>):</strong>
+<ul>
+<li>Runs headless Chromium via Playwright against an isolated temporary workspace across a test matrix:
+<ol>
+<li>Default view at <code>1280x720</code> and <code>1024x768</code>: assert <code>0</code> offscreen buttons, <code>0</code> unscrollable overflows, complement strand absent (<code>show_complement_strand = false</code>).</li>
+<li>Edit <code>configs/ui_settings.toml</code> (<code>show_complement_strand = true</code>, <code>view_tabs_position = &quot;bottom&quot;</code>) + <code>configs/ui_palettes.toml</code> (<code>feature_colors.CDS = &quot;#e11d48&quot;</code>), trigger live reload, sample the rendered <code>&lt;canvas&gt;</code> pixel buffer inside the <code>CDS</code> arc, and assert the pixel color actually switched to <code>#e11d48</code>!</li>
+<li>Hide every panel (<code>Left Rail</code>, <code>Flyout</code>, <code>Split</code>, <code>Fred Copilot -&gt; 0px</code>, <code>Footer</code>), assert canvas expands cleanly, then restore and verify auto-dismissal of toast notifications after configured timeout.</li>
+<li>Emit pass/fail JSON + annotated PNG screenshots (<code>--out-dir</code>) for visual inspection.</li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="5-pillar-3-universal-dna-clickability-2-click-digest-8-context-menus">5. Pillar 3 — Universal DNA Clickability, 2-Click Digest &amp; 8 Context Menus<a class="header-anchor" href="#5-pillar-3-universal-dna-clickability-2-click-digest-8-context-menus" aria-hidden="true">#</a></h2>
+<ol>
+<li><strong>Full Bounding-Box Hit-Testing on Maps &amp; Sequences:</strong>
+<ul>
+<li>Store <code>[x, y, width, height]</code> rectangles for every drawn enzyme callout pill/label on <code>CircularMapViewer</code> and <code>LinearMapViewer</code> alongside its backbone cut tick. Hovering displays recognition motif (<code>GAATTC</code>), strand cut offsets (<code>5'-G|AATTC-3'</code>), cut count, and methylation sensitivity (<code>Dam</code>/<code>Dcm</code>/<code>CpG</code>).</li>
+<li>Clicking an <strong>Enzyme Label</strong> (Circular, Linear, or Sequence) selects its recognition site, highlights its row in the Enzymes table, and opens the <strong>2-Click Restriction Digest Bar</strong>:
+<ul>
+<li>Click 1st enzyme (<code>EcoRI @ 186</code>) -&gt; bar displays fragment preview if linearized; click 2nd enzyme (<code>BamHI @ 931</code>) -&gt; shows exact excised bands (<code>745 bp</code>, <code>1,655 bp</code>), sticky ends, and 1-click actions: <strong><code>Simulate Digest</code></strong>, <strong><code>Show on Gel</code></strong>, <strong><code>Extract Fragment</code></strong>, or <strong><code>Ligate/Clone into Vector...</code></strong>.</li>
+</ul>
+</li>
+<li>Single-clicking <strong>Features, ORFs, Primers, CRISPR PAMs, <code>1 bp</code> Origin, or Ancestor Seams</strong> selects their interval and syncs 1D <code>&lt;-&gt;</code> 3D Mol* codons; <strong>Double-Click</strong> opens an inline quick-edit/action popover (<code>Rename</code>, <code>Change Color</code>, <code>Translate</code>, <code>Amplify</code>); <strong><code>Alt+Click</code></strong> drops <code>@feature:&lt;id&gt;</code> or <code>@enzyme:&lt;name&gt;</code> straight into Fred's prompt box.</li>
+</ul>
+</li>
+<li><strong>Eight Rich Right-Click Context Menus (<code>packages/ui/src/components/sequence/context_menu.ts</code>):</strong></li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Target Context</th>
+<th style="text-align:left">New Right-Click Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. Restriction Enzyme</strong></td>
+<td style="text-align:left"><em>Cut with <code>&lt;Enzyme&gt;</code></em>, <em>Pair with 2nd Enzyme for Digest</em>, <em>Preview Digest on Gel</em>, <em>Silent Domesticate in CDS</em>, <em>Show Compatible Isocaudomers</em>, <em>Copy Recognition Site</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. Feature / CDS / ORF</strong></td>
+<td style="text-align:left"><em>Design PCR Primers for Feature</em>, <em>Clone Feature into Vector (Wizard)</em>, <em>Site-Directed Mutagenesis</em>, <em>Translate &amp; ExPASy Protein Props</em>, <em>Color Feature -&gt; [Swatches / Custom]</em>, <em>Edit / Delete Feature</em>, <em>Copy DNA / AA / RevComp</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. Primer</strong></td>
+<td style="text-align:left"><em>Select Forward/Reverse for 2-Click PCR</em>, <em>Check Hairpins / Dimers / Off-Targets</em>, <em>Add 5' Cloning / Gibson Overhang Tail...</em>, <em>Edit / Delete Primer</em>, <em>Copy 5'-&gt;3' Oligo</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. DNA Base Selection</strong></td>
+<td style="text-align:left"><em>Annotate Selection as Feature...</em>, <em>Design Flanking Primers</em>, <em>Find CRISPR sgRNAs in Selection</em>, <em>Set Origin (<code>1 bp</code>) Here</em>, <em>Insert / Replace / Delete / RevComp Selection</em>, <em>BLAST Selection</em>, <em>Ask Fred About <code>start..end</code></em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5. Empty Map / Canvas</strong></td>
+<td style="text-align:left"><em>Auto-Annotate Construct (<code>annotate</code>)</em>, <em>Color Mode -&gt; Feature Type / Ancestor Origin</em>, <em>Toggle Complement Strand / AA / Unique Cutters</em>, <em>Open All in Split View</em>, <em>Export High-Res SVG / PDF / PNG</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6. Virtual Gel Band</strong></td>
+<td style="text-align:left"><em>Highlight Band Coordinates on Map</em>, <em>Extract Band as New Construct Tab</em>, <em>Send Band Fragment to Ligation / Gibson Wizard</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7. Construct Switcher Tab</strong></td>
+<td style="text-align:left"><em>Duplicate Construct</em>, <em>Rename / Toggle Circular &lt;-&gt; Linear</em>, <em>Export Map &amp; Sequence Bundle</em>, <em>Close / Close Others</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>8. History / Lineage Node</strong></td>
+<td style="text-align:left"><em>Checkout State (&lt;1 ms)</em>, <em>Diff Against Active HEAD</em>, <em>Branch New Construct From Node</em>, <em>Export Step / Full Cloning Protocol</em></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-pillar-4-scalable-pilot-1---scale-all-cloning-wizards-modular-modifiers">6. Pillar 4 — Scalable &quot;Pilot-1 -&gt; Scale-All&quot; Cloning Wizards &amp; Modular Modifiers<a class="header-anchor" href="#6-pillar-4-scalable-pilot-1---scale-all-cloning-wizards-modular-modifiers" aria-hidden="true">#</a></h2>
+<h3 id="61-universal-2-stage-engine-pilotone---batchscale">6.1 Universal 2-Stage Engine (<code>pilot_one</code> -&gt; <code>batch_scale</code>)<a class="header-anchor" href="#61-universal-2-stage-engine-pilotone---batchscale" aria-hidden="true">#</a></h3>
+<p>Extend <code>WizardEngine</code> (<a href="../../packages/core/src/nuklain/wizards/engine.py">engine.py</a>) so any large-scale wizard operates identically in UI, CLI (<code>nkl wizard run ... --pilot</code> / <code>--scale</code>), MCP, and Fred:</p>
+<ol>
+<li><strong>Stage A — Pilot 1 Target (<code>pilot_one</code>):</strong> User picks 1 representative locus/ORF (e.g., <code>dnaA</code>) from the loaded genome or gene list. Within <code>&lt; 50 ms</code>, the wizard displays:
+<ul>
+<li>The <strong>exact</strong> assembled construct sequence/map, translated N- and C-terminal <strong>junction fusion reading frame</strong> (<code>vector -- overlap/site -- ORF</code>), exact forward/reverse oligos with <code>Tm</code>, ΔG, and internal cut alerts.</li>
+<li>Tweak vector backbone, cloning method, linker, or modifiers immediately and re-pilot in 1 click.</li>
+</ul>
+</li>
+<li><strong>Stage B — Scale to All $N$ Targets (<code>batch_scale</code>):</strong> Executes the verified pilot recipe deterministically across all $N$ filtered ORFs (<code>ProcessPoolExecutor</code>, sorted by index), automatically splitting oligo orders across <code>Plate_01..Plate_K</code> (<code>96</code> or <code>384</code> well), flagging per-construct failures (<code>internal BsaI site</code>, <code>extreme primer dimer</code>) with suggested fixes, writing individual <code>.nkl</code>/<code>.gb</code> files + <code>primers_order.tsv</code> + <code>campaign_qc.tsv</code>, and committing a single reversible <code>ChangeJournal</code> transaction.</li>
+</ol>
+<h3 id="62-new-flexible-toml-wizards-configswizards-wave-5-total-12-wizards">6.2 New Flexible TOML Wizards (<code>configs/wizards/</code>, Wave 5 Total = 12 Wizards)<a class="header-anchor" href="#62-new-flexible-toml-wizards-configswizards-wave-5-total-12-wizards" aria-hidden="true">#</a></h3>
+<ol>
+<li><strong><code>genome_orf_library</code> (Whole-Genome / Multi-ORF Entry &amp; Expression Vector Cloning):</strong>
+<ul>
+<li>Inputs: <code>source_construct</code> (annotated bacterial genome or multi-contig assembly, or auto-ORF discovery via <code>translate</code>), <code>target_filter</code> (all CDSs, locus/regex filter, size range, or explicit gene list), <code>destination_vector</code>, <code>cloning_method</code> (<code>gibson</code>, <code>golden_gate</code>, <code>restriction_ligation</code>, <code>ta_blunt</code>), <code>vector_linearization</code> (restriction enzymes or outward PCR site).</li>
+<li><strong>Clean Wave 5 Default + Extensible <code>[cds_modifiers]</code> Pipeline:</strong> Default stays dead-simple (standard in-frame ORF cloning into expression/entry vector). Declarative TOML modifier stages hook cleanly into <code>[cds_modifiers]</code> without rewriting UI or wizard code:
+<ul>
+<li><code>normalize_alt_start = true</code> (converts bacterial <code>GTG</code>/<code>TTG</code>/<code>CTG</code> initiation codons to <code>ATG</code>),</li>
+<li><code>strip_start_codon = false</code>, <code>strip_stop_codon = false</code> (for N- or C-terminal tag fusions — extensible later for signal-peptide / transmembrane truncation presets and custom linkers/tags via <code>[cds_modifiers.extra_hooks]</code>!).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><code>colony_pcr_diagnostic_digest</code> (Colony Screening &amp; Discriminating Digest Picker):</strong>
+<ul>
+<li>Designs vector-insert flanking colony PCR primers AND scores commercial enzymes to maximize agarose gel separation between Correct Clone, Empty Vector, and Inverted Insert.</li>
+</ul>
+</li>
+<li><strong><code>allelic_exchange_knockout</code> (Bacterial Clean Deletion &amp; Native Tagging):</strong>
+<ul>
+<li>Pilots 1 gene, extracts configurable left/right flanking homology arms while guarding overlapping neighboring operon ORFs, designs SOE-PCR / Gibson primers for suicide vectors, designs outer chromosomal verification primers, and scales to a whole deletion panel.</li>
+</ul>
+</li>
+<li><strong><code>codon_optimization_synthesis</code> (Host Codon Optimization, Domestication &amp; Fragment Tiling):</strong>
+<ul>
+<li>Optimizes CDS codon usage while removing internal <code>BsaI</code>/<code>BsmBI</code>/forbidden sites, homopolymers, and splicing long constructs into synthesis-ready overlapping blocks.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="7-pillar-5-comprehensive-cloning-lineage-visualization-protocol-export">7. Pillar 5 — Comprehensive Cloning Lineage Visualization &amp; Protocol Export<a class="header-anchor" href="#7-pillar-5-comprehensive-cloning-lineage-visualization-protocol-export" aria-hidden="true">#</a></h2>
+<figure class="visual-diagram">
+<svg viewBox="0 0 1120 380" width="1120" height="380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NuklAIn Wave 5 Cloning Pedigree, Ancestor Chimerism Map, and Protocol Export">
+  <rect x="8" y="8" width="1104" height="364" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="8" y="8" width="1104" height="36" rx="10" fill="#0F172A"/>
+  <rect x="8" y="28" width="1104" height="16" fill="#0F172A"/>
+  <text x="24" y="31" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Lineage &amp; Cloning Provenance View</text>
+  <rect x="740" y="14" width="168" height="24" rx="5" fill="#1E40AF"/>
+  <text x="824" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Color Map by Ancestor: ON</text>
+  <rect x="920" y="14" width="176" height="24" rx="5" fill="#059669"/>
+  <text x="1008" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Export Protocol / Methods...</text>
+  <!-- Left: Pedigree Subway Graph with Mini Plasmid Glyphs -->
+  <rect x="22" y="56" width="676" height="300" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="36" y="78" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">1. Multi-Parent Construct Pedigree Graph</text>
+  <!-- Ancestor 1: Vector -->
+  <circle cx="96" cy="144" r="32" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+  <text x="96" y="141" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E40AF">pET28a</text>
+  <text x="96" y="155" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#475569">5.3 kb</text>
+  <!-- Op 1: Digest -->
+  <line x1="128" y1="144" x2="188" y2="144" stroke="#64748B" stroke-width="2"/>
+  <rect x="188" y="128" width="114" height="32" rx="16" fill="#FEF2F2" stroke="#EF4444"/>
+  <text x="245" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">Cut NcoI+XhoI</text>
+  <!-- Discarded MCS stub -->
+  <line x1="245" y1="160" x2="245" y2="188" stroke="#94A3B8" stroke-dasharray="3 3"/>
+  <text x="245" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#94A3B8">42 bp discarded</text>
+  <!-- Ancestor 2: Genome -->
+  <rect x="44" y="246" width="104" height="44" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="96" y="266" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#166534">Genome Ref</text>
+  <text x="96" y="281" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#15803D">dnaA 1..1404</text>
+  <!-- Op 2: PCR -->
+  <line x1="148" y1="268" x2="188" y2="268" stroke="#64748B" stroke-width="2"/>
+  <rect x="188" y="252" width="114" height="32" rx="16" fill="#EFF6FF" stroke="#0284C7"/>
+  <text x="245" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0369A1">PCR (Tm 61.8C)</text>
+  <!-- Merge to Gibson Assembly -->
+  <path d="M 302 144 C 350 144, 340 206, 386 206" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <path d="M 302 268 C 350 268, 340 206, 386 206" fill="none" stroke="#16A34A" stroke-width="2"/>
+  <rect x="386" y="188" width="124" height="36" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="448" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#5B21B6">Gibson 25 bp</text>
+  <text x="448" y="218" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#6D28D9">op_0003 · in-frame</text>
+  <!-- Final Product Glyph -->
+  <line x1="510" y1="206" x2="554" y2="206" stroke="#475569" stroke-width="2"/>
+  <circle cx="604" cy="206" r="46" fill="#FFFFFF" stroke="#2563EB" stroke-width="8"/>
+  <path d="M 604 160 A 46 46 0 0 1 644 228" fill="none" stroke="#16A34A" stroke-width="8"/>
+  <path d="M 600 160 L 606 160" stroke="#7C3AED" stroke-width="10"/>
+  <path d="M 642 226 L 646 230" stroke="#7C3AED" stroke-width="10"/>
+  <text x="604" y="203" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">pET-dnaA</text>
+  <text x="604" y="217" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#475569">6.7 kb [HEAD]</text>
+  <text x="604" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#5B21B6">Purple = Gibson seams</text>
+  <!-- Right: On-Demand Protocol & Chimerism Breakdown -->
+  <rect x="712" y="56" width="386" height="300" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="726" y="78" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">2. Ancestor Color Mode &amp; On-Demand Protocol</text>
+  <rect x="726" y="92" width="358" height="72" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="738" y="110" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#1E40AF">1..5258  [Blue]  pET28a backbone (78.6%)</text>
+  <text x="738" y="128" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#6D28D9">5259..5283 [Violet] 5' Gibson primer overlap (25 bp)</text>
+  <text x="738" y="146" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#166534">5284..6687 [Green] Genome dnaA ORF PCR insert</text>
+  <rect x="726" y="176" width="358" height="166" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="738" y="196" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Exportable Cloning Protocol (Markdown / HTML / TSV)</text>
+  <text x="738" y="216" font-family="ui-monospace, monospace" font-size="9.5" fill="#334155">Step 1: Digest pET28a with NcoI-HF + XhoI (37C, 15m)</text>
+  <text x="738" y="233" font-family="ui-monospace, monospace" font-size="9.5" fill="#334155">Step 2: PCR dnaA using oNKL_dnaA_F / R (Ta=61.8C, Q5)</text>
+  <text x="738" y="250" font-family="ui-monospace, monospace" font-size="9.5" fill="#334155">Step 3: HiFi/Gibson Assembly (50C, 15m, 1:2 ratio)</text>
+  <text x="738" y="267" font-family="ui-monospace, monospace" font-size="9.5" fill="#334155">Step 4: Colony PCR QC -&gt; expected 1,562 bp band</text>
+  <text x="738" y="288" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">+ Materials &amp; Methods prose paragraph + Primer Order TSV</text>
+  <rect x="738" y="302" width="110" height="26" rx="4" fill="#0284C7"/>
+  <text x="793" y="319" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Copy Methods</text>
+  <rect x="858" y="302" width="116" height="26" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="916" y="319" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">Save Protocol.md</text>
+</svg>
+<figcaption><strong>Figure 2.</strong> Comprehensive Cloning Lineage View: (1) Multi-parent Construct Pedigree with mini plasmid glyphs &amp; discarded stubs, (2) "Color by Ancestor Origin" ring overlay showing exact splice seams, and (3) On-demand bench protocol + Materials &amp; Methods exporter (CLI `nkl history protocol` / UI / Fred).</figcaption>
+</figure>
+<ul>
+<li>Implemented uniformly across UI (<code>history_dag.ts</code> + <code>lineage_protocol.ts</code>), CLI (<code>nkl history pedigree</code>, <code>nkl history protocol --format md|html|json</code>), MCP, and Fred (<code>seq_inspect</code>), ensuring every step cites exact enzymes, primer sequences, annealing temperatures, fragment sizes, and verification band predictions directly from the immutable <code>HistoryNode</code> DAG (<code>zero</code> LLM fabrication).</li>
+</ul>
+<hr />
+<h2 id="8-pillar-6-declarative-configsagentsmd-zero-sequence-fred-harness-live-mcp-control">8. Pillar 6 — Declarative <code>configs/agents/*.md</code>, Zero-Sequence Fred Harness &amp; Live MCP Control<a class="header-anchor" href="#8-pillar-6-declarative-configsagentsmd-zero-sequence-fred-harness-live-mcp-control" aria-hidden="true">#</a></h2>
+<figure class="visual-diagram">
+<svg viewBox="0 0 1120 400" width="1120" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NuklAIn Wave 5 Multi-Backend Agent Architecture, Context Firewall, and Live MCP Bridge">
+  <defs>
+    <marker id="agArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0F172A"/>
+    </marker>
+    <marker id="agTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+  <rect x="8" y="8" width="1104" height="384" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Column 1: UI + CLI + External Harnesses -->
+  <rect x="26" y="32" width="220" height="148" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="136" y="56" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E40AF">NuklAIn Workbench UI</text>
+  <text x="136" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#1E3A8A">Hideable Fred Dock + Agent Picker</text>
+  <text x="136" y="96" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#334155">Dual-Task WS /ws/fred</text>
+  <text x="136" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#B91C1C">Out-of-Band POST /api/fred/stop</text>
+  <text x="136" y="132" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#334155">SHA-256 Handle Sync (No DNA Bloat)</text>
+  <text x="136" y="162" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0284C7">CLI: nkl agent / nkl fred</text>
+  <rect x="26" y="218" width="220" height="148" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+  <text x="136" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#115E59">External MCP Harnesses</text>
+  <text x="136" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#0F766E">agy, opencode, Claude, Cursor</text>
+  <text x="136" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#115E59">nkl mcp --attach-ui</text>
+  <text x="136" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">Auto-detects .nuklain/daemon.json</text>
+  <text x="136" y="322" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">Full read+control over live UI</text>
+  <text x="136" y="348" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0F766E">Resource: nuklain://ui/state</text>
+  <!-- Column 2: Daemon + Context Firewall + Guards -->
+  <rect x="304" y="32" width="330" height="334" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <text x="469" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">nuklain-daemon &amp; Fred Context Firewall</text>
+  <rect x="320" y="72" width="298" height="62" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="332" y="92" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0369A1">1. Compact Schemas &amp; Handle Registry</text>
+  <text x="332" y="109" font-family="ui-monospace, monospace" font-size="9.5" fill="#334155">Tool schemas ~3k tok | ResultCompactor -&gt; no raw seq</text>
+  <text x="332" y="124" font-family="ui-monospace, monospace" font-size="9.5" fill="#334155">Heavy payloads -&gt; .nuklain/blobs/&lt;sha256&gt;.json</text>
+  <rect x="320" y="144" width="298" height="84" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="332" y="164" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">2. Deterministic Guard Layer (guards.py)</text>
+  <text x="332" y="181" font-family="ui-monospace, monospace" font-size="9.5" fill="#7F1D1D">- NoRawDnaWriteGuard (block LLM seq &gt; 120 bp)</text>
+  <text x="332" y="196" font-family="ui-monospace, monospace" font-size="9.5" fill="#7F1D1D">- ReasoningLoopGuard (break &lt;think&gt; loops)</text>
+  <text x="332" y="211" font-family="ui-monospace, monospace" font-size="9.5" fill="#7F1D1D">- ContextWindowClamp &amp; RepeatErrorBreaker</text>
+  <rect x="320" y="238" width="298" height="112" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="332" y="258" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#047857">3. In-Process Tool + Wizard Engine (&lt;1ms)</text>
+  <text x="332" y="276" font-family="ui-monospace, monospace" font-size="9.5" fill="#065F46">NEW seq_inspect (overview, query_features, verify)</text>
+  <text x="332" y="292" font-family="ui-monospace, monospace" font-size="9.5" fill="#065F46">ui_control (color_features, fetch_open, export)</text>
+  <text x="332" y="308" font-family="ui-monospace, monospace" font-size="9.5" fill="#065F46">wizard_run (read_settings, pilot_one, batch)</text>
+  <text x="332" y="324" font-family="ui-monospace, monospace" font-size="9.5" fill="#065F46">history / ChangeJournal (self-check + Undo)</text>
+  <text x="332" y="340" font-family="ui-monospace, monospace" font-size="9.5" fill="#065F46">HTTP/SSE /api/mcp bridge for CLI agents</text>
+  <!-- Column 3: Agent Markdown Backends -->
+  <rect x="692" y="32" width="398" height="156" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="891" y="56" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">Driver A: openai_compat (configs/agents/fred-*.md)</text>
+  <text x="708" y="80" font-family="system-ui, sans-serif" font-size="10.5" fill="#78350F">- Local vLLM / Ollama / LM Studio</text>
+  <text x="708" y="99" font-family="system-ui, sans-serif" font-size="10.5" fill="#78350F">- Remote OpenAI / Gemini / OpenRouter via api_key_env</text>
+  <text x="708" y="118" font-family="ui-monospace, monospace" font-size="10" fill="#92400E">  (OPENAI_API_KEY, GEMINI_API_KEY, etc. checked at runtime)</text>
+  <text x="708" y="138" font-family="system-ui, sans-serif" font-size="10.5" fill="#78350F">- Talks directly to ToolRegistry in-process</text>
+  <text x="708" y="158" font-family="ui-monospace, monospace" font-size="10" fill="#B45309">- Abort controller closes HTTP stream on Stop/Reset</text>
+  <rect x="692" y="210" width="398" height="156" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="891" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#5B21B6">Driver B: cli_agent (configs/agents/*.md + bwrap)</text>
+  <text x="708" y="256" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4C1D95">agy-flash.md | agy-pro.md | opencode-local.md | opencode-scicore.md</text>
+  <text x="708" y="276" font-family="system-ui, sans-serif" font-size="10.5" fill="#5B21B6">- Toggle sandbox: "bwrap" | "direct" in .md / UI settings</text>
+  <text x="708" y="295" font-family="ui-monospace, monospace" font-size="9.5" fill="#4C1D95">- Injects live NUKLAIN_MCP_URL &amp; token into child env</text>
+  <text x="708" y="314" font-family="ui-monospace, monospace" font-size="9.5" fill="#4C1D95">- Safe argv execution (zero shell injection) + cgroup caps</text>
+  <text x="708" y="333" font-family="system-ui, sans-serif" font-size="10.5" fill="#5B21B6">- Extensible: drop custom *.md in .nuklain/agents/</text>
+  <!-- Arrows -->
+  <line x1="246" y1="106" x2="298" y2="106" stroke="#0F172A" stroke-width="2" marker-end="url(#agArr)" marker-start="url(#agArr)"/>
+  <line x1="246" y1="292" x2="298" y2="292" stroke="#0D9488" stroke-width="2" marker-end="url(#agTeal)" marker-start="url(#agTeal)"/>
+  <line x1="634" y1="110" x2="686" y2="110" stroke="#0F172A" stroke-width="2" marker-end="url(#agArr)" marker-start="url(#agArr)"/>
+  <line x1="634" y1="288" x2="686" y2="288" stroke="#7C3AED" stroke-width="2" marker-end="url(#agArr)" marker-start="url(#agArr)"/>
+</svg>
+<figcaption><strong>Figure 3.</strong> Dual-Mode Agent Architecture: Built-in Fred runs in-process over a strict Zero-Sequence Context Firewall for `openai_compat` (local + `api_key_env` cloud models) OR delegates to declarative `.md`-defined CLI agents (`agy`, `opencode`) via direct CLI / `bwrap` sandboxes attached to the live UI MCP bridge.</figcaption>
+</figure>
+<h3 id="81-declarative-configsagentsmd-subagent-provider-system-nuklainagents">8.1 Declarative <code>configs/agents/*.md</code> Subagent &amp; Provider System (<code>nuklain.agents</code>)<a class="header-anchor" href="#81-declarative-configsagentsmd-subagent-provider-system-nuklainagents" aria-hidden="true">#</a></h3>
+<p>Drawing directly from your OpenCode / Antigravity <code>.md</code> pattern, every AI agent profile is defined in plain Markdown + YAML frontmatter under <code>configs/agents/</code>, <code>plugins/agents/</code>, or <code>.nuklain/agents/</code>:</p>
+<ul>
+<li><strong>Included Agent Definitions:</strong>
+<ul>
+<li><code>configs/agents/fred-local.md</code> &amp; <code>configs/agents/fred-cloud.md</code>: <code>driver: openai_compat</code>, pointing to <code>configs/llm_profiles.toml</code> (<code>local_openai_compat</code>, <code>openai</code>, <code>gemini</code>, <code>openrouter</code>, custom endpoints) with any <code>api_key_env</code> variable name (e.g. <code>OPENAI_API_KEY</code>, <code>GEMINI_API_KEY</code>). UI displays a live <code>API Key: Ready (OPENAI_API_KEY)</code> / <code>Missing</code> badge without ever persisting secrets to disk.</li>
+<li><code>configs/agents/agy-flash.md</code> &amp; <code>configs/agents/agy-pro.md</code>: <code>driver: cli_agent</code> executing either direct <code>agy</code> CLI (<code>sandbox = &quot;direct&quot;</code>) or NuklAIn's portable <code>scripts/agents/nkl-agy-bwrap</code> wrapper (<code>sandbox = &quot;bwrap&quot;</code>) with cgroup RAM/CPU caps, workspace-confined <code>--bind</code>, and ephemeral <code>nkl</code> MCP connection.</li>
+<li><code>configs/agents/opencode-local.md</code> &amp; <code>configs/agents/opencode-scicore.md</code>: <code>driver: cli_agent</code> executing <code>opencode run ...</code> directly or via <code>scripts/agents/nkl-opencode-bwrap</code> with isolated <code>$HOME</code> tmpfs, <code>OPENCODE_CONFIG_CONTENT</code>, <code>api_key_env</code> pass-through (only for remote profiles), and automatic live UI MCP wiring.</li>
+</ul>
+</li>
+<li><strong>Example Agent <code>.md</code> Schema:</strong></li>
+</ul>
+<pre><code class="language-yaml"><span class="nn">---</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">opencode-scicore</span>
+<span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OpenCode SciCORE (CLI / bwrap)</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Delegates molecular cloning tasks to OpenCode CLI with live NuklAIn MCP control</span>
+<span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli_agent</span>
+<span class="nt">sandbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bwrap</span><span class="w">            </span><span class="c1"># "bwrap" | "direct" (toggleable in TOML / UI / CLI)</span>
+<span class="nt">binary</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">opencode</span>
+<span class="nt">bwrap_wrapper</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scripts/agents/nkl-opencode-bwrap</span>
+<span class="nt">agent_arg</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">opencode-scicore</span>
+<span class="nt">api_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LLM_PLATFORM_API_KEY</span>
+<span class="nt">attach_mcp</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">          </span><span class="c1"># Passes ephemeral live daemon MCP URL + Bearer token</span>
+<span class="nt">workspace_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">subfolder</span><span class="w"> </span><span class="c1"># "active_workspace" | "subfolder"</span>
+<span class="nt">timeout_s</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+<span class="nt">memory_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8G</span>
+<span class="nt">cpu_quota</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">400%</span>
+<span class="nn">---</span>
+
+<span class="c1"># Agent Instructions</span>
+<span class="l l-Scalar l-Scalar-Plain">Inspect constructs exclusively via NuklAIn MCP tools (`seq_inspect`, `wizard_run`, `ui_control`).</span>
+<span class="l l-Scalar l-Scalar-Plain">Never hand-write DNA sequences longer than linkers/primers; verify every product with `seq_inspect`.</span>
+</code></pre>
+<ul>
+<li><strong>Unified Surface Support:</strong> Manage and invoke any <code>.md</code> agent identically from the <strong>Fred Dock Dropdown</strong>, <strong><code>nkl agent list|describe|check|run &lt;name&gt; &quot;&lt;prompt&gt;&quot;</code></strong>, <strong><code>nkl fred --agent &lt;name&gt;</code></strong>, and REST <code>/api/agents</code>. Note: subprocess invocation uses Python <code>asyncio.create_subprocess_exec</code> with argument lists (zero <code>shell=True</code>) and process-group <code>SIGKILL</code> on Stop/Reset.</li>
+</ul>
+<h3 id="82-native-fred-vs-external-mcp-design-choice">8.2 Native Fred vs. External MCP Design Choice<a class="header-anchor" href="#82-native-fred-vs-external-mcp-design-choice" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Built-in <code>openai_compat</code> Fred stays in-process:</strong> Directly querying <code>ToolRegistry</code> + daemon <code>open_records</code> eliminates JSON/HTTP round-trips on multi-megabase genomes, guarantees <code>&lt; 1 ms</code> UI command streaming, and preserves single-object <code>HistoryNode</code> + <code>ChangeJournal</code> rollback.</li>
+<li><strong>Live MCP UI Bridge (<code>nkl mcp --attach-ui</code>) for External &amp; CLI Harnesses:</strong> When <code>nkl ui</code> starts, it writes <code>.nuklain/daemon.json</code> (<code>url</code>, PID, workspace root — token kept per-session/env or local-loopback auth). Running <code>nkl mcp --attach-ui</code> (or auto-attach when <code>--workspace</code> matches an active UI daemon) proxies every MCP tool call (<code>ui_control</code>, <code>seq_inspect</code>, <code>wizard_run</code>, <code>pcr</code>, <code>digest</code>, <code>gibson</code>, <code>annotate</code>, etc.) and live resources (<code>nuklain://ui/state</code>, <code>nuklain://ui/settings</code>, <code>nuklain://wizards*</code>, <code>nuklain://docs/*</code>) <strong>directly into the active browser/desktop window</strong>!</li>
+</ul>
+<h3 id="83-new-agentic-tools-guards-context-firewall-15k-tokens-guaranteed">8.3 New Agentic Tools, Guards &amp; Context Firewall (<code>&lt;= 15k</code> Tokens Guaranteed)<a class="header-anchor" href="#83-new-agentic-tools-guards-context-firewall-15k-tokens-guaranteed" aria-hidden="true">#</a></h3>
+<ol>
+<li><strong>New 5-File Tool <code>seq_inspect</code> (<code>nkl seq-inspect</code>):</strong>
+<ul>
+<li><code>overview</code>: length, topology, <code>sha256</code>, GC%, feature counts by type, primer count, unique enzymes, 3D chain links (<code>&lt; 250</code> tokens, works cleanly on 5 Mb chromosomes!).</li>
+<li><code>query_features</code>: search/filter features/ORFs by label, type, strand, min/max length, or interval with cursor pagination (<code>offset</code>, <code>limit=25</code>).</li>
+<li><code>inspect_window</code>: returns DNA + CDS translation + enzymes strictly for a bounded <code>&lt;= 300 bp</code> slice (e.g., cloning junctions).</li>
+<li><code>verify_construct</code>: checks intact start/stop codons, frame continuity across assembly seams, unexpected stop codons, and forbidden cut sites.</li>
+<li><code>diff_history</code>: compares active construct vs any ancestor <code>op</code> or parent construct so Fred verifies its own work deterministically.</li>
+</ul>
+</li>
+<li><strong>Upgraded <code>ui_control</code>, <code>connectors</code>, <code>wizard_run</code> &amp; <code>render_figure</code>:</strong>
+<ul>
+<li>Fred can search/download from NCBI/UniProt/PDB/AlphaFold and open directly as a UI tab (<code>fetch_and_open</code>), auto-annotate constructs (<code>annotate</code>), <strong>color features/genes on the map</strong> (<code>color_features</code>), hide/show any UI panel (<code>set_panel_visibility</code>), <strong>read wizard TOML schemas &amp; run 1-gene pilots + batch campaigns</strong> (<code>wizard_run</code>), and export vector figures (<code>SVG</code>/<code>PDF</code>/<code>PNG</code>) + cloning protocols on request.</li>
+</ul>
+</li>
+<li><strong>Six Built-In Harness Guards (<code>packages/core/src/nuklain/agent/guards.py</code>):</strong>
+<ul>
+<li><code>SchemaCompactor</code>: Replaces heavy nested <code>SequenceRecord</code> JSON schemas with handle references (<code>42k -&gt; ~3k</code> turn-0 tokens).</li>
+<li><code>ResultCompactor</code>: Summarizes tool outputs for LLM messages (<code>seq</code> omitted, <code>replay_spec</code> stripped, tables capped at 25 rows with overflow pointer to <code>.nuklain/blobs/&lt;sha256&gt;.json</code>); blocks <code>workspace_ops.read_file</code> on sequence files and directs Fred to <code>seq_inspect</code>.</li>
+<li><code>NoRawDnaWriteGuard</code>: Rejects LLM-generated <code>sequence</code> arguments <code>&gt; 120 bp</code>, requiring deterministic slice/PCR/digest/assembly tool composition so LLMs never hallucinate ORFs or plasmids base-by-base.</li>
+<li><code>ReasoningLoopGuard</code>: Tracks streamed <code>&lt;think&gt;</code> character budgets, stalls, and repeated 24-char n-grams (<code>&gt; 4</code> repeats -&gt; clean abort + synthesis recovery).</li>
+<li><code>RepeatErrorBreaker</code>: Stops infinite identical tool validation loops after 2 consecutive identical errors and injects a concrete valid parameter example from <code>ActionSpec</code>.</li>
+<li><code>PreemptiveCancel</code>: Dual-task <code>/ws/fred</code> reader + <code>POST /api/fred/stop</code> aborts <code>AsyncOpenAI</code> streaming and terminates <code>cli_agent</code> process groups in <code>&lt; 50 ms</code>.</li>
+</ul>
+</li>
+<li><strong>Rich Self-Documenting Tool &amp; Skill Contracts (<code>nkl plugin check --self-test</code>):</strong>
+<ul>
+<li>Upgrade <code>configs/prompts/fred_system.md</code> with an explicit task-to-tool routing matrix, handle conventions, and verification workflow.</li>
+<li>Require every tool &amp; wizard <code>README.md</code> / <code>manifest.toml</code> to include concise examples and parameter ranges; add <code>nkl plugin check --self-test</code> and <code>nkl wizard check --self-test</code> so coding agents, external harnesses, and CI can test every tool independently in isolation.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="9-multi-phase-execution-roadmap-test-matrix-ready-for-swarm-dispatch">9. Multi-Phase Execution Roadmap &amp; Test Matrix (Ready for Swarm Dispatch)<a class="header-anchor" href="#9-multi-phase-execution-roadmap-test-matrix-ready-for-swarm-dispatch" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Phase</th>
+<th style="text-align:left">Owner Pods</th>
+<th style="text-align:left">Deliverables</th>
+<th style="text-align:left">Exit Verification Gates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>5.0</strong></td>
+<td style="text-align:left"><code>docs-hygiene</code></td>
+<td style="text-align:left">Ignore <code>Agents_Scripts/</code>; create <code>docs/incidents_and_fixes.md</code>, <code>docs/agentic_mcp_guide.md</code>, <code>docs/waves/wave_5.md</code>; wire <code>.nuklain/crashes.jsonl</code> + <code>ExecutionRecorder</code> blob offloading; update cross-links across <code>wave_0</code>..<code>wave_4_ui</code> &amp; <code>progress.md</code>.</td>
+<td style="text-align:left"><code>md_to_html.py --check</code>, <code>check_attribution_and_docs.py</code>, verify single <code>.jsonl</code> log line never exceeds <code>64 KB</code> even on 5 Mb construct runs.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5.1</strong></td>
+<td style="text-align:left"><code>agent-harness</code> + <code>mcp-bridge</code></td>
+<td style="text-align:left">Dual-task <code>/ws/fred</code> + <code>POST /api/fred/stop</code> &amp; <code>/reset</code>; <code>guards.py</code> (compactor, <code>NoRawDnaWriteGuard</code>, <code>ReasoningLoopGuard</code>, <code>max_tokens</code> clamp, fenced JSON); <code>seq_inspect</code> 5-file tool; <code>nuklain.agents</code> <code>.md</code> loader + <code>nkl-*-bwrap</code> scripts + <code>nkl agent</code>; <code>nkl mcp --attach-ui</code>; upgraded <code>configs/prompts/fred_system.md</code>.</td>
+<td style="text-align:left">Unit tests proving: turn-0 tool schema <code>&lt; 4,000</code> tokens; 5 Mb plasmid prompt stays <code>&lt; 15,000</code> tokens; <code>stop</code> cancels simulated infinite <code>&lt;think&gt;</code> loop in <code>&lt; 200 ms</code>; <code>100 KB</code> unbalanced backtick fuzz <code>&lt; 15 ms</code>; <code>NoRawDnaWriteGuard</code> blocks &gt;120 bp inline DNA; <code>nkl mcp --attach-ui</code> updates open UI mock state.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5.2</strong></td>
+<td style="text-align:left"><code>wizard-scale</code></td>
+<td style="text-align:left">Upgrade <code>WizardEngine</code> with <code>pilot_one</code> + <code>batch_scale</code> + declarative <code>[cds_modifiers]</code>; build <code>genome_orf_library</code>, <code>colony_pcr_diagnostic_digest</code>, <code>allelic_exchange_knockout</code>, <code>codon_optimization_synthesis</code>; extend <code>wizard_run</code> &amp; <code>nkl wizard</code>.</td>
+<td style="text-align:left">Independent pytest per wizard + stress test cloning <strong>1,000 synthetic bacterial ORFs</strong> into an expression vector in <strong>pilot-1 -&gt; batch-scale</strong>, verifying multi-plate partitioning, frame checks, and single-tx <code>ChangeJournal</code> revert.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5.3</strong></td>
+<td style="text-align:left"><code>ui-shell-toml</code></td>
+<td style="text-align:left">36 px Top Bar + Open Construct Switcher dropdown; 44 px Left Tool Icon Rail + collapsible flyouts; 32 px Bottom View Switcher (<code>Shift+Click</code> split); 100% hideable Fred dock (<code>0 px</code>) &amp; all panels; universal scrollbars &amp; viewport-clamping resizers; <code>[notifications]</code> auto-expiry toasts; move 100% visuals + <code>show_complement_strand = false</code> into <code>configs/ui_*.toml</code>.</td>
+<td style="text-align:left">Offline TS typecheck &amp; build + unit tests for toast auto-dismissal timers, bottom-tab/split switching, construct switcher, complement strand hidden by default, and TOML setting hot-reload.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5.4</strong></td>
+<td style="text-align:left"><code>ui-interactive-lineage</code></td>
+<td style="text-align:left">Full enzyme label + tick hit-testing across Circular/Linear/Sequence; 2-Click Digest bar; 8 context-sensitive right-click menus (incl. color-feature &amp; gel-band extraction); Subway Pedigree Graph + Color-by-Ancestor ring mode + Visual Diff + On-Demand Protocol / Methods exporter (<code>nkl history protocol</code>).</td>
+<td style="text-align:left">TS geometry &amp; hit-test tests for rotated outer enzyme labels; context-menu action tests across all 8 contexts; deterministic protocol text &amp; pedigree layout checks.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5.5</strong></td>
+<td style="text-align:left"><code>visual-qa-e2e</code></td>
+<td style="text-align:left"><code>packages/ui/src/diagnostics/ui_inspector.ts</code>, <code>scripts/ui_visual_cycle.py</code> (<code>nkl ui audit</code>), <code>--self-test</code> tool probes, <code>B11</code>–<code>B15</code> E2E tests (genome cloning + MCP UI attach + Stop/Reset + <code>agy</code>/<code>opencode</code> mock/bwrap tests), live <code>Qwen3.6</code> + <code>agy</code>/<code>opencode</code> verification, final Wave 5 HTML docs.</td>
+<td style="text-align:left"><code>nkl ui audit</code> passes at <code>1024x768</code>, <code>1280x720</code>, <code>1920x1080</code> (verifying canvas pixel change on TOML palette swap &amp; zero clipping); full <code>pytest -q</code>, <code>pnpm --dir packages/ui test</code>, <code>mypy --strict</code>, <code>ruff</code>, <code>nkl plugin check --self-test</code>, <code>nkl wizard check</code>, <code>nkl agent check</code>.</td>
+</tr>
+</tbody>
+</table></div>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

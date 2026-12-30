@@ -1,0 +1,31 @@
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+schema = "nkltool/1.0"
+id = "align"
+cli_name = "align"
+version = "0.1.0"
+category = "sequence"
+ui_view = "table"
+summary = "Circular- and strand-aware pairwise alignment with CDS codon/frame impact, progressive DNA/protein MSA with IUPAC consensus, and Sanger .ab1 + whole-plasmid Nanopore circular verification."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+tags = ["align", "pairwise", "msa", "sanger", "nanopore", "ab1", "variants", "plasmid-qc"]
+
+[[scientific_sources]]
+title = "Needleman S.B., Wunsch C.D. — A general method applicable to the search for similarities in the amino acid sequence of two proteins (Journal of Molecular Biology 48(3):443-453)"
+doi = "10.1016/0022-2836(70)90057-4"
+year = 1970
+
+[[scientific_sources]]
+title = "Gotoh O. — An improved algorithm for matching biological sequences (Journal of Molecular Biology 162(3):705-708)"
+doi = "10.1016/0022-2836(82)90398-9"
+year = 1982
+
+[[scientific_sources]]
+title = "Feng D.F., Doolittle R.F. — Progressive sequence alignment as a prerequisite to correct phylogenetic trees (Journal of Molecular Evolution 25(4):351-360)"
+doi = "10.1007/BF02603120"
+year = 1987
+
+[[scientific_sources]]
+title = "Ewing B., Green P. — Base-calling of automated sequencer traces using Phred. II. Error probabilities (Genome Research 8(3):186-194)"
+doi = "10.1101/gr.8.3.186"
+year = 1998

@@ -1,0 +1,24 @@
+ID   syn_embl; SV 1; circular; genomic DNA; STD; SYN; 120 BP.
+XX
+AC   SYN_EMBL_001;
+XX
+DE   Synthetic circular EMBL plasmid fixture with origin-spanning features.
+XX
+KW   synthetic; circular.
+XX
+OS   synthetic construct
+XX
+FH   Key             Location/Qualifiers
+FH
+FT   promoter        10..30
+FT                   /label="Psyn"
+FT   CDS             join(100..120,1..24)
+FT                   /label="synORF"
+FT                   /codon_start=1
+FT   terminator      complement(join(109..120,1..12))
+FT                   /label="Tsyn"
+XX
+SQ   Sequence 120 BP; 29 A; 28 C; 31 G; 32 T; 0 other;
+     atgcgtaagc ttgacgtcaa tgccggatcc tagcgtaacc ttggcattag caacgtagtc        60
+     gtcagctagt cgaattccat gctagacgtt gcaaggttac gaattcggat cctagcatgg       120
+//

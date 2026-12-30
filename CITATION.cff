@@ -1,0 +1,40 @@
+# Citation File Format metadata for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+cff-version: 1.2.0
+title: "NuklAIn"
+version: "0.2.0"
+date-released: "2026-12-30"
+message: "If you use NuklAIn in academic work, please cite this repository."
+type: software
+abstract: >-
+  NuklAIn is a deterministic, human- and AI-agent collaborative workbench for DNA, RNA,
+  and protein sequence manipulation, multi-construct cloning campaigns, plasmid and gel
+  figure rendering, and interactive Fred AI copilot assistance across CLI, MCP, Python API,
+  and a Tauri v2 desktop application.
+authors:
+  - family-names: "Basler"
+    given-names: "Marek"
+    affiliation: "Biozentrum, University of Basel"
+    website: "https://www.biozentrum.unibas.ch/basler"
+contact:
+  - family-names: "Basler"
+    given-names: "Marek"
+    affiliation: "Biozentrum, University of Basel"
+    website: "https://www.biozentrum.unibas.ch/basler"
+license: "MIT"
+url: "https://www.biozentrum.unibas.ch/basler"
+repository-code: "https://github.com/BaslerLab/NuklAIn"
+keywords:
+  - molecular-biology
+  - synthetic-biology
+  - cloning
+  - sequence-analysis
+  - bioinformatics
+  - crispr
+  - gibson-assembly
+  - golden-gate-assembly
+  - primer-design
+  - mcp
+  - ai-agent
+  - tauri

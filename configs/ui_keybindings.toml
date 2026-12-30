@@ -1,0 +1,15 @@
+# Plain-text keyboard shortcut bindings for NuklAIn UI.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+[bindings]
+command_palette = "Ctrl+K"
+open_file = "Ctrl+O"
+save_file = "Ctrl+S"
+find_motif = "Ctrl+F"
+run_pcr_wizard = "Ctrl+Shift+P"
+toggle_fred_wide = "Ctrl+Shift+F"
+undo_fred_tx = "Ctrl+Z"
+help_docs = "F1"
+toggle_fred_dock = "Ctrl+J"
+toggle_activity_rail = "Ctrl+B"
+toggle_complement_strand = "Alt+C"

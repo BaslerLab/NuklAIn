@@ -1,0 +1,19 @@
+# Bubblewrap (bwrap) and confined workspace sandbox policy for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+bwrap_path = "/usr/bin/bwrap"
+allow_confined_fallback = true
+unshare_net = true
+unshare_pid = true
+unshare_ipc = true
+die_with_parent = true
+clearenv = true
+default_timeout_s = 30.0
+max_output_bytes = 262144
+allow_repo_reads = true
+writable_subdirs = ["."]
+readonly_binds = ["/usr", "/bin", "/lib", "/lib64", "/etc/ssl", "/etc/ca-certificates"]
+blocked_paths = ["Examples", ".git", "configs/llm_profiles.toml", "/etc/shadow", "/etc/passwd"]
+blocked_filenames = [".env", "llm_profiles.toml", "id_rsa", "id_ed25519"]
+allowed_env_vars = ["PATH", "LANG", "LC_ALL", "TERM", "TMPDIR", "PYTHONNOUSERSITE"]
+allowed_executables = []

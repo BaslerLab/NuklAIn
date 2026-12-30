@@ -1,0 +1,23 @@
+id = "annotate"
+cli_name = "annotate"
+version = "0.1.0"
+category = "sequence"
+summary = "Fast circular- and linear-aware plasmid feature discovery via k-mer seed indexing, banded seed extension, IUPAC pattern scan, and 6-frame translated interval matching."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "sequence_edit"
+
+[[scientific_sources]]
+title = "McGuffie M.J., Barrick J.E. — pLannotate: web server and program for automatic annotation of engineered plasmids (Nucleic Acids Research 49(W1):W516-W522)"
+doi = "10.1093/nar/gkab374"
+year = 2021
+
+[[scientific_sources]]
+title = "Smith T.F., Waterman M.S. — Identification of common molecular subsequences (Journal of Molecular Biology 147(1):195-197)"
+doi = "10.1016/0022-2836(81)90087-5"
+year = 1981
+
+[[scientific_sources]]
+title = "IUPAC-IUBMB Nomenclature for Incompletely Specified Bases in Nucleic Acid Sequences"
+doi = "10.1016/S0021-9258(17)34338-7"
+year = 1985

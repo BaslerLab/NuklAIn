@@ -1,0 +1,31 @@
+# Cross-platform Pixi workspace manifest for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+[workspace]
+name = "nuklain"
+version = "0.2.0"
+description = "NuklAIn — deterministic sequence manipulation, cloning, analysis, and Fred AI workbench."
+channels = ["conda-forge"]
+platforms = ["linux-64", "win-64"]
+
+[dependencies]
+python = "3.12.*"
+nodejs = ">=20,<23"
+pnpm = ">=9"
+
+[pypi-dependencies]
+nuklain = { path = "./packages/core", editable = true }
+pytest = ">=8.3"
+pytest-asyncio = ">=0.24"
+hypothesis = ">=6.112"
+ruff = ">=0.7"
+mypy = ">=1.13"
+
+[tasks]
+check = "ruff check packages scripts tests plugins && mypy --strict packages/core/src/nuklain plugins && python -B scripts/check_attribution_and_docs.py && python -B scripts/md_to_html.py --check"
+test = "python -m pytest"
+docs = "python -B scripts/md_to_html.py"
+nkl = "nkl"
+ui = "nkl ui --browser"
+build-ui = "node --no-warnings --experimental-strip-types packages/ui/scripts/build_dist.ts"
+build-desktop = "python -B packages/desktop/scripts/bundle_desktop.py --check"

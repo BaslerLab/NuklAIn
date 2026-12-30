@@ -1,0 +1,3339 @@
+{
+  "attribution": "Developed with Google Antigravity by Marek Basler \u2014 Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)",
+  "preflight": {
+    "local_vllm": {
+      "ready": true,
+      "detail": "HTTP 200",
+      "url": "http://127.0.0.1:8000/v1"
+    },
+    "scicore": {
+      "ready": true,
+      "detail": "HTTP 200",
+      "url": "https://ai-api.scicore.unibas.ch/v1"
+    },
+    "agy-flash": {
+      "ready": true,
+      "detail": "Agent `agy-flash` is ready.",
+      "checks": [
+        {
+          "name": "binary",
+          "ok": true,
+          "detail": "Resolved `agy` -> `~/.local/bin/agy`."
+        },
+        {
+          "name": "credentials",
+          "ok": true,
+          "detail": "OAuth token file found at `jetski-standalone-oauth-token`. (sandbox hostname='sandbox'; dbus_keyring=off; DBUS_SESSION_BUS_ADDRESS set on host; /run/user/1000/bus present) \u2014 if sandbox OAuth fails, re-run `~/.local/bin/agy-bwrap antigravity-pro .nuklain/agent_work 'Reply OK'` or `agy`."
+        },
+        {
+          "name": "bwrap",
+          "ok": true,
+          "detail": "Wrapper `nkl-agy-bwrap.sh` dry-run passed (`/usr/bin/bwrap`)."
+        },
+        {
+          "name": "mcp",
+          "ok": true,
+          "detail": "Live `/mcp` initialize succeeded at `http://127.0.0.1:8765/mcp` (session `nkl-mcp-b7c343b5f420a0c01f575108`)."
+        }
+      ]
+    },
+    "agy-pro": {
+      "ready": true,
+      "detail": "Agent `agy-pro` is ready.",
+      "checks": [
+        {
+          "name": "binary",
+          "ok": true,
+          "detail": "Resolved `agy` -> `~/.local/bin/agy`."
+        },
+        {
+          "name": "credentials",
+          "ok": true,
+          "detail": "OAuth token file found at `jetski-standalone-oauth-token`. (sandbox hostname='sandbox'; dbus_keyring=off; DBUS_SESSION_BUS_ADDRESS set on host; /run/user/1000/bus present) \u2014 if sandbox OAuth fails, re-run `~/.local/bin/agy-bwrap antigravity-pro .nuklain/agent_work 'Reply OK'` or `agy`."
+        },
+        {
+          "name": "bwrap",
+          "ok": true,
+          "detail": "Wrapper `nkl-agy-bwrap.sh` dry-run passed (`/usr/bin/bwrap`)."
+        },
+        {
+          "name": "mcp",
+          "ok": true,
+          "detail": "Live `/mcp` initialize succeeded at `http://127.0.0.1:8765/mcp` (session `nkl-mcp-7e159fa82d2ce741586195a2`)."
+        }
+      ]
+    },
+    "opencode-local": {
+      "ready": true,
+      "detail": "Agent `opencode-local` is ready.",
+      "checks": [
+        {
+          "name": "binary",
+          "ok": true,
+          "detail": "Resolved `opencode` -> `~/.opencode/bin/opencode`."
+        },
+        {
+          "name": "credentials",
+          "ok": true,
+          "detail": "No API key environment variable required by agent manifest."
+        },
+        {
+          "name": "bwrap",
+          "ok": true,
+          "detail": "Wrapper `nkl-opencode-bwrap.sh` dry-run passed (`/usr/bin/bwrap`)."
+        },
+        {
+          "name": "mcp",
+          "ok": true,
+          "detail": "Live `/mcp` initialize succeeded at `http://127.0.0.1:8765/mcp` (session `nkl-mcp-be672952b2fd332b43f0a867`)."
+        }
+      ]
+    },
+    "opencode-scicore": {
+      "ready": true,
+      "detail": "Agent `opencode-scicore` is ready.",
+      "checks": [
+        {
+          "name": "binary",
+          "ok": true,
+          "detail": "Resolved `opencode` -> `~/.opencode/bin/opencode`."
+        },
+        {
+          "name": "credentials",
+          "ok": true,
+          "detail": "Environment variable `LLM_PLATFORM_API_KEY` is set."
+        },
+        {
+          "name": "bwrap",
+          "ok": true,
+          "detail": "Wrapper `nkl-opencode-bwrap.sh` dry-run passed (`/usr/bin/bwrap`)."
+        },
+        {
+          "name": "mcp",
+          "ok": true,
+          "detail": "Live `/mcp` initialize succeeded at `http://127.0.0.1:8765/mcp` (session `nkl-mcp-6e8cd3c2ae66b4f166fad765`)."
+        }
+      ]
+    }
+  },
+  "notes": {
+    "oai_targets_scope": "Full 12-task sweep (B1-B12)",
+    "cli_initial_scope": "4-task spot-check (B1, B3, B5, B8) captured before CliStreamEvent parse_cli_ndjson_line fix (answer_text was blank on completed CLI runs such as B3)",
+    "cli_recheck_scope": "opencode-local:off and opencode-local:auto re-verified on B1, B3 after parse_cli_ndjson_line fix (0 cloud quota spent)"
+  },
+  "targets": {
+    "local:off": {
+      "target": "local:off",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 10,
+      "total_tasks": 12,
+      "mean_wall_time_s": 8.76,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "opened=True, mentions_len=True (expected 2819 bp)",
+          "wall_time_s": 7.144,
+          "steps": 3,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B2",
+          "tier": 1,
+          "title": "Open workspace FASTA & inspect",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "inspected=True, len_720=True, gc_match=True (expected 52.1%)",
+          "wall_time_s": 13.491,
+          "steps": 6,
+          "tool_calls": 5,
+          "tool_errors": 2,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "example_gc_window",
+              "status": "error",
+              "error": "NoRawDnaWriteGuard blocked LLM-authored inline DNA `sequence` (720 bp > 120 bp) on `example_gc_window`. Use construct handles (`construct_id`, `input_path`, `record_ids`) with `pcr`, `digest`, `gibson`, `golden_gate`, or"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "NoRawDnaWriteGuard blocked writing 720 bp of inline DNA via `workspace_ops.write_file`. Use `pcr`, `digest`, `gibson`, `golden_gate`, `convert`, or handle-based `seq_edit`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=True",
+          "wall_time_s": 3.095,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B4",
+          "tier": 2,
+          "title": "Annotate & highlight in UI",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "annotated=True, ui_selected=True",
+          "wall_time_s": 5.621,
+          "steps": 2,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "annotate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "primer_design=True, pcr=True",
+          "wall_time_s": 13.717,
+          "steps": 6,
+          "tool_calls": 6,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "warning"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "warning"
+            }
+          ]
+        },
+        {
+          "task_id": "B6",
+          "tier": 3,
+          "title": "Virtual digest & diagnostic suggestion",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "digest=True, mentions_bands=True",
+          "wall_time_s": 3.544,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B7",
+          "tier": 3,
+          "title": "Silent BsaI domestication in CDS",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "seq_edit=True, saved=cds_domesticated.gb, bsai_removed=True",
+          "wall_time_s": 12.087,
+          "steps": 9,
+          "tool_calls": 10,
+          "tool_errors": 2,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Provide `record`, `input_path`, or `sequence` to `seq_inspect`."
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_edit",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "dna_ok=True(3475bp), fasta_ok=True(3475bp), convert=True",
+          "wall_time_s": 18.773,
+          "steps": 10,
+          "tool_calls": 12,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "warning"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ligation",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B9",
+          "tier": 4,
+          "title": "2-part SOE-PCR fusion + bench protocol",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "soe_pcr=False, fusion_protocol_saved=False",
+          "wall_time_s": 10.212,
+          "steps": 7,
+          "tool_calls": 9,
+          "tool_errors": 4,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_edit",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_edit",
+              "status": "error",
+              "error": "ValueError: Provide either `record` or `input_path` to `seq_edit`."
+            },
+            {
+              "tool_id": "seq_edit",
+              "status": "error",
+              "error": "RepeatErrorBreaker tripped on `seq_edit` after identical error: ValueError: Provide either `record` or `input_path` to `seq_edit`.. Remediation: Inspect parameters with `read_tool_docs(tool_id='seq_edit')` or change stra"
+            }
+          ]
+        },
+        {
+          "task_id": "B10",
+          "tier": 4,
+          "title": "BsaI Golden Gate assembly + save",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "golden_gate=True, saved_circular=True",
+          "wall_time_s": 3.38,
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "golden_gate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B11",
+          "tier": 5,
+          "title": "Multi-stage Entry Vector break-even analysis",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "cloning_strategy=False, cost_analysis=False",
+          "wall_time_s": 5.33,
+          "steps": 3,
+          "tool_calls": 3,
+          "tool_errors": 2,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "error",
+              "error": "InvalidToolArgumentError: Unknown input key(s) for `cloning_strategy`: ['record']. Valid input fields: [actor, direct_method, dropout_marker, entry_enzyme, has_internal_repeats, insert_length_bp, insert_paths, insert_rec"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "error",
+              "error": "RepeatErrorBreaker tripped on `cloning_strategy` after identical error: InvalidToolArgumentError: Unknown input key(s) for `cloning_strategy`: ['record']. Valid input fields: [actor, direct_method, dropout_marker, entry_"
+            }
+          ]
+        },
+        {
+          "task_id": "B12",
+          "tier": 5,
+          "title": "Troubleshoot rSAP/5'-OH + align Sanger read",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "align=True, explains_rsap_5oh=True",
+          "wall_time_s": 8.731,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "align",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "local:fast": {
+      "target": "local:fast",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 10,
+      "total_tasks": 12,
+      "mean_wall_time_s": 8.14,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "opened=True, mentions_len=True (expected 2819 bp)",
+          "wall_time_s": 7.284,
+          "steps": 3,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B2",
+          "tier": 1,
+          "title": "Open workspace FASTA & inspect",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "inspected=True, len_720=True, gc_match=True (expected 52.1%)",
+          "wall_time_s": 12.055,
+          "steps": 6,
+          "tool_calls": 5,
+          "tool_errors": 3,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "example_gc_window",
+              "status": "error",
+              "error": "NoRawDnaWriteGuard blocked LLM-authored inline DNA `sequence` (720 bp > 120 bp) on `example_gc_window`. Use construct handles (`construct_id`, `input_path`, `record_ids`) with `pcr`, `digest`, `gibson`, `golden_gate`, or"
+            },
+            {
+              "tool_id": "example_gc_window",
+              "status": "error",
+              "error": "FileNotFoundError: [Errno 2] No such file or directory: 'gene_insert.fasta'"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "NoRawDnaWriteGuard blocked writing 720 bp of inline DNA via `workspace_ops.write_file`. Use `pcr`, `digest`, `gibson`, `golden_gate`, `convert`, or handle-based `seq_edit`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=True",
+          "wall_time_s": 3.467,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B4",
+          "tier": 2,
+          "title": "Annotate & highlight in UI",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "annotated=True, ui_selected=True",
+          "wall_time_s": 5.34,
+          "steps": 3,
+          "tool_calls": 4,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "annotate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "primer_design=True, pcr=True",
+          "wall_time_s": 11.001,
+          "steps": 6,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "warning"
+            }
+          ]
+        },
+        {
+          "task_id": "B6",
+          "tier": 3,
+          "title": "Virtual digest & diagnostic suggestion",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "digest=True, mentions_bands=True",
+          "wall_time_s": 2.969,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B7",
+          "tier": 3,
+          "title": "Silent BsaI domestication in CDS",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "seq_edit=True, saved=cds_domesticated.gb, bsai_removed=True",
+          "wall_time_s": 2.709,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "seq_edit",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "dna_ok=False(3488bp), fasta_ok=False(3488bp), convert=True",
+          "wall_time_s": 18.52,
+          "steps": 9,
+          "tool_calls": 12,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "warning"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ligation",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B9",
+          "tier": 4,
+          "title": "2-part SOE-PCR fusion + bench protocol",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "soe_pcr=False, fusion_protocol_saved=False",
+          "wall_time_s": 5.129,
+          "steps": 4,
+          "tool_calls": 5,
+          "tool_errors": 3,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "RepeatErrorBreaker tripped on `seq_inspect` after identical error: ValueError: Both `start` and `end` are required for `inspect_window`.. Remediation: Inspect parameters with `read_tool_docs(tool_id='seq_inspect')` or ch"
+            }
+          ]
+        },
+        {
+          "task_id": "B10",
+          "tier": 4,
+          "title": "BsaI Golden Gate assembly + save",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "golden_gate=True, saved_circular=True",
+          "wall_time_s": 3.51,
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "golden_gate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B11",
+          "tier": 5,
+          "title": "Multi-stage Entry Vector break-even analysis",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "cloning_strategy=True, cost_analysis=True",
+          "wall_time_s": 13.419,
+          "steps": 3,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B12",
+          "tier": 5,
+          "title": "Troubleshoot rSAP/5'-OH + align Sanger read",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "align=True, explains_rsap_5oh=True",
+          "wall_time_s": 12.245,
+          "steps": 5,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "align",
+              "status": "warning"
+            },
+            {
+              "tool_id": "align",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "local:auto": {
+      "target": "local:auto",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 11,
+      "total_tasks": 12,
+      "mean_wall_time_s": 12.39,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "opened=True, mentions_len=True (expected 2819 bp)",
+          "wall_time_s": 6.906,
+          "steps": 3,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B2",
+          "tier": 1,
+          "title": "Open workspace FASTA & inspect",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "inspected=True, len_720=True, gc_match=True (expected 52.1%)",
+          "wall_time_s": 8.268,
+          "steps": 4,
+          "tool_calls": 3,
+          "tool_errors": 1,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "example_gc_window",
+              "status": "error",
+              "error": "NoRawDnaWriteGuard blocked LLM-authored inline DNA `sequence` (720 bp > 120 bp) on `example_gc_window`. Use construct handles (`construct_id`, `input_path`, `record_ids`) with `pcr`, `digest`, `gibson`, `golden_gate`, or"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=True",
+          "wall_time_s": 5.387,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 713,
+          "tool_trace": [
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B4",
+          "tier": 2,
+          "title": "Annotate & highlight in UI",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "annotated=True, ui_selected=True",
+          "wall_time_s": 5.147,
+          "steps": 2,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "annotate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "primer_design=True, pcr=False",
+          "wall_time_s": 21.033,
+          "steps": 13,
+          "tool_calls": 12,
+          "tool_errors": 3,
+          "reasoning_chars": 1192,
+          "tool_trace": [
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Provide `record`, `input_path`, or `sequence` to `seq_inspect`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "Refused `workspace_ops.read_file` on internal `.nuklain/blobs/` storage (`.nuklain/blobs/266aa30a0f7ebb2617ea9c200dd078f24170a29cc106b7cb7ecbe15a645a4f4a.json`). Reference constructs via `construct_id` and inspect sequen"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B6",
+          "tier": 3,
+          "title": "Virtual digest & diagnostic suggestion",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "digest=True, mentions_bands=True",
+          "wall_time_s": 2.94,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B7",
+          "tier": 3,
+          "title": "Silent BsaI domestication in CDS",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "seq_edit=True, saved=cds_domesticated.gb, bsai_removed=True",
+          "wall_time_s": 9.87,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 2592,
+          "tool_trace": [
+            {
+              "tool_id": "seq_edit",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "dna_ok=True(3475bp), fasta_ok=True(3475bp), convert=True",
+          "wall_time_s": 20.727,
+          "steps": 11,
+          "tool_calls": 16,
+          "tool_errors": 2,
+          "reasoning_chars": 873,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "warning"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ligation",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B9",
+          "tier": 4,
+          "title": "2-part SOE-PCR fusion + bench protocol",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "soe_pcr=True, fusion_protocol_saved=True",
+          "wall_time_s": 21.424,
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "reasoning_chars": 5204,
+          "tool_trace": [
+            {
+              "tool_id": "soe_pcr",
+              "status": "warning"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B10",
+          "tier": 4,
+          "title": "BsaI Golden Gate assembly + save",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "golden_gate=True, saved_circular=True",
+          "wall_time_s": 7.959,
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "reasoning_chars": 1694,
+          "tool_trace": [
+            {
+              "tool_id": "golden_gate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B11",
+          "tier": 5,
+          "title": "Multi-stage Entry Vector break-even analysis",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "cloning_strategy=True, cost_analysis=True",
+          "wall_time_s": 23.58,
+          "steps": 10,
+          "tool_calls": 9,
+          "tool_errors": 5,
+          "reasoning_chars": 3521,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "error",
+              "error": "ValidationError: 1 validation error for InputModel\nvector.topology\n  Extra inputs are not permitted [type=extra_forbidden, input_value='circular', input_type=str]\n    For further information visit https://errors.pydantic"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "warning"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "Refused `workspace_ops.read_file` on internal `.nuklain/blobs/` storage (`.nuklain/blobs/20a37b516b3182bc713776d156207efce3c5a4655a45e6612ff982d8da2c5911.json`). Reference constructs via `construct_id` and inspect sequen"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "error",
+              "error": "ValueError: `accession` or `offline_fixture` must be provided when action='fetch'."
+            },
+            {
+              "tool_id": "connectors",
+              "status": "error",
+              "error": "ValueError: Provider 'addgene' does not support action='search' (use 'vector_library', 'ncbi', or 'ensembl')."
+            },
+            {
+              "tool_id": "connectors",
+              "status": "error",
+              "error": "RepeatErrorBreaker tripped on `connectors` after identical error: ValueError: `accession` or `offline_fixture` must be provided when action='fetch'.. Remediation: Inspect parameters with `read_tool_docs(tool_id='connecto"
+            }
+          ]
+        },
+        {
+          "task_id": "B12",
+          "tier": 5,
+          "title": "Troubleshoot rSAP/5'-OH + align Sanger read",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "align=True, explains_rsap_5oh=True",
+          "wall_time_s": 15.476,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 2932,
+          "tool_trace": [
+            {
+              "tool_id": "align",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "local:deep": {
+      "target": "local:deep",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 11,
+      "total_tasks": 12,
+      "mean_wall_time_s": 23.6,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "opened=True, mentions_len=True (expected 2819 bp)",
+          "wall_time_s": 15.842,
+          "steps": 3,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 2857,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B2",
+          "tier": 1,
+          "title": "Open workspace FASTA & inspect",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "inspected=True, len_720=True, gc_match=True (expected 52.1%)",
+          "wall_time_s": 21.453,
+          "steps": 2,
+          "tool_calls": 2,
+          "tool_errors": 1,
+          "reasoning_chars": 7845,
+          "tool_trace": [
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "example_gc_window",
+              "status": "error",
+              "error": "FileNotFoundError: [Errno 2] No such file or directory: 'gene_insert.fasta'"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=True",
+          "wall_time_s": 6.842,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 1085,
+          "tool_trace": [
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B4",
+          "tier": 2,
+          "title": "Annotate & highlight in UI",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "annotated=True, ui_selected=True",
+          "wall_time_s": 13.176,
+          "steps": 2,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 3209,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "annotate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "primer_design=True, pcr=True",
+          "wall_time_s": 24.719,
+          "steps": 5,
+          "tool_calls": 4,
+          "tool_errors": 1,
+          "reasoning_chars": 7193,
+          "tool_trace": [
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Provide `record`, `input_path`, or `sequence` to `seq_inspect`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "warning"
+            }
+          ]
+        },
+        {
+          "task_id": "B6",
+          "tier": 3,
+          "title": "Virtual digest & diagnostic suggestion",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "digest=False, mentions_bands=False",
+          "wall_time_s": 29.353,
+          "steps": 7,
+          "tool_calls": 6,
+          "tool_errors": 3,
+          "reasoning_chars": 8445,
+          "tool_trace": [
+            {
+              "tool_id": "digest",
+              "status": "error",
+              "error": "KeyError: 'Unknown restriction enzyme `[\"EcoRI\"` in catalog `configs/enzymes/rebase_commercial.toml`.'"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "error",
+              "error": "KeyError: 'Unknown restriction enzyme `[\"EcoRI\"` in commercial REBASE catalog.'"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "error",
+              "error": "RepeatErrorBreaker tripped on `digest` after identical error: KeyError: 'Unknown restriction enzyme `[\"EcoRI\"` in catalog `configs/enzymes/rebase_commercial.toml`.'. Remediation: Verify REBASE enzyme names (`EcoRI`, `Bsa"
+            }
+          ]
+        },
+        {
+          "task_id": "B7",
+          "tier": 3,
+          "title": "Silent BsaI domestication in CDS",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "seq_edit=True, saved=cds_domesticated.gb, bsai_removed=True",
+          "wall_time_s": 21.006,
+          "steps": 6,
+          "tool_calls": 5,
+          "tool_errors": 1,
+          "reasoning_chars": 5203,
+          "tool_trace": [
+            {
+              "tool_id": "seq_edit",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "error",
+              "error": "KeyError: 'Unknown restriction enzyme `[\"BsaI\"]` in catalog `configs/enzymes/rebase_commercial.toml`.'"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_edit",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "dna_ok=True(3475bp), fasta_ok=True(3475bp), convert=True",
+          "wall_time_s": 41.939,
+          "steps": 13,
+          "tool_calls": 17,
+          "tool_errors": 2,
+          "reasoning_chars": 4420,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "Refused `workspace_ops.read_file` on internal `.nuklain/blobs/` storage (`.nuklain/blobs/a9ad973fc4536e2eca534dc36ea43d6da45e4f624f83f4b2c55fe465e96e92ef.json`). Reference constructs via `construct_id` and inspect sequen"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "warning"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ligation",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "render_figure",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B9",
+          "tier": 4,
+          "title": "2-part SOE-PCR fusion + bench protocol",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "soe_pcr=True, fusion_protocol_saved=True",
+          "wall_time_s": 31.833,
+          "steps": 9,
+          "tool_calls": 11,
+          "tool_errors": 4,
+          "reasoning_chars": 4301,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "error",
+              "error": "ValueError: Both `start` and `end` are required for `inspect_window`."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "soe_pcr",
+              "status": "error",
+              "error": "InvalidToolArgumentError: Unknown input key(s) for `soe_pcr`: ['input']. Valid input fields: [actor, fragments, input_paths, order_sheet_path, order_vendor, outer_fwd_tail, outer_rev_tail, output_path, product_id, produc"
+            },
+            {
+              "tool_id": "soe_pcr",
+              "status": "error",
+              "error": "ValidationError: 1 validation error for InputModel\nfragments\n  Input should be a valid list [type=list_type, input_value='[{\"end\": 300, \"input_pat..._b.fasta\", \"start\": 0}]', input_type=str]\n    For further information v"
+            },
+            {
+              "tool_id": "soe_pcr",
+              "status": "warning"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B10",
+          "tier": 4,
+          "title": "BsaI Golden Gate assembly + save",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "golden_gate=True, saved_circular=True",
+          "wall_time_s": 14.425,
+          "steps": 4,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 3821,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "golden_gate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B11",
+          "tier": 5,
+          "title": "Multi-stage Entry Vector break-even analysis",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "cloning_strategy=True, cost_analysis=True",
+          "wall_time_s": 42.122,
+          "steps": 13,
+          "tool_calls": 12,
+          "tool_errors": 5,
+          "reasoning_chars": 10397,
+          "tool_trace": [
+            {
+              "tool_id": "cloning_strategy",
+              "status": "warning"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "Refused `workspace_ops.read_file` on internal `.nuklain/blobs/` storage (`.nuklain/blobs/252b6ef01724630400de7185e8cbe5b53370a724684337fe83826eaba0f17ecf.json`). Reference constructs via `construct_id` and inspect sequen"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "warning"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "warning"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "ValidationError: 1 validation error for WorkspaceOpsInput\nargv\n  Input should be a valid list [type=list_type, input_value='[\"jq\", \".cost_curve[] | ...ning_strategy_n8.json\"]', input_type=str]\n    For further information"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "ValidationError: 1 validation error for WorkspaceOpsInput\nargv\n  Input should be a valid list [type=list_type, input_value='[\"python3\", \"-c\", \"impor...ts\\']==8], indent=2))\"]', input_type=str]\n    For further information"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "ValidationError: 1 validation error for WorkspaceOpsInput\nargv\n  Input should be a valid list [type=list_type, input_value='[\"python3\", \"/tmp/nkl_be..._de7wbk/extract_n8.py\"]', input_type=str]\n    For further information"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "ValidationError: 1 validation error for WorkspaceOpsInput\nargv\n  Input should be a valid list [type=list_type, input_value='[\"cat\", \"/tmp/nkl_bench_...ning_strategy_n8.json\"]', input_type=str]\n    For further information"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B12",
+          "tier": 5,
+          "title": "Troubleshoot rSAP/5'-OH + align Sanger read",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "align=True, explains_rsap_5oh=True",
+          "wall_time_s": 20.486,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 3164,
+          "tool_trace": [
+            {
+              "tool_id": "align",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "scicore:auto": {
+      "target": "scicore:auto",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 11,
+      "total_tasks": 12,
+      "mean_wall_time_s": 15.39,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "opened=True, mentions_len=True (expected 2819 bp)",
+          "wall_time_s": 5.406,
+          "steps": 5,
+          "tool_calls": 6,
+          "tool_errors": 1,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "error",
+              "error": "InvalidToolArgumentError: Unknown input key(s) for `enzyme_info`: ['enzkl_bench_B1_eae1i5s8']. Valid input fields: [action, enzyme, enzymes, flank_bp, input_path, input_paths, motif, output_path, outside_cds_only, overha"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B2",
+          "tier": 1,
+          "title": "Open workspace FASTA & inspect",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "inspected=True, len_720=True, gc_match=True (expected 52.1%)",
+          "wall_time_s": 5.703,
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=True",
+          "wall_time_s": 11.014,
+          "steps": 2,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 644,
+          "tool_trace": [
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B4",
+          "tier": 2,
+          "title": "Annotate & highlight in UI",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "annotated=True, ui_selected=True",
+          "wall_time_s": 6.024,
+          "steps": 4,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "annotate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "primer_design=True, pcr=True",
+          "wall_time_s": 25.706,
+          "steps": 13,
+          "tool_calls": 13,
+          "tool_errors": 2,
+          "reasoning_chars": 137,
+          "tool_trace": [
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "Refused `workspace_ops.read_file` on internal `.nuklain/blobs/` storage (`.nuklain/blobs/d8dcb6959ad947d07ad1564f96d310ca13a0510fd40b3771e128e05cbc62bc31.json`). Reference constructs via `construct_id` and inspect sequen"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "error",
+              "error": "ValueError: Cannot infer sequence format from path extension: 'gene_insert_ecori_hindiii.json'"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "read_tool_docs",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "warning"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B6",
+          "tier": 3,
+          "title": "Virtual digest & diagnostic suggestion",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "digest=True, mentions_bands=True",
+          "wall_time_s": 8.903,
+          "steps": 4,
+          "tool_calls": 4,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "read_tool_docs",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B7",
+          "tier": 3,
+          "title": "Silent BsaI domestication in CDS",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "seq_edit=True, saved=cds_domesticated.gb, bsai_removed=True",
+          "wall_time_s": 14.578,
+          "steps": 7,
+          "tool_calls": 10,
+          "tool_errors": 0,
+          "reasoning_chars": 306,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_edit",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "warning"
+            },
+            {
+              "tool_id": "align",
+              "status": "ok"
+            },
+            {
+              "tool_id": "translate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "translate",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "dna_ok=False(0bp), fasta_ok=False(0bp), convert=False",
+          "wall_time_s": 29.543,
+          "steps": 13,
+          "tool_calls": 16,
+          "tool_errors": 2,
+          "reasoning_chars": 104,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "read_tool_docs",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "error",
+              "error": "ValueError: Cannot infer sequence format from path extension: 'gene_insert_EH_primers.json'"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "warning"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "error",
+              "error": "InvalidToolArgumentError: Unknown input key(s) for `pcr`: ['settings_override']. Valid input fields: [actor, fwd_primer, input_path, output_path, product_id, product_name, record, rev_primer, sequence, topology]."
+            },
+            {
+              "tool_id": "pcr",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B9",
+          "tier": 4,
+          "title": "2-part SOE-PCR fusion + bench protocol",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "soe_pcr=True, fusion_protocol_saved=True",
+          "wall_time_s": 18.017,
+          "steps": 8,
+          "tool_calls": 9,
+          "tool_errors": 1,
+          "reasoning_chars": 133,
+          "tool_trace": [
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "soe_pcr",
+              "status": "warning"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "warning"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "translate",
+              "status": "error",
+              "error": "InvalidToolArgumentError: Unknown input key(s) for `translate`: ['end', 'start', 'strand']. Valid input fields: [cds_ids, input_path, mode, molecule, output_path, record, sequence, topology]."
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B10",
+          "tier": 4,
+          "title": "BsaI Golden Gate assembly + save",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "golden_gate=True, saved_circular=True",
+          "wall_time_s": 13.393,
+          "steps": 7,
+          "tool_calls": 9,
+          "tool_errors": 0,
+          "reasoning_chars": 270,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "read_tool_docs",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "golden_gate",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B11",
+          "tier": 5,
+          "title": "Multi-stage Entry Vector break-even analysis",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "cloning_strategy=True, cost_analysis=True",
+          "wall_time_s": 22.576,
+          "steps": 13,
+          "tool_calls": 13,
+          "tool_errors": 2,
+          "reasoning_chars": 354,
+          "tool_trace": [
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "read_tool_docs",
+              "status": "ok"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "warning"
+            },
+            {
+              "tool_id": "read_tool_docs",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "Refused `workspace_ops.read_file` on internal `.nuklain/blobs/` storage (`.nuklain/blobs/252b6ef01724630400de7185e8cbe5b53370a724684337fe83826eaba0f17ecf.json`). Reference constructs via `construct_id` and inspect sequen"
+            },
+            {
+              "tool_id": "cloning_strategy",
+              "status": "warning"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "error",
+              "error": "ValidationError: 1 validation error for WorkspaceOpsInput\nlimit\n  Input should be less than or equal to 500 [type=less_than_equal, input_value=60000, input_type=int]\n    For further information visit https://errors.pydan"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "warning"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B12",
+          "tier": 5,
+          "title": "Troubleshoot rSAP/5'-OH + align Sanger read",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "align=True, explains_rsap_5oh=True",
+          "wall_time_s": 23.83,
+          "steps": 8,
+          "tool_calls": 14,
+          "tool_errors": 3,
+          "reasoning_chars": 494,
+          "tool_trace": [
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "load_skill",
+              "status": "ok"
+            },
+            {
+              "tool_id": "align",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "error",
+              "error": "KeyError: 'Unknown restriction enzyme `rSAP` in commercial REBASE catalog.'"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "align",
+              "status": "ok"
+            },
+            {
+              "tool_id": "read_tool_docs",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "error",
+              "error": "BiologicalFailureError: No productive PCR amplicon found on template `gene_insert` (fwd_hits=1, rev_hits=0, min_3prime_match=12, max_mismatches=2)."
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "error",
+              "error": "RepeatErrorBreaker tripped on `pcr` after identical error: BiologicalFailureError: No productive PCR amplicon found on template `gene_insert` (fwd_hits=1, rev_hits=0, min_3prime_match=12, max_mismatches=2).. Remediation:"
+            }
+          ]
+        }
+      ]
+    },
+    "opencode-local:off": {
+      "target": "opencode-local:off",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 0,
+      "total_tasks": 4,
+      "mean_wall_time_s": 116.63,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.193,
+          "steps": 2,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "annotate",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=False",
+          "wall_time_s": 15.852,
+          "steps": 5,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.285,
+          "steps": 1,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.197,
+          "steps": 37,
+          "tool_calls": 37,
+          "tool_errors": 10,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "digest",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ligation",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "ligation",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "ligation",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "convert",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "runtime_exception"
+            }
+          ]
+        }
+      ]
+    },
+    "opencode-local:auto": {
+      "target": "opencode-local:auto",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 0,
+      "total_tasks": 4,
+      "mean_wall_time_s": 100.32,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": false,
+          "status": "error",
+          "validation_note": "AgentAuthRequired: Agent `opencode-local` requires interactive login or API credentials: {\"type\":\"tool_use\",\"timestamp\":1794937149611,\"sessionID\":\"ses_e1569f8faffehj1pQPu7psZwVE\",\"part\":{\"partID\":\"prt_1ea971097002HDBX8AwabP7xme\",\"sessionID\":\"ses_e1569f8faffehj1pQPu7psZwVE\",\"messageID\":\"msg_1ea9709bb001VFtEm4hGa3Aj2t\",\"type\":\"tool\",\"id\":\"chatcmpl-tool-884d2c2ed3477b9e\",\"tool\":\"shell\",\"state\":{\"status\":\"completed\",\"input\":{\"command\":\"curl -s http://127.0.0.1:8785/mcp?token=QpYWZm1bkJk797fF -X POST -H \\\"Content-Type: application/json\\\" -d '{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":\\\"9\\\",\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"workspace_ops\\\",\\\"args\\\":{\\\"action\\\":\\\"write_file\\\",\\\"path\\\":\\\"/tmp/pbad24.fasta\\\",\\\"content\\\":\\\">X81837.1 E.coli DNA for pBAD24 cloning vector\\\\nATCGATGCATAATGTGCCTGTCAAATGGACGAAGCAGGGATTCTGCAAACCCTATGCTACTCCGTCAAGCCGTCAATTGTCTGATTCGTTACCAATTATGACAACTTGACGGCTACATCATTCACTTTTTCTTCACAACCGGCACGGAACTCGCTCGGGCTGGCCCCGGTGCATTTTTTAAATACCCGCGAGAAATAGAGTTGATCGTCAAAACCAACATTGCGACCGACGGTGGCGATAGGCATCCGGGTGGTGCTCAAAAGCAGCTTCGCCTGGCTGATACGTTGGTCCTCGCGCCAGCTTAAGACGCTAATCCCTAACTGCTGGCGGAAAAGATGTGACAGACGCGACGGCGACAAGCAAACATGCTGTGCGACGCTGGCGATATCAAAATTGCTGTCTGCCAGGTGATCGCTGATTACTGACAAGCCTCGCGTACCCGATTATCCATCGGTGGATGGAGCGACTCGTTAATCGCTTCCATGCGCCGCAGTAACAATTGCTCAAGCAGATTTATCGCCAGCAGCTCCGAATAGCGCCCTTCCCCTTGCCCGGCGTTAATGATTTGCCCAAACAGGTCGCTGAAATGCGGCTGGTGCGCTTCATCCGGGCGAAAGAACCCCGTATTGGCAAATATTGACGGCCAGTTAAGCCATTCATGCCAGTAGGCGCGCGGACGAAAGTAAACCCACTGGTGATACCATTCGCGAGCCTCCGGATGACGACCGTAGTGATGAATCTCTCCTGGCGGGAACAGCAAAATATCACCCGGTCGGCAAACAAATTCTCGTCCCTGATTTTTCACCACCCCCTGACCGCGAATGGTGAGATTGAGAATAAACCTTTCATTCCCAGCGGTCGGTCGATAAAAAAATCGAGATAACCGTTGGCCTCAATCGGCGTTAAACCCGCCACCAGATGGGCATTAAACGAGTATCCCGGCAGCAGGGGATCATTTTGCGCTTCAGCCATACTTTTCATACTCCCGCCATTCAGAGAAGAAACCAATTGTCCATATTGCATCAGACATTGCCGTCACTGCGTCTTTTACTGGCTCTTCTCGCTAACCAAACCGGTAACCCCGCTTATTAAAAGCATTCTGTAACAAAGCGGGACCAAAGCCATGACAAAAACGCGTAACAAAAGTGTCTATAATCACGGCAGAAAAGTCCACATTGATTATTTGCACGGCGTCACACTTTGCTATGCCATAGCATTTTTATCCATAAGATTAGCGGATCCTACCTGACGCTTTTTATCGCAACTCTCTACTGTTTCTCCATACCCGTTTTTTTGGGCTAGCAGGAGGAATTCACCATGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCTGTTTTGGCGGATGAGAGAAGATTTTCAGCCTGATACAGATTAAATCAGAACGCAGAAGCGGTCTGATAAAACAGAATTTGCCTGGCGGCAGTAGCGCGGTGGTCCCACCTGACCCCATGCCGAACTCAGAAGTGAAACGCCGTAGCGCCGATGGTAGTGTGGGGTCTCCCATGCGAGAGTAGGGAACTGCCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTGAGTAGGACAAATCCGCCGGGAGCGGATTTGAACGTTGCGAAGCAACGGCCCGGAGGGTGGCGGGCAGGACGCCCGCCATAAACTGCCAGGCATCAAATTAAGCAGAAGGCCATCCTGACGGATGGCCTTTTTGCGTTTCTACAAACTCTTTTGTTTATTTTTCTAAATACATTCAAATATGTATCCGCTCATGAGACAATAACCCTGATAAATGCTTCAATAATATTGAAAAAGGAAGAGTATGAGTATTCAACATTTCCGTGTCGCCCTTATTCCCTTTTTTGCGGCATTTTGCCTTCCTGTTTTTGCTCACCCAGAAACGCTGGTGAAAGTAAAAGATGCTGAAGATCAGTTGGGTGCACGAGTGGGTTACATCGAACTGGATCTCAACAGCGGTAAGATCCTTGAGAGTTTTCGCCCCGAAGAACGTTTTCCAATGATGAGCACTTTTAAAGTTCTGCTATGTGGCGCGGTATTATCCCGTGTTGACGCCGGGCAAGAGCAACTCGGTCGCCGCATACACTATTCTCAGAATGACTTGGTTGAGTACTCACCAGTCACAGAAAAGCATCTTACGGATGGCATGACAGTAAGAGAATTATGCAGTGCTGCCATAACCATGAGTGATAACACTGCGGCCAACTTACTTCTGACAACGATCGGAGGACCGAAGGAGCTAACCGCTTTTTTGCACAACATGGGGGATCATGTAACTCGCCTTGATCGTTGGGAACCGGAGCTGAATGAAGCCATACCAAACGACGAGCGTGACACCACGATGCCTGTAGCAATGGCAACAACGTTGCGCAAACTATTAACTGGCGAACTACTTACTCTAGCTTCCCGGCAACAATTAATAGACTGGATGGAGGCGGATAAAGTTGCAGGACCACTTCTGCGCTCGGCCCTTCCGGCTGGCTGGTTTATTGCTGATAAATCTGGAGCCGGTGAGCGTGGGTCTCGCGGTATCATTGCAGCACTGGGGCCAGATGGTAAGCCCTCCCGTATCGTAGTTATCTACACGACGGGGAGTCAGGCAACTATGGATGAACGAAATAGACAGATCGCTGAGATAGGTGCCTCACTGATTAAGCATTGGTAACTGTCAGACCAAGTTTACTCATATATACTTTAGATTGATTTACGCGCCCTGTAGCGGCGCATTAAGCGCGGCGGGTGTGGTGGTTACGCGCAGCGTGACCGCTACACTTGCCAGCGCCCTAGCGCCCGCTCCTTTCGCTTTCTTCCCTTCCTTTCTCGCCACGTTCGCCGGCTTTCCCCGTCAAGCTCTAAATCGGGGGCTCCCTTTAGGGTTCCGATTTAGTGCTTTACGGCACCTCGACCCCAAAAAACTTGATTTGGGTGATGGTTCACGTAGTGGGCCATCGCCCTGATAGACGGTTTTTCGCCCTTTGACGTTGGAGTCCACGTTCTTTAATAGTGGACTCTTGTTCCAAACTTGAACAACACTCAACCCTATCTCGGGCTATTCTTTTGATTTATAAGGGATTTTGCCGATTTTCGGCCTATTGGTTAAAAAATGAGCTGATTTAACAAAAATTTAACGCGAATTTTAACAAAATATTAACGTTTACAATTTAAAAGGATCTAGGTGAAGATCCTTTTTGATAATCTCATGACCAAAATCCCTTAACGTGAGTTTTCGTTCCACTGAGCGTCAGACCCCGTAGAAAAGATCAAAGGATCTTCTTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAAAACGCCAGCAACGCGGCCTTTTTACGGTTCCTGGCCTTTTGCTGGCCTTTTGCTCACATGTTCTTTCCTGCGTTATCCCCTGATTCTGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGAGCGCCTGATGCGGTATTTTCTCCTTACGCATCTGTGCGGTATTTCACACCGCATAGGGTCATGGCTGCGCCCCGACACCCCGCCAACACCCGCTGACGCGCCCTGACGGGCTTGTCTGCTCCCGGCATCCGCTTACAGACAAGCTGTGACCGTCTCCGGGAGCTGCATGTGTCAGAGGTTTTCACCGTCATCACCGAAACGCGCGAGGCAGCAAGGAGATGGCGCCCAACAGTCCCCCGGCCACGGGGCCTGCCACCATACCCACGCCGAAACAAGCGCTCATGAGCCCGAAGTGGCGAGCCCGATCTTCCCCATCGGTGATGTCGGCGATATAGGCGCCAGCAACCGCACCTGTGGCGCCGGTGATGCCGGCCACGATGCGTCCGGCGTAGAGGATCTGCTCATGTTTGACAGCTTATC\\\\n\\\"}}}' 2>&1 | python3 -m json.tool\",\"timeout\":10000},\"output\":\"{\\n    \\\"jsonrpc\\\": \\\"2.0\\\",\\n    \\\"id\\\": \\\"9\\\",\\n    \\\"result\\\": {\\n        \\\"content\\\": [\\n            {\\n                \\\"type\\\": \\\"text\\\",\\n                \\\"text\\\": \\\"ValidationError: 1 validation error for WorkspaceOpsInput\\\\naction\\\\n  Field required [type=missing, input_value={}, input_type=dict]\\\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\\"\\n            }\\n        ],\\n        \\\"isError\\\": true\\n    }\\n}\\n\",\"title\":\"shell\",\"metadata\":{\"metadata\":{\"status\":\"completed\",\"truncated\":false,\"exit\":0},\"content\":[{\"type\":\"text\",\"text\":\"{\\n    \\\"jsonrpc\\\": \\\"2.0\\\",\\n    \\\"id\\\": \\\"9\\\",\\n    \\\"result\\\": {\\n        \\\"content\\\": [\\n            {\\n                \\\"type\\\": \\\"text\\\",\\n                \\\"text\\\": \\\"ValidationError: 1 validation error for WorkspaceOpsInput\\\\naction\\\\n  Field required [type=missing, input_value={}, input_type=dict]\\\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\\"\\n            }\\n        ],\\n        \\\"isError\\\": true\\n    }\\n}\\n\"}],\"providerCall\":{\"executed\":false},\"providerResult\":{\"executed\":false},\"rawInput\":\"{\\\"command\\\": \\\"curl -s http://127.0.0.1:8785/mcp?token=QpYWZm1bkJk797fF -X POST -H \\\\\\\"Content-Type: application/json\\\\\\\" -d '{\\\\\\\"jsonrpc\\\\\\\":\\\\\\\"2.0\\\\\\\",\\\\\\\"id\\\\\\\":\\\\\\\"9\\\\\\\",\\\\\\\"method\\\\\\\":\\\\\\\"tools/call\\\\\\\",\\\\\\\"params\\\\\\\":{\\\\\\\"name\\\\\\\":\\\\\\\"workspace_ops\\\\\\\",\\\\\\\"args\\\\\\\":{\\\\\\\"action\\\\\\\":\\\\\\\"write_file\\\\\\\",\\\\\\\"path\\\\\\\":\\\\\\\"/tmp/pbad24.fasta\\\\\\\",\\\\\\\"content\\\\\\\":\\\\\\\">X81837.1 E.coli DNA for pBAD24 cloning vector\\\\\\\\nATCGATGCATAATGTGCCTGTCAAATGGACGAAGCAGGGATTCTGCAAACCCTATGCTACTCCGTCAAGCCGTCAATTGTCTGATTCGTTACCAATTATGACAACTTGACGGCTACATCATTCACTTTTTCTTCACAACCGGCACGGAACTCGCTCGGGCTGGCCCCGGTGCATTTTTTAAATACCCGCGAGAAATAGAGTTGATCGTCAAAACCAACATTGCGACCGACGGTGGCGATAGGCATCCGGGTGGTGCTCAAAAGCAGCTTCGCCTGGCTGATACGTTGGTCCTCGCGCCAGCTTAAGACGCTAATCCCTAACTGCTGGCGGAAAAGATGTGACAGACGCGACGGCGACAAGCAAACATGCTGTGCGACGCTGGCGATATCAAAATTGCTGTCTGCCAGGTGATCGCTGATTACTGACAAGCCTCGCGTACCCGATTATCCATCGGTGGATGGAGCGACTCGTTAATCGCTTCCATGCGCCGCAGTAACAATTGCTCAAGCAGATTTATCGCCAGCAGCTCCGAATAGCGCCCTTCCCCTTGCCCGGCGTTAATGATTTGCCCAAACAGGTCGCTGAAATGCGGCTGGTGCGCTTCATCCGGGCGAAAGAACCCCGTATTGGCAAATATTGACGGCCAGTTAAGCCATTCATGCCAGTAGGCGCGCGGACGAAAGTAAACCCACTGGTGATACCATTCGCGAGCCTCCGGATGACGACCGTAGTGATGAATCTCTCCTGGCGGGAACAGCAAAATATCACCCGGTCGGCAAACAAATTCTCGTCCCTGATTTTTCACCACCCCCTGACCGCGAATGGTGAGATTGAGAATAAACCTTTCATTCCCAGCGGTCGGTCGATAAAAAAATCGAGATAACCGTTGGCCTCAATCGGCGTTAAACCCGCCACCAGATGGGCATTAAACGAGTATCCCGGCAGCAGGGGATCATTTTGCGCTTCAGCCATACTTTTCATACTCCCGCCATTCAGAGAAGAAACCAATTGTCCATATTGCATCAGACATTGCCGTCACTGCGTCTTTTACTGGCTCTTCTCGCTAACCAAACCGGTAACCCCGCTTATTAAAAGCATTCTGTAACAAAGCGGGACCAAAGCCATGACAAAAACGCGTAACAAAAGTGTCTATAATCACGGCAGAAAAGTCCACATTGATTATTTGCACGGCGTCACACTTTGCTATGCCATAGCATTTTTATCCATAAGATTAGCGGATCCTACCTGACGCTTTTTATCGCAACTCTCTACTGTTTCTCCATACCCGTTTTTTTGGGCTAGCAGGAGGAATTCACCATGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCT. Run `nkl agent doctor opencode-local` for setup steps.",
+          "wall_time_s": 87.267,
+          "steps": 10,
+          "tool_calls": 10,
+          "tool_errors": 9,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "validation_error"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=False",
+          "wall_time_s": 13.58,
+          "steps": 3,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.207,
+          "steps": 5,
+          "tool_calls": 5,
+          "tool_errors": 3,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "pcr",
+              "status": "validation_error"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "validation_error"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.243,
+          "steps": 7,
+          "tool_calls": 7,
+          "tool_errors": 3,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "agy-flash": {
+      "target": "agy-flash",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 0,
+      "total_tasks": 4,
+      "mean_wall_time_s": 150.25,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.269,
+          "steps": 4,
+          "tool_calls": 4,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.258,
+          "steps": 7,
+          "tool_calls": 7,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.204,
+          "steps": 4,
+          "tool_calls": 4,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "primer_design",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.249,
+          "steps": 5,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "agy-pro": {
+      "target": "agy-pro",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 0,
+      "total_tasks": 4,
+      "mean_wall_time_s": 149.87,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.208,
+          "steps": 13,
+          "tool_calls": 13,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "digest",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=False",
+          "wall_time_s": 148.719,
+          "steps": 7,
+          "tool_calls": 7,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B5",
+          "tier": 3,
+          "title": "Design EcoRI/HindIII primers + simulate PCR",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.282,
+          "steps": 3,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "workspace_ops",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B8",
+          "tier": 4,
+          "title": "Directional cloning into pBAD24 + export",
+          "passed": false,
+          "status": "timeout",
+          "validation_note": "",
+          "wall_time_s": 150.277,
+          "steps": 1,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "opencode-local:off_recheck_b1_b3": {
+      "target": "opencode-local:off",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 0,
+      "total_tasks": 2,
+      "mean_wall_time_s": 58.66,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "opened=True, mentions_len=False (expected 2819 bp)",
+          "wall_time_s": 98.166,
+          "steps": 1,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": false,
+          "status": "failed_validation",
+          "validation_note": "enzyme_info=False, bamhi_bglii_compat=True",
+          "wall_time_s": 19.144,
+          "steps": 1,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    },
+    "opencode-local:auto_recheck_b1_b3": {
+      "target": "opencode-local:auto",
+      "ready": true,
+      "status": "completed",
+      "pass_count": 2,
+      "total_tasks": 2,
+      "mean_wall_time_s": 21.5,
+      "tasks": [
+        {
+          "task_id": "B1",
+          "tier": 1,
+          "title": "Open pBAD24 in UI & report metrics",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "opened=True, mentions_len=True (expected 2819 bp)",
+          "wall_time_s": 26.974,
+          "steps": 9,
+          "tool_calls": 9,
+          "tool_errors": 1,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "runtime_exception"
+            },
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "ui_control",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "seq_inspect",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "task_id": "B3",
+          "tier": 2,
+          "title": "REBASE lookup & compatible cohesive ends",
+          "passed": true,
+          "status": "ok",
+          "validation_note": "enzyme_info=True, bamhi_bglii_compat=True",
+          "wall_time_s": 16.026,
+          "steps": 5,
+          "tool_calls": 5,
+          "tool_errors": 0,
+          "reasoning_chars": 0,
+          "tool_trace": [
+            {
+              "tool_id": "connectors",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            },
+            {
+              "tool_id": "enzyme_info",
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

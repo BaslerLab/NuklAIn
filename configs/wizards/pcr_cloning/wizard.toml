@@ -1,0 +1,173 @@
+# Wizard manifest for NuklAIn PCR Amplification & Directional Restriction Cloning Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "pcr_cloning"
+title = "PCR & Restriction Cloning Wizard"
+category = "cloning"
+summary = "Design protective-clamped restriction primers, simulate high-fidelity PCR amplification, perform vector & insert digestion, execute directional ligation into destination vector, verify in-frame CDS fusion, and open the cloned plasmid map live in the UI workbench."
+version = "0.1.0"
+icon = "git-merge"
+driver = "builtin"
+handler = "pcr_cloning"
+tags = ["pcr", "cloning", "restriction", "ligation", "expression", "plasmid", "directional"]
+
+[[steps]]
+id = "parts"
+title = "Select Vector & Insert Source"
+description = "Specify recipient backbone plasmid and template DNA containing the target insert gene/CDS."
+field_ids = ["vector", "insert_template", "target_start", "target_end"]
+
+[[steps]]
+id = "enzymes_primers"
+title = "Restriction Enzymes & Primer Design"
+description = "Configure cloning restriction enzymes, annealing temperature, in-frame maintenance, and polymerase."
+field_ids = ["fwd_enzyme", "rev_enzyme", "vector_enzymes", "in_frame", "polymerase", "target_tm"]
+
+[[steps]]
+id = "assembly_output"
+title = "Ligation, Naming & UI Output"
+description = "Configure product naming, optional vector dephosphorylation, file export, and UI tab display."
+field_ids = ["product_name", "dephosphorylate_vector", "output_path", "open_in_ui"]
+
+[[fields]]
+id = "vector"
+label = "Recipient Backbone Vector"
+type = "construct"
+required = true
+step_id = "parts"
+help = "Destination expression or cloning vector (e.g. pET15b, pBAD24, or active UI construct)."
+
+[[fields]]
+id = "insert_template"
+label = "Insert Template Source"
+type = "construct"
+required = true
+step_id = "parts"
+help = "Construct or file containing the target sequence to amplify and clone."
+
+[[fields]]
+id = "target_start"
+label = "Insert Start Coordinate (0-based)"
+type = "integer"
+required = false
+min = 0
+step_id = "parts"
+help = "Optional start position. Leave blank to auto-detect from CDS/gene feature or start of sequence."
+
+[[fields]]
+id = "target_end"
+label = "Insert End Coordinate (0-based)"
+type = "integer"
+required = false
+min = 1
+step_id = "parts"
+help = "Optional end position. Leave blank to auto-detect from CDS/gene feature or end of sequence."
+
+[[fields]]
+id = "fwd_enzyme"
+label = "5' Forward Restriction Enzyme"
+type = "text"
+required = true
+step_id = "enzymes_primers"
+help = "Upstream REBASE restriction enzyme (e.g. NdeI, EcoRI, NcoI, SpeI)."
+
+[[fields]]
+id = "rev_enzyme"
+label = "3' Reverse Restriction Enzyme"
+type = "text"
+required = true
+step_id = "enzymes_primers"
+help = "Downstream REBASE restriction enzyme (e.g. BamHI, HindIII, XhoI, SalI)."
+
+[[fields]]
+id = "vector_enzymes"
+label = "Vector Enzyme(s) Override"
+type = "text"
+required = false
+default = ""
+step_id = "enzymes_primers"
+help = "Comma-separated vector cut enzymes if different from insert enzymes (e.g. NdeI,BamHI)."
+
+[[fields]]
+id = "in_frame"
+label = "Maintain In-Frame Fusion"
+type = "boolean"
+default = true
+step_id = "enzymes_primers"
+help = "Ensure 5' restriction site and insert stay in-frame with upstream vector tags/promoters."
+
+[[fields]]
+id = "polymerase"
+label = "PCR Polymerase"
+type = "select"
+default = "Q5"
+options = ["Q5", "Phusion", "Taq"]
+step_id = "enzymes_primers"
+
+[[fields]]
+id = "target_tm"
+label = "Target Primer Tm (°C)"
+type = "number"
+default = 60.0
+min = 45.0
+max = 75.0
+step_id = "enzymes_primers"
+
+[[fields]]
+id = "product_name"
+label = "Recombinant Plasmid Name"
+type = "text"
+required = false
+default = ""
+step_id = "assembly_output"
+help = "Display name for recombinant plasmid (e.g. pET15b_Hcp2)."
+
+[[fields]]
+id = "dephosphorylate_vector"
+label = "Dephosphorylate Vector (rSAP/CIP)"
+type = "boolean"
+default = true
+step_id = "assembly_output"
+help = "Prevents vector self-ligation in sticky or blunt digestions."
+
+[[fields]]
+id = "output_path"
+label = "Save Construct File Path (.nkl)"
+type = "text"
+required = false
+default = ""
+step_id = "assembly_output"
+help = "Optional path where assembled construct is saved to disk."
+
+[[fields]]
+id = "open_in_ui"
+label = "Open Construct Map in UI Workbench"
+type = "boolean"
+default = true
+step_id = "assembly_output"
+help = "Automatically loads and selects the cloned plasmid in the interactive Circular Map viewer."
+
+[[outputs]]
+id = "cloned_construct"
+title = "Cloned Recombinant Plasmid"
+kind = "construct"
+
+[[outputs]]
+id = "primers"
+title = "Designed PCR Primers with RE Flaps"
+kind = "table"
+
+[[outputs]]
+id = "virtual_gel"
+title = "Predicted Virtual Agarose Gel"
+kind = "table"
+
+[[outputs]]
+id = "oligos_tsv"
+title = "Oligo Synthesis Order Sheet"
+kind = "csv"
+
+[[outputs]]
+id = "cloning_protocol"
+title = "Bench Protocol"
+kind = "report"

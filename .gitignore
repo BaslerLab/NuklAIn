@@ -1,0 +1,45 @@
+# Local private sequence test files
+Examples/
+
+# Local agent scripts
+Agents_Scripts/
+
+# Pixi and Python virtual environments / workspace state
+.pixi/
+.nuklain/
+.workspace/
+.venv/
+venv/
+
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+
+# Frontend / Node.js / Rust / Tauri build artifacts
+node_modules/
+target/
+
+# Local environment secrets and unversioned overrides
+.env
+.env.*
+*.local.toml
+*.key
+github_repo_staging/
+
+# Local ephemeral run outputs in root
+/*.nkl
+/*.dna
+/*.fasta
+/*.png
+/*.tsv
+/protocols/
+
+

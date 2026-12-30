@@ -1,0 +1,27 @@
+LOCUS       syn_plasmid              120 bp    DNA     circular SYN 01-JAN-2026
+DEFINITION  Synthetic circular plasmid fixture with origin-spanning features.
+ACCESSION   SYN_PLASMID_001
+VERSION     SYN_PLASMID_001.1
+KEYWORDS    synthetic; origin-spanning.
+SOURCE      synthetic construct
+  ORGANISM  synthetic construct
+            other sequences; artificial sequences.
+FEATURES             Location/Qualifiers
+     promoter        10..30
+                     /label="Psyn"
+                     /ApEinfo_fwdcolor="#a6e3a1"
+     CDS             join(100..120,1..24)
+                     /label="synORF"
+                     /codon_start=1
+                     /product="synthetic reporter"
+                     /ApEinfo_fwdcolor="#89b4fa"
+     terminator      join(complement(1..12),complement(109..120))
+                     /label="Tsyn_join_comp"
+                     /ApEinfo_revcolor="#f38ba8"
+     misc_feature    complement(join(96..120,1..6))
+                     /label="AntisenseSpan"
+                     /ApEinfo_revcolor="#fab387"
+ORIGIN
+        1 atgcgtaagc ttgacgtcaa tgccggatcc tagcgtaacc ttggcattag caacgtagtc
+       61 gtcagctagt cgaattccat gctagacgtt gcaaggttac gaattcggat cctagcatgg
+//

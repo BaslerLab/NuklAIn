@@ -1,0 +1,70 @@
+# Polymerase buffer, primer concentration, extension rate, cycling, and Ta presets for NuklAIn.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+[Q5]
+na_mm = 50.0
+mg_mm = 2.0
+dntp_mm = 0.2
+primer_conc_nm = 500.0
+extension_sec_per_kb = 20.0
+adds_3prime_a = false
+default_target_tm = 60.0
+denat_temp_c = 98.0
+initial_denat_sec = 30
+cycle_denat_sec = 10
+extension_temp_c = 72.0
+final_extension_min = 2.0
+ta_rule = "neb_q5_lower_plus_3_cap_72"
+default_dmso_pct = 0.0
+fidelity_relative_taq = 280.0
+
+[Phusion]
+na_mm = 50.0
+mg_mm = 1.5
+dntp_mm = 0.2
+primer_conc_nm = 500.0
+extension_sec_per_kb = 30.0
+adds_3prime_a = false
+default_target_tm = 60.0
+denat_temp_c = 98.0
+initial_denat_sec = 30
+cycle_denat_sec = 10
+extension_temp_c = 72.0
+final_extension_min = 5.0
+ta_rule = "phusion_lower_plus_3_cap_72"
+default_dmso_pct = 0.0
+fidelity_relative_taq = 52.0
+
+[Taq]
+na_mm = 50.0
+mg_mm = 1.5
+dntp_mm = 0.2
+primer_conc_nm = 200.0
+extension_sec_per_kb = 60.0
+adds_3prime_a = true
+default_target_tm = 55.0
+denat_temp_c = 95.0
+initial_denat_sec = 180
+cycle_denat_sec = 30
+extension_temp_c = 72.0
+final_extension_min = 5.0
+ta_rule = "taq_lower_minus_5"
+default_dmso_pct = 0.0
+fidelity_relative_taq = 1.0
+
+[Platinum_II]
+na_mm = 50.0
+mg_mm = 1.5
+dntp_mm = 0.2
+primer_conc_nm = 200.0
+extension_sec_per_kb = 15.0
+adds_3prime_a = true
+default_target_tm = 60.0
+denat_temp_c = 94.0
+initial_denat_sec = 120
+cycle_denat_sec = 15
+extension_temp_c = 68.0
+final_extension_min = 2.0
+ta_rule = "platinum_ii_universal_60"
+default_dmso_pct = 0.0
+fidelity_relative_taq = 1.0

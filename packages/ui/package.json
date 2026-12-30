@@ -1,0 +1,15 @@
+{
+  "name": "@nuklain/ui",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "NuklAIn offline TypeScript Workbench UI, 60-120 FPS Canvas/SVG viewers, 3D Mol* sync, and Fred Prompt Dock — Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)",
+  "license": "MIT",
+  "scripts": {
+    "build": "node --no-warnings --experimental-strip-types scripts/build_dist.ts",
+    "test": "node --no-warnings --experimental-strip-types --test tests/ui_viewers_and_perf.test.ts tests/ui_features_menus_primers.test.ts tests/ui_wizards_and_plate_qc.test.ts tests/ui_wave5_shell_lineage_and_audit.test.ts tests/ui_wave6_selection_contrast_traces.test.ts tests/ui_wave7_enzymes_digest_and_qol.test.ts tests/ui_v020_features.test.ts",
+    "dev": "vite",
+    "typecheck": "node --no-warnings --experimental-strip-types scripts/typecheck_offline.ts"
+  },
+  "dependencies": {}
+}

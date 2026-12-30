@@ -1,0 +1,155 @@
+# Wizard manifest for NuklAIn CRISPR Guide + HDR Donor Template Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "crispr_hdr"
+title = "CRISPR Guide + HDR Donor Wizard"
+category = "editing"
+summary = "Score SpCas9/Cas12a sgRNAs with off-target and PAM checks, generate cloning oligos, design asymmetric HDR repair donors with silent PAM-blocking mutations, and design genotyping PCR primers."
+version = "0.1.0"
+icon = "crosshair"
+driver = "builtin"
+handler = "crispr_hdr"
+tags = ["crispr", "sgrna", "hdr", "cas9", "cas12a", "genotyping"]
+
+[[steps]]
+id = "locus"
+title = "Select Target Locus"
+description = "Choose the target genomic or plasmid locus and Cas nuclease system."
+field_ids = ["locus", "target_start", "target_end", "cas_system", "cloning_enzyme"]
+
+[[steps]]
+id = "configure"
+title = "Configure HDR Edit & Arms"
+description = "Specify optional HDR knock-in/replacement sequence and edit coordinates."
+field_ids = ["hdr_edit_pos", "hdr_replace_len", "hdr_alt_sequence"]
+
+[[fields]]
+id = "locus"
+label = "Target DNA Locus"
+type = "construct"
+required = true
+step_id = "locus"
+
+[[fields]]
+id = "target_start"
+label = "Target Window Start (0-based bp)"
+type = "integer"
+default = 0
+min = 0
+step_id = "locus"
+
+[[fields]]
+id = "target_end"
+label = "Target Window End (0-based exclusive; 0 = full locus)"
+type = "integer"
+default = 0
+min = 0
+step_id = "locus"
+
+[[fields]]
+id = "cas_system"
+label = "Cas System / PAM"
+type = "select"
+default = "SpCas9_NGG"
+options = ["SpCas9_NGG", "Cas12a_TTTV", "SpCas9_NG", "SaCas9_NNGRRT", "SpCas9_NAG"]
+step_id = "locus"
+
+[[fields]]
+id = "cloning_enzyme"
+label = "Guide Cloning Enzyme"
+type = "select"
+default = "BbsI"
+options = ["BbsI", "BsaI", "BsmBI", "Esp3I"]
+step_id = "locus"
+
+[[fields]]
+id = "hdr_edit_pos"
+label = "HDR Edit Position (0-based; blank = best cut site)"
+type = "integer"
+required = false
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "hdr_replace_len"
+label = "Bases Replaced at Edit Site"
+type = "integer"
+default = 0
+min = 0
+step_id = "configure"
+
+[[fields]]
+id = "hdr_alt_sequence"
+label = "HDR Payload / Knock-in DNA"
+type = "text"
+required = false
+default = ""
+step_id = "configure"
+
+[[outputs]]
+id = "annotated_locus_and_donor"
+title = "Annotated Locus & HDR Donor"
+kind = "construct"
+
+[[outputs]]
+id = "sgrna_candidates"
+title = "Ranked sgRNA Candidates"
+kind = "table"
+
+[[outputs]]
+id = "hdr_template"
+title = "Asymmetric HDR Repair Template"
+kind = "table"
+
+[[outputs]]
+id = "genotyping_primers"
+title = "Genotyping PCR Primers"
+kind = "table"
+
+[settings_schema.cas_system]
+type = "string"
+options = ["SpCas9_NGG", "Cas12a_TTTV", "SpCas9_NG", "SaCas9_NNGRRT", "SpCas9_NAG"]
+
+[settings_schema.cloning_enzyme]
+type = "string"
+options = ["BbsI", "BsaI", "BsmBI", "Esp3I"]
+
+[settings_schema.left_arm_bp]
+type = "integer"
+min = 15
+max = 1000
+unit = "bp"
+
+[settings_schema.right_arm_bp]
+type = "integer"
+min = 15
+max = 1000
+unit = "bp"
+
+[settings_schema.gc_min]
+type = "number"
+min = 0.05
+max = 0.6
+
+[settings_schema.gc_max]
+type = "number"
+min = 0.4
+max = 0.95
+
+[settings_schema.avoid_poly_t]
+type = "boolean"
+
+[settings_schema.max_mismatches]
+type = "integer"
+min = 0
+max = 5
+
+[settings_schema.max_candidates]
+type = "integer"
+min = 1
+max = 100
+
+[settings_schema.genetic_code]
+type = "integer"
+min = 1
+max = 33

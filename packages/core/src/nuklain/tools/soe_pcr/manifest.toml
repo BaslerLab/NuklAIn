@@ -1,0 +1,20 @@
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+schema = "nkltool/1.0"
+id = "soe_pcr"
+cli_name = "soe-pcr"
+version = "0.1.0"
+category = "cloning"
+summary = "2-to-8 fragment Splicing by Overlap Extension PCR (SOE-PCR) chimeric primer designer, Stage 1/2 in-silico simulator, linker fusion frame checker, and virtual gel predictor."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "gel"
+
+[[scientific_sources]]
+title = "Horton R.M., Hunt H.D., Ho S.N., Pullen J.K., Pease L.R. — Engineering hybrid genes without the use of restriction enzymes: gene splicing by overlap extension (Gene 77:61-68)"
+doi = "10.1016/0378-1119(89)90359-4"
+year = 1989
+
+[[scientific_sources]]
+title = "Bryksin A.V., Matsumura I. — Overlap extension PCR cloning: a simple and reliable way to create recombinant plasmids (BioTechniques 48:463-465)"
+doi = "10.2144/000113418"
+year = 2010

@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn — Architecture &amp; Agent Swarm Implementation Plan</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/dev_history/plan.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-architecture-agent-swarm-implementation-plan">NuklAIn — Architecture &amp; Agent Swarm Implementation Plan</a></li>
+      <li class="toc-item toc-level-2"><a href="#1-non-negotiable-project-rules-for-all-human-contributors-coding-agents">1. Non-Negotiable Project Rules (For All Human Contributors &amp; Coding Agents)</a></li>
+      <li class="toc-item toc-level-2"><a href="#2-project-identity-scientific-lineage-single-source-tokens">2. Project Identity, Scientific Lineage &amp; Single-Source Tokens</a></li>
+      <li class="toc-item toc-level-2"><a href="#3-system-architecture-fast-hybrid-python-tauri-v2">3. System Architecture (Fast Hybrid Python + Tauri v2)</a></li>
+      <li class="toc-item toc-level-3"><a href="#31-why-this-architecture-optimizes-speed-determinism-agent-productivity">3.1 Why This Architecture Optimizes Speed, Determinism &amp; Agent Productivity</a></li>
+      <li class="toc-item toc-level-3"><a href="#32-pixi-environment-tasks-finalized-nkl-cli-surface">3.2 Pixi Environment Tasks &amp; Finalized nkl CLI Surface</a></li>
+      <li class="toc-item toc-level-4"><a href="#standard-pixi-tasks-pixitoml">Standard Pixi Tasks (pixi.toml)</a></li>
+      <li class="toc-item toc-level-4"><a href="#finalized-nkl-cli-subcommands-nkl-nuklain">Finalized nkl CLI Subcommands (nkl / nuklain)</a></li>
+      <li class="toc-item toc-level-3"><a href="#33-monorepo-directory-layout">3.3 Monorepo Directory Layout</a></li>
+      <li class="toc-item toc-level-2"><a href="#4-compact-native-file-format-nkl-multi-format-interoperability">4. Compact Native File Format (*.nkl) &amp; Multi-Format Interoperability</a></li>
+      <li class="toc-item toc-level-3"><a href="#41-native-format-compact-deterministic-json-nkl">4.1 Native Format: Compact Deterministic JSON (.nkl)</a></li>
+      <li class="toc-item toc-level-4"><a href="#annotated-nkl-example">Annotated .nkl Example</a></li>
+      <li class="toc-item toc-level-3"><a href="#42-circular-coordinate-origin-wrapping-semantics">4.2 Circular Coordinate &amp; Origin-Wrapping Semantics</a></li>
+      <li class="toc-item toc-level-3"><a href="#43-multi-format-import-export-matrix-nkl-convert">4.3 Multi-Format Import &amp; Export Matrix (nkl convert)</a></li>
+      <li class="toc-item toc-level-2"><a href="#5-declarative-text-configurations-determinism-plugin-contract">5. Declarative Text Configurations, Determinism &amp; Plugin Contract</a></li>
+      <li class="toc-item toc-level-3"><a href="#51-plain-text-configs-directory-agent--user-editable">5.1 Plain-Text configs/ Directory (Agent- &amp; User-Editable)</a></li>
+      <li class="toc-item toc-level-3"><a href="#52-unified-actionspec-tool-drop-in-plugin-contract">5.2 Unified ActionSpec Tool &amp; Drop-In Plugin Contract</a></li>
+      <li class="toc-item toc-level-3"><a href="#53-four-layer-configuration-precedence">5.3 Four-Layer Configuration Precedence</a></li>
+      <li class="toc-item toc-level-2"><a href="#6-lightweight-v1-built-in-tools-future-heavy-plugin-slots">6. Lightweight v1 Built-In Tools &amp; Future Heavy-Plugin Slots</a></li>
+      <li class="toc-item toc-level-3"><a href="#61-v1-built-in-tool-specifications">6.1 v1 Built-In Tool Specifications</a></li>
+      <li class="toc-item toc-level-3"><a href="#62-future-heavy-plugin-extension-slots-plugins">6.2 Future Heavy-Plugin Extension Slots (plugins/)</a></li>
+      <li class="toc-item toc-level-2"><a href="#7-high-throughput-declarative-cloning-campaign-engine">7. High-Throughput Declarative Cloning Campaign Engine</a></li>
+      <li class="toc-item toc-level-3"><a href="#71-example-declarative-plan-campaignnklplantoml">7.1 Example Declarative Plan (campaign.nklplan.toml)</a></li>
+      <li class="toc-item toc-level-3"><a href="#72-execution-generated-artifacts">7.2 Execution &amp; Generated Artifacts</a></li>
+      <li class="toc-item toc-level-2"><a href="#8-fred-in-app-ai-prompt-window-structured-tool-logging-anti-bloat-storage">8. Fred In-App AI Prompt Window, Structured Tool Logging &amp; Anti-Bloat Storage</a></li>
+      <li class="toc-item toc-level-3"><a href="#81-fred-copilot-nkl-fred-cli-dockable-in-app-prompt-window">8.1 Fred Copilot (nkl fred CLI + Dockable In-App Prompt Window)</a></li>
+      <li class="toc-item toc-level-3"><a href="#82-structured-tool-execution-error-logs-for-agent-diagnostics-optimization">8.2 Structured Tool Execution &amp; Error Logs (For Agent Diagnostics &amp; Optimization)</a></li>
+      <li class="toc-item toc-level-3"><a href="#83-pluggable-database-backed-history-log-storage-preventing-file-log-bloat">8.3 Pluggable Database-Backed History &amp; Log Storage (Preventing File &amp; Log Bloat)</a></li>
+      <li class="toc-item toc-level-2"><a href="#9-verification-determinism-testing-strategy-8-ci-gates">9. Verification, Determinism &amp; Testing Strategy (8 CI Gates)</a></li>
+      <li class="toc-item toc-level-2"><a href="#10-github-v1-submission-open-source-release-preparation">10. GitHub v1 Submission &amp; Open-Source Release Preparation</a></li>
+      <li class="toc-item toc-level-2"><a href="#11-coding-agent-swarm-execution-plan">11. Coding-Agent Swarm Execution Plan</a></li>
+      <li class="toc-item toc-level-3"><a href="#111-phased-wave-rollout">11.1 Phased Wave Rollout</a></li>
+      <li class="toc-item toc-level-3"><a href="#112-swarm-role-ownership-matrix-isolated-worktrees-zero-file-overlap">11.2 Swarm Role Ownership Matrix (Isolated Worktrees — Zero File Overlap)</a></li>
+      <li class="toc-item toc-level-3"><a href="#113-mandatory-5-step-agent-coding-loop">11.3 Mandatory 5-Step Agent Coding Loop</a></li>
+      <li class="toc-item toc-level-2"><a href="#12-ready-for-wave-0-kickoff">12. Ready for Wave 0 Kickoff</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-architecture-agent-swarm-implementation-plan">NuklAIn — Architecture &amp; Agent Swarm Implementation Plan<a class="header-anchor" href="#nuklain-architecture-agent-swarm-implementation-plan" aria-hidden="true">#</a></h1>
+<div class="alert alert-note" role="note">
+  <div class="alert-title">Note</div>
+  <div class="alert-body"><p><strong>Locked Project Identity:</strong> This specification defines <strong><code>NuklAIn</code></strong> (Python package <code>nuklain</code>, CLI <code>nkl</code> / <code>nuklain</code>, native sequence format <code>.nkl</code>, batch campaign plan <code>.nklplan.toml</code>, workspace state <code>.nuklain/</code>), featuring <strong><code>Fred</code></strong> as the in-app and CLI AI molecular biology assistant, <strong>Pixi</strong> (<code>pixi.toml</code> + <code>pixi.lock</code>) for cross-platform environment management, and the <strong>MIT License</strong>.</p>
+</div>
+</div>
+<hr />
+<h2 id="1-non-negotiable-project-rules-for-all-human-contributors-coding-agents">1. Non-Negotiable Project Rules (For All Human Contributors &amp; Coding Agents)<a class="header-anchor" href="#1-non-negotiable-project-rules-for-all-human-contributors-coding-agents" aria-hidden="true">#</a></h2>
+<p>Every agent working in this repository <strong>must</strong> satisfy all five engineering invariants before opening a pull request or reporting a task complete:</p>
+<ol>
+<li>
+<p><strong>Mandatory Attribution:</strong>
+Every executable script (<code>.py</code>, <code>.sh</code>, <code>.ps1</code>, <code>.ts</code>), CLI <code>--version</code> and <code>--help</code> epilog, GUI About dialog, <code>README.md</code>, tool/plugin <code>README.md</code>, and generated HTML documentation file <strong>must</strong> contain this exact attribution line:</p>
+<pre><code class="language-text">Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+</code></pre>
+</li>
+<li>
+<p><strong>Mandatory Markdown-to-HTML Sync (<code>scripts/md_to_html.py</code>):</strong>
+Every <code>.md</code> file in the repository (<code>plan.md</code>, <code>README.md</code>, <code>CONTRIBUTING.md</code>, <code>tools/*/README.md</code>, <code>plugins/*/README.md</code>, generated campaign reports) must have an up-to-date sibling <code>.html</code> file generated by:</p>
+<pre><code class="language-bash">python3<span class="w"> </span>scripts/md_to_html.py
+</code></pre>
+<p>CI fails automatically if <code>python3 scripts/md_to_html.py --check</code> detects any missing or stale <code>.html</code> file.</p>
+</li>
+<li>
+<p><strong>Strict Determinism &amp; Multi-Surface Configuration Parity:</strong>
+Every biological tool and plugin exposes a single Pydantic <code>Settings</code> schema whose parameters are 100% controllable identically via:</p>
+<ul>
+<li>Schema defaults</li>
+<li>Workspace TOML files (<code>configs/</code>)</li>
+<li>Explicit settings file (<code>--settings path/to/settings.toml</code> or <code>.json</code>)</li>
+<li>Direct CLI flags or MCP tool arguments</li>
+</ul>
+<p>With <code>deterministic = true</code> (default) and <code>seed = 0</code>, all operations must produce <strong>byte-identical canonical outputs</strong> across repeated runs, Windows 11 vs. Linux, and single- vs. multi-worker parallel batches.</p>
+</li>
+<li>
+<p><strong>Self-Documenting Tool &amp; Plugin Gate:</strong>
+No built-in tool or drop-in plugin is accepted unless its directory includes:</p>
+<ul>
+<li><code>manifest.toml</code> (tool metadata + primary scientific references/DOIs)</li>
+<li><code>README.md</code> (with all 4 required sections: Purpose, Scientific Basis &amp; Equations, Settings Reference, and Runnable CLI/TOML/Pipeline/MCP Examples)</li>
+<li><code>README.html</code> (generated via <code>scripts/md_to_html.py</code>)</li>
+<li>Passing doctests executing the documented CLI and MCP examples.</li>
+</ul>
+</li>
+<li>
+<p><strong>Confidentiality of Local Private Test Corpus (<code>Examples/</code>):</strong>
+An optional gitignored local directory <code>Examples/</code> may hold private user-supplied sequence test files during development. Agents, tests, fixtures, documentation, git commits, error messages, and logs <strong>must never</strong> record, hardcode, echo, or reveal any concrete filename, sequence, feature/annotation, length, note, or origin software from files inside <code>Examples/</code>. Any local verification harness over <code>Examples/</code> must run anonymously via runtime directory scan with purely boolean/structural assertions and synthetic public fixtures only in <code>tests/fixtures/</code>.</p>
+</li>
+</ol>
+<hr />
+<h2 id="2-project-identity-scientific-lineage-single-source-tokens">2. Project Identity, Scientific Lineage &amp; Single-Source Tokens<a class="header-anchor" href="#2-project-identity-scientific-lineage-single-source-tokens" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Workbench Name (<code>NuklAIn</code>):</strong> Derived phonetically from <em>nuclein</em> (honoring Friedrich Miescher's 1869 isolation of nuclein in Basel) combined with <strong>AI</strong>, emphasizing both historical scientific roots and human–AI collaborative sequence design while avoiding conflicts with existing commercial trademarks.</li>
+<li><strong>In-App &amp; CLI AI Agent (<code>Fred</code>):</strong> Honoring two-time Nobel laureate <strong>Frederick Sanger</strong> (<em>&quot;Fred&quot;</em>), founder of DNA and protein sequencing. <code>Fred</code> operates inside the desktop prompt dock and via <code>nkl fred</code> (never registered as a standalone <code>fred</code> binary on <code>PATH</code> so it never collides with common HPC/Linux commands).</li>
+<li><strong>Environment &amp; Task Orchestrator (<code>Pixi</code>):</strong> Managed reproducibly via <code>pixi.toml</code> + <code>pixi.lock</code> across Python 3.12+, scientific conda-forge/PyPI packages, Node.js/pnpm (<code>packages/ui</code>), and Rust/Tauri v2 (<code>packages/desktop</code>) on Linux/WSL2 and Windows 11, while preserving standard <code>pyproject.toml</code> (<code>hatchling</code>) wheel compatibility.</li>
+<li><strong>License (Confirmed):</strong> <strong>MIT License</strong> (permissive open-source license maximizing academic and industry adoption; any future optional GPL wrappers live strictly as separate external plugins).</li>
+<li><strong>GitHub Repository Target (Confirmed):</strong> Deferred until v1 release — <code>identity.toml</code>, <code>pyproject.toml</code>, <code>CITATION.cff</code>, and docs use parameterized placeholder <code>https://github.com/&lt;org&gt;/nuklain</code> until an organization/repository is chosen.</li>
+</ul>
+<p>All package identifiers, CLI command names, MCP server names, and file extensions are centralized in <code>identity.toml</code> during Wave 0:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Identity Token</th>
+<th style="text-align:left">Locked Value</th>
+<th style="text-align:left">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>PROJECT_NAME</code></td>
+<td style="text-align:left"><code>NuklAIn</code></td>
+<td style="text-align:left">Human-facing software title &amp; desktop app name</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>AGENT_NAME</code></td>
+<td style="text-align:left"><code>Fred</code></td>
+<td style="text-align:left">In-app AI copilot &amp; <code>nkl fred</code> conversational CLI assistant</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PY_PACKAGE</code></td>
+<td style="text-align:left"><code>nuklain</code></td>
+<td style="text-align:left">Python import name (<code>import nuklain</code>) &amp; PyPI package</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CLI_BIN</code></td>
+<td style="text-align:left"><code>nkl</code></td>
+<td style="text-align:left">Primary concise CLI executable (<code>nkl digest ...</code>, <code>nkl mcp</code>, <code>nkl fred</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>CLI_ALIAS</code></td>
+<td style="text-align:left"><code>nuklain</code></td>
+<td style="text-align:left">Full explicit CLI executable alias (<code>nuklain --help</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>MCP_NAME</code></td>
+<td style="text-align:left"><code>nuklain</code></td>
+<td style="text-align:left">MCP server identifier &amp; URI scheme (<code>nuklain://docs/&lt;tool&gt;</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>DAEMON_BIN</code></td>
+<td style="text-align:left"><code>nuklain-daemon</code></td>
+<td style="text-align:left">Persistent pre-warmed localhost HTTP/WebSocket sidecar daemon</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>SEQ_EXT</code></td>
+<td style="text-align:left"><code>.nkl</code></td>
+<td style="text-align:left">Native compact deterministic JSON sequence + history file extension (<code>.nkl.gz</code> supported)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PLAN_EXT</code></td>
+<td style="text-align:left"><code>.nklplan.toml</code></td>
+<td style="text-align:left">Declarative batch cloning pipeline plan extension</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>WORKSPACE_DIR</code></td>
+<td style="text-align:left"><code>.nuklain</code></td>
+<td style="text-align:left">Local gitignored workspace directory (<code>.nuklain/history.sqlite</code>, <code>.nuklain/logs.sqlite</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>LICENSE</code></td>
+<td style="text-align:left"><code>MIT</code></td>
+<td style="text-align:left">Repository open-source license</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>REPO_URL</code></td>
+<td style="text-align:left"><code>https://github.com/&lt;org&gt;/nuklain</code></td>
+<td style="text-align:left">Deferred GitHub upload URL placeholder</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>APP_ID</code></td>
+<td style="text-align:left"><code>ch.unibas.biozentrum.basler.nuklain</code></td>
+<td style="text-align:left">Tauri v2 bundle identifier (Win 11 / Linux)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ATTRIBUTION</code></td>
+<td style="text-align:left"><code>Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)</code></td>
+<td style="text-align:left">Canonical attribution footer/header string</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-system-architecture-fast-hybrid-python-tauri-v2">3. System Architecture (Fast Hybrid Python + Tauri v2)<a class="header-anchor" href="#3-system-architecture-fast-hybrid-python-tauri-v2" aria-hidden="true">#</a></h2>
+<p>To combine <strong>native desktop speed (60–120 FPS)</strong>, <strong>instantaneous Win 11 &amp; Linux portability</strong>, and <strong>zero-friction agent/scientist extensibility in Python</strong>, the software is split into three strictly decoupled layers:</p>
+<pre><code class="language-text">+-----------------------------------------------------------------------------------+
+| LAYER 3: Tauri v2 Desktop App &amp; Browser UI (TypeScript + React + Dockview)        |
+|  - Zero-roundtrip Canvas/SVG sequence editor, circular map, linear map (60-120FPS)|
+|  - Compact multi-file &amp; multi-view tabs (Circular, Linear, Sequence, Gel, DAG)    |
+|  - Dockable Fred AI Prompt Window (live multi-step tool cards + 1-click revert)   |
+|  - Embedded Mol* WebGL 3D viewer with bidirectional 1D codon &lt;-&gt; 3D residue sync  |
++-----------------------------------------+-----------------------------------------+
+                                          | Localhost HTTP + WebSocket IPC (&lt;2 ms)
+                                          v
++-----------------------------------------+-----------------------------------------+
+| LAYER 2: Access Surfaces, Fred LLM Agent &amp; Persistent Sidecar Daemon              |
+|  [nkl / nuklain CLI]    [nkl mcp (FastMCP stdio/SSE)]     [nuklain-daemon]        |
+|  - Human &amp; --json/--jsonl - Auto-registered tools         - Pre-warmed in memory  |
+|  - nkl fred interactive  - nuklain://docs/* resources     - Fred OpenAI+MCP host  |
+|  - Batch worker pools    - Structured execution/error log - ProcessPoolExecutor   |
++-----------------------------------------+-----------------------------------------+
+                                          | Direct Python Function Calls
+                                          v
++-----------------------------------------------------------------------------------+
+| LAYER 1: Pure Headless Core (packages/core - Python 3.12+, zero GUI dependencies) |
+|  - SequenceRecord (DNA/RNA/Protein) &amp; circular coordinate math                    |
+|  - Pluggable Storage (HistoryStore: inline/SQLite DAG; LogStore: JSONL/SQLite)    |
+|  - Format I/O (.nkl, FASTA, GenBank, EMBL, GFF3, SnapGene .dna/.rna/.prot, OC)    |
+|  - ActionSpec Registry + 4-Layer Settings Resolver + ExecutionRecorder            |
+|  - Batch Cloning Campaign Engine (.nklplan.toml -&gt; 100s of clones + TSV/JSON QC)  |
+|  - Headless FigureSceneGraph -&gt; SVG / PDF / PNG / JPG &amp; Layout Collision Checker  |
++-----------------------------------------------------------------------------------+
+</code></pre>
+<h3 id="31-why-this-architecture-optimizes-speed-determinism-agent-productivity">3.1 Why This Architecture Optimizes Speed, Determinism &amp; Agent Productivity<a class="header-anchor" href="#31-why-this-architecture-optimizes-speed-determinism-agent-productivity" aria-hidden="true">#</a></h3>
+<ol>
+<li><strong>Zero-Lag UI Interactions:</strong> Scrolling through a 50 kb plasmid, zooming from circular overview to single nucleotides, dragging origin-spanning selections, live 1/3/6-frame &amp; CDS translation, and toggling restriction site overlays happen <strong>100% client-side in TypeScript/Canvas/SVG</strong> with zero Python IPC overhead.</li>
+<li><strong>Pre-Warmed Persistent Sidecar Daemon (<code>nuklain-daemon</code>):</strong> When the Tauri v2 desktop window launches, it spawns and keeps a single local <code>FastAPI</code>/Uvicorn Python daemon warm in memory (bound to <code>127.0.0.1</code> with an ephemeral per-session bearer token). REBASE enzyme tables, curated plasmid features, and a <code>ProcessPoolExecutor</code> are loaded once—eliminating Python cold-start lag (<code>&lt; 2 ms</code> per action).</li>
+<li><strong>Pure Headless Core (<code>packages/core</code>) via Pixi:</strong> Contains <strong>zero</strong> Tauri, WebView, or Qt imports. Bioinformaticians and autonomous agents can run <code>pixi install &amp;&amp; pixi run test</code> (or <code>pip install</code> from <code>pyproject.toml</code>) on headless Linux compute nodes, WSL2, or Windows 11 terminals to run CLI pipelines and MCP servers at full native throughput.</li>
+<li><strong>Compact IDE-Style Multi-Tab UI (<code>Dockview</code>) &amp; Live Fred Prompt Dock:</strong>
+<ul>
+<li>Top tab bar manages opened sequences (<code>pET28a.nkl</code>, <code>GFP_insert.fa</code>, <code>Cas9_protein.nkl</code>, <code>campaign_01.nklplan.toml</code>) and standalone batch/utility tabs.</li>
+<li>Inside each construct tab, a compact <code>Dockview</code> layout allows splitting or switching sub-tabs: <strong>Circular Map</strong>, <strong>Linear Map</strong>, <strong>Sequence &amp; Translation</strong>, <strong>Enzymes</strong>, <strong>Primers</strong>, <strong>Virtual Gel</strong>, <strong>Cloning History DAG</strong>, <strong>3D Structure (Mol*)</strong>, and the dockable <strong>Fred</strong> prompt panel.</li>
+<li><strong>Bidirectional 1D ↔ 3D Sync:</strong> Clicking an active-site amino acid or binding pocket in <strong>Mol*</strong> immediately highlights the corresponding codon span on the DNA map and sequence editor (and vice versa).</li>
+</ul>
+</li>
+<li><strong>Cross-Platform Packaging (Windows 11 &amp; Linux):</strong>
+<ul>
+<li><strong>Windows 11 (<code>x86_64</code>):</strong> Tauri v2 uses Windows' built-in Edge WebView2 (~15 MB shell) paired with a PyInstaller/standalone Python sidecar inside a single <code>.msi</code>/<code>.exe</code> installer (no system Python required for end users).</li>
+<li><strong>Linux (<code>x86_64</code>):</strong> Tauri v2 AppImage &amp; <code>.deb</code> (WebKitGTK) plus seamless browser mode (<code>nkl ui --browser</code>) for WSL2 and remote SSH port forwarding.</li>
+</ul>
+</li>
+</ol>
+<h3 id="32-pixi-environment-tasks-finalized-nkl-cli-surface">3.2 Pixi Environment Tasks &amp; Finalized <code>nkl</code> CLI Surface<a class="header-anchor" href="#32-pixi-environment-tasks-finalized-nkl-cli-surface" aria-hidden="true">#</a></h3>
+<h4 id="standard-pixi-tasks-pixitoml">Standard <code>Pixi</code> Tasks (<code>pixi.toml</code>)<a class="header-anchor" href="#standard-pixi-tasks-pixitoml" aria-hidden="true">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Pixi Command</th>
+<th style="text-align:left">Action &amp; Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>pixi install</code></td>
+<td style="text-align:left">Provision reproducible Python 3.12+, Node.js/pnpm, and Rust/Tauri workspace from <code>pixi.lock</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pixi run check</code></td>
+<td style="text-align:left">Run <code>ruff check</code>, <code>mypy --strict</code>, <code>scripts/check_attribution_and_docs.py</code>, and <code>scripts/md_to_html.py --check</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pixi run test</code></td>
+<td style="text-align:left">Execute unit, <code>Hypothesis</code> rotation property, 5-path CLI/MCP parity, batch determinism, and render suites</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pixi run docs</code></td>
+<td style="text-align:left">Re-generate HTML mirrors (<code>*.html</code>) from all repository Markdown files via <code>scripts/md_to_html.py</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pixi run nkl -- &lt;args&gt;</code></td>
+<td style="text-align:left">Invoke the workspace <code>nkl</code> CLI cleanly inside the locked Pixi environment</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pixi run ui</code></td>
+<td style="text-align:left">Launch <code>nuklain-daemon</code> + hot-reload React/Dockview UI in browser/Tauri dev mode</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>pixi run build-desktop</code></td>
+<td style="text-align:left">Package standalone sidecar + Tauri v2 desktop bundle (Win 11 MSI/EXE or Linux AppImage/DEB)</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="finalized-nkl-cli-subcommands-nkl-nuklain">Finalized <code>nkl</code> CLI Subcommands (<code>nkl</code> / <code>nuklain</code>)<a class="header-anchor" href="#finalized-nkl-cli-subcommands-nkl-nuklain" aria-hidden="true">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Group</th>
+<th style="text-align:left">Subcommands</th>
+<th style="text-align:left">Core Tool Mapping &amp; Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Sequence &amp; Provenance</strong></td>
+<td style="text-align:left"><code>inspect</code>, <code>convert</code>, <code>edit</code>, <code>history</code></td>
+<td style="text-align:left">Metadata summary, multi-format lossless import/export, circular <code>seq_edit</code>, DAG diff/checkout</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Digest &amp; Assembly</strong></td>
+<td style="text-align:left"><code>digest</code>, <code>primers</code>, <code>pcr</code>, <code>ligate</code>, <code>gibson</code>, <code>golden-gate</code>, <code>crispr</code></td>
+<td style="text-align:left">Restriction cuts + gel (<code>digest</code>), primers (<code>primer_design</code>), amplification (<code>pcr</code>), assemblies &amp; <code>crispr_design</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Protein, Annotation &amp; Data</strong></td>
+<td style="text-align:left"><code>translate</code>, <code>protein</code>, <code>annotate</code>, <code>fetch</code>, <code>blast</code></td>
+<td style="text-align:left">1/3/6-frame &amp; ORF scan, <code>protein_props</code> (<code>A280</code>, pI, GRAVY), part auto-annotation, NCBI/UniProt/PDB/AFDB</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Visualization &amp; Batch</strong></td>
+<td style="text-align:left"><code>render</code>, <code>campaign run</code></td>
+<td style="text-align:left">Headless SVG/PDF/PNG/JPG (<code>render_figure</code>) &amp; multi-worker <code>.nklplan.toml</code> campaigns</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Fred, MCP &amp; Operations</strong></td>
+<td style="text-align:left"><code>fred</code>, <code>mcp</code>, <code>logs</code>, <code>docs</code>, <code>plugin</code>, <code>ui</code>, <code>daemon</code></td>
+<td style="text-align:left">Conversational <strong>Fred</strong> copilot, FastMCP server, structured log replay, tool docs, plugin check, browser/Tauri launch</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="33-monorepo-directory-layout">3.3 Monorepo Directory Layout<a class="header-anchor" href="#33-monorepo-directory-layout" aria-hidden="true">#</a></h3>
+<pre><code class="language-text">&lt;repo-root&gt;/
+├── README.md + README.html            # Project overview, quickstart, attribution
+├── plan.md + plan.html                # This authoritative architecture &amp; swarm spec
+├── LICENSE                            # MIT License
+├── CITATION.cff                       # Academic citation metadata (Biozentrum, Basel)
+├── CONTRIBUTING.md + .html            # Guide for human &amp; agent contributors
+├── SECURITY.md + .html                # Vulnerability, API-key &amp; connector safety policy
+├── .gitignore                         # Ignores Examples/, .pixi/, .nuklain/, caches, secrets
+├── pixi.toml + pixi.lock              # Cross-platform Pixi workspace, tasks &amp; locked env
+├── pyproject.toml                     # Package metadata (hatchling) + ruff / mypy / pytest config
+├── identity.toml                      # Single-source project/agent/CLI/extension tokens
+├── Examples/                          # Optional local gitignored private sequence test files
+├── configs/                           # User- &amp; agent-editable plain-text TOML/MD configs
+│   ├── llm_profiles.toml              # OpenAI-compatible endpoints, models &amp; Fred step limits
+│   ├── storage.toml                   # HistoryStore backend (inline | sqlite | hybrid) &amp; retention
+│   ├── logging.toml                   # LogStore backend (jsonl | sqlite), rotation &amp; redaction
+│   ├── prompts/
+│   │   └── fred_system.md             # Editable system prompt for Fred (In-App &amp; nkl fred)
+│   ├── enzymes/
+│   │   ├── rebase_commercial.toml     # Bundled NEB/Thermo/Takara restriction enzymes
+│   │   └── lab_freezer_sample.toml    # Example lab subset enzyme list
+│   ├── features/
+│   │   ├── plasmid_core.toml          # Compact (&lt;200 KB) promoters, ORIs, tags, resistance
+│   │   └── crispr_elements.toml       # sgRNA scaffolds, common Cas PAMs
+│   ├── cloning_standards/
+│   │   ├── polymerases.toml           # Q5, Phusion, Taq, Platinum II Tm &amp; buffer presets
+│   │   └── moclo_ytk.toml             # Standard MoClo / Yeast Toolkit overhang syntax
+│   ├── figure_presets/
+│   │   ├── publication_light.toml     # Clean journal-ready vector map style
+│   │   ├── snapgene_classic.toml      # Familiar colorful plasmid map theme
+│   │   ├── compact_qc.toml            # High-density automated batch QC figure preset
+│   │   └── gel_default.toml           # Virtual agarose gel lane &amp; ladder style
+│   └── connectors/
+│       └── endpoints.toml             # Declarative URLs/rate-limits for NCBI/UniProt/PDB/AFDB
+├── packages/
+│   ├── core/                          # Pure headless Python 3.12+ library + CLI + MCP
+│   │   ├── pyproject.toml
+│   │   └── src/nuklain/
+│   │       ├── __init__.py
+│   │       ├── config.py              # 4-layer TOML/settings precedence resolver
+│   │       ├── model/                 # SequenceRecord, Feature, Primer, CircularMath
+│   │       ├── history/               # Delta-only DAG, forward/reverse patches, restore
+│   │       ├── storage/               # HistoryStore &amp; LogStore Protocols (Inline, JSONL, SQLite WAL)
+│   │       ├── io/                    # .nkl, SnapGene (sgffp), GenBank, EMBL, FASTA, GFF3, OpenCloning
+│   │       ├── registry/              # ActionSpec, ExecutionRecorder, manifest/README validator
+│   │       ├── tools/                 # 14 built-in self-documented tool folders + logs inspection
+│   │       ├── pipeline/              # Batch Campaign Engine (.nklplan.toml) + TSV/JSON QC
+│   │       ├── render/                # SceneGraph, collision-free placer, SVG/PDF/PNG/JPG + Gel
+│   │       ├── agent/                 # Fred OpenAI-compat LLM host mounting MCP tools &amp; context
+│   │       ├── cli/                   # Typer CLI (nkl / nuklain) + logs + fred + daemon
+│   │       ├── mcp/                   # FastMCP stdio/SSE server + nuklain://docs/* &amp; logs resources
+│   │       └── daemon/                # FastAPI localhost HTTP+WebSocket IPC bridge for Tauri GUI
+│   ├── ui/                            # React + TypeScript + Vite + Dockview + Mol* + Canvas
+│   │   ├── package.json
+│   │   └── src/
+│   │       ├── generated/             # Auto-generated TS types from Python Pydantic schemas
+│   │       ├── components/tabs/       # Compact Dockview tabs &amp; sequence workspace
+│   │       ├── components/fred/       # Fred Prompt Window + live multi-step progress UI
+│   │       ├── viewers/               # 60FPS Canvas/SVG Circular, Linear, Sequence, Gel, DAG, Mol*
+│   │       └── api/                   # Typed HTTP/WebSocket client for nuklain-daemon IPC
+│   └── desktop/                       # Tauri v2 Rust wrapper + sidecar bundler (Win11/Linux)
+│       ├── src-tauri/
+│       │   ├── tauri.conf.json
+│       │   └── src/main.rs
+│       └── scripts/                   # Sidecar build scripts for MSI / AppImage / DEB
+├── plugins/                           # Drop-in user/agent plugins (same contract as tools/)
+│   └── example_gc_window/
+│       ├── manifest.toml
+│       ├── README.md + README.html
+│       ├── tool.py
+│       └── tests/
+├── scripts/
+│   ├── md_to_html.py                  # Deterministic Markdown -&gt; HTML mirror script
+│   ├── check_attribution_and_docs.py  # CI gate for attribution, citations, doctests &amp; zero-leak check
+│   └── generate_ts_schemas.py         # Export Pydantic schemas -&gt; packages/ui/src/generated/
+├── tests/
+│   ├── fixtures/                      # Synthetic public plasmids, EMBL/GB/FASTA samples (never Examples/)
+│   ├── unit/                          # Module-level &amp; biochemical accuracy tests
+│   ├── property/                      # Hypothesis circular-rotation &amp; time-travel fuzzers
+│   ├── parity/                        # 5-path CLI/TOML/Override/MCP/Campaign equivalence tests
+│   ├── batch/                         # 250-clone multi-worker determinism &amp; throughput tests
+│   ├── render/                        # SVG label-collision &amp; PDF/PNG/JPG export tests
+│   └── e2e/                           # Playwright UI, Fred Prompt Dock &amp; Tauri smoke tests
+└── .github/workflows/
+    ├── ci.yml                         # Pixi Linux + Win11 test, lint, doc-sync &amp; determinism matrix
+    ├── release.yml                    # Tag-triggered Win11 MSI/EXE + Linux AppImage/DEB + PyPI
+    └── docs.yml                       # Publish rendered HTML documentation to GitHub Pages
+</code></pre>
+<hr />
+<h2 id="4-compact-native-file-format-nkl-multi-format-interoperability">4. Compact Native File Format (<code>*.nkl</code>) &amp; Multi-Format Interoperability<a class="header-anchor" href="#4-compact-native-file-format-nkl-multi-format-interoperability" aria-hidden="true">#</a></h2>
+<h3 id="41-native-format-compact-deterministic-json-nkl">4.1 Native Format: Compact Deterministic JSON (<code>.nkl</code>)<a class="header-anchor" href="#41-native-format-compact-deterministic-json-nkl" aria-hidden="true">#</a></h3>
+<p>Standard JSON pretty-printing (<code>indent=2</code> everywhere) inflates a 40-feature plasmid into 1,500+ vertical lines, making diffs noisy and multi-hundred-file batches slow. <code>.nkl</code> solves this by using <strong>Record-Compact Deterministic JSON</strong>:</p>
+<ol>
+<li><strong>Defaults &amp; Nulls Omitted:</strong> Fields matching schema defaults (e.g., <code>&quot;strand&quot;: 1</code>, <code>&quot;methylation&quot;: {}</code>, empty lists) are omitted (<code>exclude_defaults=True</code>, <code>exclude_none=True</code>).</li>
+<li><strong>80-Column Chunked Sequence:</strong> <code>current.seq</code> is an array of 80-character uppercase strings so sequence edits produce clean, human-readable <code>git diff</code> hunks without multi-kilobyte single-line strings.</li>
+<li><strong>One-Line Compact Arrays for Metadata &amp; History:</strong> Every item in <code>features</code>, <code>primers</code>, <code>structures_3d</code>, and <code>history</code> is serialized as <strong>one compact single-line JSON object</strong> sorted deterministically by <code>(start, end, type, id)</code> or topological DAG order. A typical annotated plasmid with cloning history takes <strong>40–80 lines</strong> (~4–8 KB) instead of 1,500+ lines.</li>
+<li><strong>Delta-Only Provenance DAG (<code>history</code> + <code>ancestors</code>) &amp; Pluggable DB Offload:</strong>
+<ul>
+<li>Full source/ancestor sequences are stored <strong>once</strong> in <code>ancestors</code> keyed by content SHA-256 (<code>sha256:&lt;hex&gt;</code>), optionally referencing external files or embedded inline (<code>--embed-ancestors</code> mode for standalone sharing, plus transparent <code>.nkl.gz</code> support for huge archives).</li>
+<li>Every biological operation (<code>PCR</code>, <code>Digest</code>, <code>Ligation</code>, <code>Gibson</code>, <code>GoldenGate</code>, <code>CRISPR</code>, <code>Mutagenesis</code>) and manual edit (<code>Insert</code>, <code>Delete</code>, <code>Replace</code>, <code>Annotate</code>, <code>SetOrigin</code>, <code>Flip</code>) appends an immutable node to <code>history</code> storing:
+<ul>
+<li><code>op</code>: Deterministic node ID (<code>op_0001</code> or content hash)</li>
+<li><code>parents</code>: Parent <code>op</code> IDs or <code>ancestors</code> SHA-256 keys</li>
+<li><code>tool</code>, <code>actor</code> (<code>user</code> | <code>agent</code> | <code>pipeline</code>), <code>params</code></li>
+<li><code>patch</code>: Reversible coordinate delta (<code>fwd</code> and <code>rev</code> operations: <code>ins</code>, <code>del</code>, <code>rep</code>, <code>rot</code>, <code>feat_add</code>, <code>feat_del</code>) enabling <strong><code>&lt; 1 ms</code> non-destructive checkout or restore of any historical state</strong>.</li>
+</ul>
+</li>
+<li><strong>Anti-Bloat Offload:</strong> When configured for <code>sqlite</code> or <code>hybrid</code> workspace storage (Section 8.3), deep lineages and shared ancestors live in <code>.nuklain/history.sqlite</code> while <code>.nkl</code> carries only <code>current</code> + <code>head_op</code> (and <code>--embed-history</code> re-hydrates standalone portable <code>.nkl</code>/<code>.dna</code> files on demand).</li>
+</ul>
+</li>
+</ol>
+<h4 id="annotated-nkl-example">Annotated <code>.nkl</code> Example<a class="header-anchor" href="#annotated-nkl-example" aria-hidden="true">#</a></h4>
+<pre><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nkl/1.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pET28a-sfGFP"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"molecule"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DNA"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"topology"</span><span class="p">:</span><span class="w"> </span><span class="s2">"circular"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"head_op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"op_0003"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"current"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"length"</span><span class="p">:</span><span class="w"> </span><span class="mi">6084</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:9f82c1d4..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"seq"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">"TGGCGAATGGGACGCGCCCTGTAGCGGCGCATTAAGCGCGGCGGGTGTGGTGGTTACGCGCAGCGTGACCGCTACACTTG"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"CCAGCGCCCTAGCGCCCGCTCCTTTCGCTTTCTTCCCTTCCTTTCTCGCCACGTTCGCCGGCTTTCCCCGTCAAGCTCTA"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"f1"</span><span class="p">,</span><span class="nt">"start"</span><span class="p">:</span><span class="mi">420</span><span class="p">,</span><span class="nt">"end"</span><span class="p">:</span><span class="mi">1134</span><span class="p">,</span><span class="nt">"strand"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"CDS"</span><span class="p">,</span><span class="nt">"label"</span><span class="p">:</span><span class="s2">"sfGFP"</span><span class="p">,</span><span class="nt">"color"</span><span class="p">:</span><span class="s2">"#2ecc71"</span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"f2"</span><span class="p">,</span><span class="nt">"start"</span><span class="p">:</span><span class="mi">2210</span><span class="p">,</span><span class="nt">"end"</span><span class="p">:</span><span class="mi">3026</span><span class="p">,</span><span class="nt">"strand"</span><span class="p">:</span><span class="mi">-1</span><span class="p">,</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"CDS"</span><span class="p">,</span><span class="nt">"label"</span><span class="p">:</span><span class="s2">"KanR"</span><span class="p">,</span><span class="nt">"color"</span><span class="p">:</span><span class="s2">"#e67e22"</span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"primers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"p1"</span><span class="p">,</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"sfGFP_Gib_F"</span><span class="p">,</span><span class="nt">"start"</span><span class="p">:</span><span class="mi">395</span><span class="p">,</span><span class="nt">"end"</span><span class="p">:</span><span class="mi">442</span><span class="p">,</span><span class="nt">"strand"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"tail_len"</span><span class="p">:</span><span class="mi">25</span><span class="p">,</span><span class="nt">"tm"</span><span class="p">:</span><span class="mf">61.4</span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"structures_3d"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="s2">"s1"</span><span class="p">,</span><span class="nt">"source"</span><span class="p">:</span><span class="s2">"pdb:2B3P"</span><span class="p">,</span><span class="nt">"chain"</span><span class="p">:</span><span class="s2">"A"</span><span class="p">,</span><span class="nt">"dna_start"</span><span class="p">:</span><span class="mi">420</span><span class="p">,</span><span class="nt">"dna_end"</span><span class="p">:</span><span class="mi">1134</span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"ancestors"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"sha256:4a10e8b2..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"pET-28a(+)"</span><span class="p">,</span><span class="nt">"topology"</span><span class="p">:</span><span class="s2">"circular"</span><span class="p">,</span><span class="nt">"length"</span><span class="p">:</span><span class="mi">5369</span><span class="p">,</span><span class="nt">"origin"</span><span class="p">:</span><span class="s2">"snapgene:pET-28a.dna"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"sha256:7d31f9c0..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"sfGFP_ORF"</span><span class="p">,</span><span class="nt">"topology"</span><span class="p">:</span><span class="s2">"linear"</span><span class="p">,</span><span class="nt">"length"</span><span class="p">:</span><span class="mi">714</span><span class="p">,</span><span class="nt">"origin"</span><span class="p">:</span><span class="s2">"fasta:inserts.fa#sfGFP"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"op_0001"</span><span class="p">,</span><span class="nt">"parents"</span><span class="p">:[</span><span class="s2">"sha256:4a10e8b2..."</span><span class="p">],</span><span class="nt">"tool"</span><span class="p">:</span><span class="s2">"digest"</span><span class="p">,</span><span class="nt">"params"</span><span class="p">:{</span><span class="nt">"enzymes"</span><span class="p">:[</span><span class="s2">"NdeI"</span><span class="p">,</span><span class="s2">"XhoI"</span><span class="p">]},</span><span class="nt">"patch"</span><span class="p">:{</span><span class="nt">"fwd"</span><span class="p">:[{</span><span class="nt">"del"</span><span class="p">:[</span><span class="mi">5180</span><span class="p">,</span><span class="mi">5205</span><span class="p">]}],</span><span class="nt">"rev"</span><span class="p">:[{</span><span class="nt">"ins"</span><span class="p">:[</span><span class="mi">5180</span><span class="p">,</span><span class="s2">"CATATG...CTCGAG"</span><span class="p">]}]}},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"op_0002"</span><span class="p">,</span><span class="nt">"parents"</span><span class="p">:[</span><span class="s2">"sha256:7d31f9c0..."</span><span class="p">],</span><span class="nt">"tool"</span><span class="p">:</span><span class="s2">"pcr"</span><span class="p">,</span><span class="nt">"params"</span><span class="p">:{</span><span class="nt">"primers"</span><span class="p">:[</span><span class="s2">"sfGFP_Gib_F"</span><span class="p">,</span><span class="s2">"sfGFP_Gib_R"</span><span class="p">]},</span><span class="nt">"patch"</span><span class="p">:{</span><span class="nt">"fwd"</span><span class="p">:[{</span><span class="nt">"ins"</span><span class="p">:[</span><span class="mi">0</span><span class="p">,</span><span class="s2">"25bp_tail..."</span><span class="p">]},{</span><span class="nt">"ins"</span><span class="p">:[</span><span class="mi">739</span><span class="p">,</span><span class="s2">"25bp_tail..."</span><span class="p">]}]}},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"op"</span><span class="p">:</span><span class="s2">"op_0003"</span><span class="p">,</span><span class="nt">"parents"</span><span class="p">:[</span><span class="s2">"op_0001"</span><span class="p">,</span><span class="s2">"op_0002"</span><span class="p">],</span><span class="nt">"tool"</span><span class="p">:</span><span class="s2">"gibson"</span><span class="p">,</span><span class="nt">"params"</span><span class="p">:{</span><span class="nt">"min_overlap"</span><span class="p">:</span><span class="mi">20</span><span class="p">},</span><span class="nt">"patch"</span><span class="p">:{</span><span class="nt">"fwd"</span><span class="p">:[{</span><span class="nt">"ins"</span><span class="p">:[</span><span class="mi">5180</span><span class="p">,</span><span class="s2">"sfGFP_amplicon..."</span><span class="p">]}]}}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="42-circular-coordinate-origin-wrapping-semantics">4.2 Circular Coordinate &amp; Origin-Wrapping Semantics<a class="header-anchor" href="#42-circular-coordinate-origin-wrapping-semantics" aria-hidden="true">#</a></h3>
+<p>All sequence coordinates use <strong>0-based half-open Python intervals <code>[start, end)</code></strong> in internal JSON/Python models (displayed to wet-lab users as 1-based inclusive coordinates in UI/reports):</p>
+<ul>
+<li>On a <code>circular</code> molecule of length $L$, if <code>start &gt; end</code>, the interval wraps seamlessly across the origin ($[\text{start}, L) \cup [0, \text{end})$).</li>
+<li>All tools (<code>digest</code>, <code>pcr</code>, <code>translate</code>, <code>gibson</code>, <code>golden_gate</code>, <code>annotate</code>, <code>seq_edit</code>) use <code>CircularInterval</code> helpers so cutting across position <code>0</code>, amplifying across position <code>0</code>, or rotating the origin with <code>set_origin</code> preserves every feature, primer, and reading frame without corruption.</li>
+</ul>
+<h3 id="43-multi-format-import-export-matrix-nkl-convert">4.3 Multi-Format Import &amp; Export Matrix (<code>nkl convert</code>)<a class="header-anchor" href="#43-multi-format-import-export-matrix-nkl-convert" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Format</th>
+<th style="text-align:left">Extensions</th>
+<th style="text-align:center">Import</th>
+<th style="text-align:center">Export</th>
+<th style="text-align:center">Cloning History Preserved?</th>
+<th style="text-align:left">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Native Compact JSON</strong></td>
+<td style="text-align:left"><code>.nkl</code>, <code>.nkl.gz</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center"><strong>Full DAG + Reversible Patches</strong></td>
+<td style="text-align:left">Canonical format; ultra-fast; git-diff friendly</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SnapGene Binary</strong></td>
+<td style="text-align:left"><code>.dna</code>, <code>.rna</code>, <code>.prot</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center"><strong>Full History Tree via <code>sgffp</code></strong></td>
+<td style="text-align:left">Bidirectional TLV/LZMA history block translation + features/primers/notes</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>OpenCloning JSON</strong></td>
+<td style="text-align:left"><code>.oc.json</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center"><strong>Full Strategy Tree</strong></td>
+<td style="text-align:left">LinkML-compatible provenance graph import/export</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GenBank</strong></td>
+<td style="text-align:left"><code>.gb</code>, <code>.gbk</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Optional structured comment summary</td>
+<td style="text-align:left">Full <code>join(complement(...))</code> origin-spanning features &amp; qualifiers</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>EMBL</strong></td>
+<td style="text-align:left"><code>.embl</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Optional <code>CC</code> comment summary</td>
+<td style="text-align:left">Standard European Nucleotide Archive flatfile format</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>FASTA / Multi-FASTA</strong></td>
+<td style="text-align:left"><code>.fa</code>, <code>.fasta</code>, <code>.fna</code>, <code>.faa</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">No (sequence + header only)</td>
+<td style="text-align:left">Minimal zero-overhead bulk input/output</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>GFF3</strong></td>
+<td style="text-align:left"><code>.gff3</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">No (annotations + optional FASTA)</td>
+<td style="text-align:left">Standard feature interchange track</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>TSV / CSV Tables</strong></td>
+<td style="text-align:left"><code>.tsv</code>, <code>.csv</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Summary metadata columns</td>
+<td style="text-align:left">96/384-well oligo order sheets &amp; batch construct tables</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-declarative-text-configurations-determinism-plugin-contract">5. Declarative Text Configurations, Determinism &amp; Plugin Contract<a class="header-anchor" href="#5-declarative-text-configurations-determinism-plugin-contract" aria-hidden="true">#</a></h2>
+<h3 id="51-plain-text-configs-directory-agent--user-editable">5.1 Plain-Text <code>configs/</code> Directory (Agent- &amp; User-Editable)<a class="header-anchor" href="#51-plain-text-configs-directory-agent--user-editable" aria-hidden="true">#</a></h3>
+<p>Every biological knowledge base and visual preset lives in readable TOML files validated by Pydantic at load time (with helpful line-level error reporting):</p>
+<ul>
+<li><strong><code>configs/enzymes/*.toml</code></strong> — Bundled REBASE commercial restriction enzymes (<code>EcoRI</code>, <code>BsaI</code>, <code>BbsI</code>, <code>BsmBI</code>, <code>SapI</code>, <code>PaqCI</code>, <code>NdeI</code>, <code>XhoI</code>, etc., with recognition sequence, cut offsets <code>[top, bottom]</code>, overhang type, Dam/Dcm/CpG methylation sensitivity, and heat-inactivation/Star-activity metadata), plus user/agent custom enzyme subset files (<code>lab_freezer.toml</code>).</li>
+<li><strong><code>configs/features/*.toml</code></strong> — Compact (<code>&lt; 200 KB</code>) curated plasmid part signatures (promoters, RBS, terminators, fluorescent/affinity tags, origins of replication, antibiotic markers) defined by exact DNA/AA motif, IUPAC pattern, or regex + default colors/types.</li>
+<li><strong><code>configs/cloning_standards/*.toml</code></strong> — Polymerase <code>Tm</code>/extension presets (<code>Q5</code>, <code>Phusion</code>, <code>Taq</code>, <code>Platinum_II</code>) and MoClo/YTK overhang assembly grammars.</li>
+<li><strong><code>configs/figure_presets/*.toml</code></strong> — Declarative figure styling (<code>publication_light.toml</code>, <code>snapgene_classic.toml</code>, <code>compact_qc.toml</code>, <code>gel_default.toml</code>) governing canvas size, DPI, font family, ring radii, track spacing, enzyme filter rules, label-collision solver parameters, and color palette—shared identically across CLI (<code>--preset</code>), MCP, and GUI exports.</li>
+<li><strong><code>configs/connectors/endpoints.toml</code></strong> — Base URLs, timeouts, retry rules, rate limits, and cache TTLs for NCBI Entrez, UniProtKB, RCSB PDB, AlphaFold DB, and NCBI BLAST.</li>
+</ul>
+<h3 id="52-unified-actionspec-tool-drop-in-plugin-contract">5.2 Unified <code>ActionSpec</code> Tool &amp; Drop-In Plugin Contract<a class="header-anchor" href="#52-unified-actionspec-tool-drop-in-plugin-contract" aria-hidden="true">#</a></h3>
+<p>Both built-in tools (<code>packages/core/src/nuklain/tools/&lt;name&gt;/</code>) and external plugins (<code>plugins/&lt;name&gt;/</code>) adhere to the <strong>exact same 5-file directory contract</strong>:</p>
+<pre><code class="language-text">&lt;tool_or_plugin_dir&gt;/
+├── manifest.toml        # ID, version, category, author, deterministic flag, scientific_sources[]
+├── README.md            # Mandatory 4-section doc (Scope, Science/Equations, Settings, Examples)
+├── README.html          # Generated deterministically by scripts/md_to_html.py
+├── schema.py            # InputModel, SettingsModel (with Field descriptions/units), OutputModel
+├── tool.py              # Pure execute(inp, settings, ctx) -&gt; ActionResult[OutputModel]
+└── tests/
+    └── test_&lt;name&gt;.py   # Unit, circular-rotation, settings-precedence &amp; README doctests
+</code></pre>
+<p>Dropping a compliant folder into <code>plugins/</code> (or adding a workspace path via <code>configs/</code>) <strong>automatically registers</strong>:</p>
+<ol>
+<li><strong>CLI subcommand:</strong> <code>nkl &lt;cli_command&gt;</code> / <code>nuklain &lt;cli_command&gt;</code> (using declarative concise CLI names—e.g. <code>nkl primers</code> for <code>primer_design</code>, <code>nkl golden-gate</code> for <code>golden_gate</code>, <code>nkl plugin run &lt;name&gt;</code> for external plugins—with <code>--settings</code>, auto-generated flags for every <code>SettingsModel</code> field, <code>--json</code>, and <code>--help</code>).</li>
+<li><strong>MCP tool &amp; docs resource:</strong> Tool <code>&lt;name&gt;</code> (with auto-generated JSON Schema) + resource <code>nuklain://docs/&lt;name&gt;</code> returning the tool's <code>README.md</code> + <code>manifest.toml</code> citations so Fred and external AI agents always know exact algorithms and parameters.</li>
+<li><strong>Python API &amp; Daemon endpoint:</strong> <code>POST /api/tools/&lt;name&gt;</code> and <code>nuklain.run(&quot;&lt;name&gt;&quot;, ...)</code>.</li>
+<li><strong>GUI Panel:</strong> Auto-rendered typed parameter form &amp; result viewer (<code>sequence_edit</code>, <code>table</code>, <code>figure</code>, <code>gel</code>, or <code>json</code>) in the Desktop UI without writing a single line of React!</li>
+</ol>
+<h3 id="53-four-layer-configuration-precedence">5.3 Four-Layer Configuration Precedence<a class="header-anchor" href="#53-four-layer-configuration-precedence" aria-hidden="true">#</a></h3>
+<p>For every execution, settings are merged deterministically in strict ascending order:
+$$\text{Schema Defaults} ;&lt;; \text{Workspace Config (configs/*.toml)} ;&lt;; \text{Explicit Settings File (--settings)} ;&lt;; \text{Direct CLI Flags / MCP Arguments}$$</p>
+<p>Every tool output embeds an <code>effective_settings</code> echo and <code>settings_sha256</code> hash so any downstream agent or researcher can reproduce the exact result later with one <code>--settings</code> file.</p>
+<hr />
+<h2 id="6-lightweight-v1-built-in-tools-future-heavy-plugin-slots">6. Lightweight v1 Built-In Tools &amp; Future Heavy-Plugin Slots<a class="header-anchor" href="#6-lightweight-v1-built-in-tools-future-heavy-plugin-slots" aria-hidden="true">#</a></h2>
+<p>All 14 v1 tools are engineered to execute in <strong>milliseconds locally</strong> using lightweight math and <code>&lt; 1 MB</code> of bundled text configs (zero multi-GB databases, zero ML weights).</p>
+<h3 id="61-v1-built-in-tool-specifications">6.1 v1 Built-In Tool Specifications<a class="header-anchor" href="#61-v1-built-in-tool-specifications" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">#</th>
+<th style="text-align:left">Tool ID</th>
+<th style="text-align:left">Core Capability</th>
+<th style="text-align:left">Key Settings (<code>TOML</code> / CLI / MCP)</th>
+<th style="text-align:left">Scientific Basis &amp; Primary Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left"><code>seq_edit</code></td>
+<td style="text-align:left">DNA/RNA/Protein slice, insert, delete, replace, revcomp, <code>set_origin</code>, annotate, <code>history_restore</code>, <code>history_diff</code></td>
+<td style="text-align:left"><code>preserve_features</code>, <code>shift_reading_frames</code>, <code>target_op_id</code>, <code>branch_on_restore</code></td>
+<td style="text-align:left">Circular modular arithmetic; immutable forward/reverse coordinate patch DAG</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left"><code>convert</code></td>
+<td style="text-align:left">Bidirectional format translation + batch export</td>
+<td style="text-align:left"><code>to_format</code>, <code>embed_ancestors</code>, <code>include_history</code>, <code>line_width</code>, <code>gzip</code></td>
+<td style="text-align:left"><code>sgffp</code> SnapGene TLV/LZMA spec; OpenCloning LinkML schema; INSDC GenBank/EMBL spec</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left"><code>translate</code></td>
+<td style="text-align:left">1/3/6-frame &amp; CDS translation, circular origin-wrapping ORF scan</td>
+<td style="text-align:left"><code>genetic_code</code> (NCBI 1–33), <code>min_orf_aa</code>, <code>start_codons</code>, <code>allow_partial_ends</code>, <code>frames</code></td>
+<td style="text-align:left">NCBI Genetic Codes; circular phase-modulo translation</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:left"><code>protein_props</code></td>
+<td style="text-align:left">MW, theoretical pI, <code>A280</code> extinction coeff (reduced &amp; cystine), GRAVY, protease cuts</td>
+<td style="text-align:left"><code>include_monoisotopic</code>, <code>proteases</code> (<code>TEV</code>, <code>3C</code>, <code>Thrombin</code>, <code>Trypsin</code>, <code>Xa</code>), <code>ph</code></td>
+<td style="text-align:left">Pace et al. (1995) <em>Protein Sci</em> <code>A280</code>; Bjellqvist et al. (1993) pKa; Kyte &amp; Doolittle (1982) GRAVY</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left"><code>digest</code></td>
+<td style="text-align:left">Restriction digest, methylation filtering, fragment map, virtual agarose gel prediction</td>
+<td style="text-align:left"><code>enzymes</code>, <code>enzyme_set</code>, <code>methylation_state</code> (<code>dam</code>/<code>dcm</code>/<code>cpg</code>), <code>gel_percent</code>, <code>ladder</code></td>
+<td style="text-align:left">REBASE cut &amp; methylation rules; Helling/Southern agarose log-mobility model</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:left"><code>primer_design</code></td>
+<td style="text-align:left">Pair &amp; overhang primer design, point-mutation SDM primers, thermodynamic QC</td>
+<td style="text-align:left"><code>target_tm</code>, <code>tm_method</code> (<code>santalucia1998</code>/<code>breslauer</code>), <code>salt_correction</code> (<code>owczarzy2004</code>), <code>polymerase</code>, <code>na_mm</code>, <code>mg_mm</code>, <code>dntp_mm</code>, <code>primer_conc_nm</code>, <code>max_hairpin_tm</code>, <code>gc_clamp</code></td>
+<td style="text-align:left">SantaLucia (1998) <em>PNAS</em>; Owczarzy et al. (2004, 2008) <em>Biochemistry</em>; <code>primer3-py</code> thermodynamics</td>
+</tr>
+<tr>
+<td style="text-align:center">7</td>
+<td style="text-align:left"><code>pcr</code></td>
+<td style="text-align:left">In-silico circular/linear PCR, tail addition, off-target/mispriming scan</td>
+<td style="text-align:left"><code>min_3prime_match</code>, <code>max_mismatches</code>, <code>max_amplicon_bp</code>, <code>inherit_features</code>, <code>polymerase</code></td>
+<td style="text-align:left">Sliding 3′-anchored hybridization model; thermodynamic 3′ stability filtering</td>
+</tr>
+<tr>
+<td style="text-align:center">8</td>
+<td style="text-align:left"><code>ligation</code></td>
+<td style="text-align:left">Sticky-end, blunt, dephosphorylated, &amp; directional multi-fragment assembly</td>
+<td style="text-align:left"><code>allow_blunt</code>, <code>require_5_phosphate</code>, <code>allow_klenow_fill</code>, <code>circular_only</code></td>
+<td style="text-align:left">Watson-Crick overhang complementarity &amp; topological ring closure</td>
+</tr>
+<tr>
+<td style="text-align:center">9</td>
+<td style="text-align:left"><code>gibson</code></td>
+<td style="text-align:left">Multi-fragment homology assembly + automated homology-tail primer generation</td>
+<td style="text-align:left"><code>min_overlap_bp</code>, <code>max_overlap_bp</code>, <code>design_primers</code>, <code>target_tm</code>, <code>check_frame</code></td>
+<td style="text-align:left">Gibson et al. (2009) <em>Nat Methods</em>; exact k-mer overlap graph solver</td>
+</tr>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:left"><code>golden_gate</code></td>
+<td style="text-align:left">Type IIS assembly, internal-site domestication, fidelity scoring, MoClo syntax check</td>
+<td style="text-align:left"><code>enzyme</code> (<code>BsaI</code>/<code>BsmBI</code>/<code>BbsI</code>/<code>SapI</code>), <code>fidelity_dataset</code>, <code>min_fidelity</code>, <code>suggest_domestication</code>, <code>standard</code></td>
+<td style="text-align:left">Engler et al. (2008) <em>PLoS ONE</em>; Potapov et al. (2018) &amp; Pryor et al. (2020) <code>tatapov</code> ligation fidelity</td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td style="text-align:left"><code>crispr_design</code></td>
+<td style="text-align:left">PAM scan, gRNA spacer ranking, BbsI/BsaI annealed oligo design, HDR arm builder</td>
+<td style="text-align:left"><code>cas_system</code> (<code>SpCas9_NGG</code>, <code>SaCas9</code>, <code>Cas12a_TTTV</code>, custom), <code>cloning_enzyme</code>, <code>gc_min</code>, <code>gc_max</code>, <code>avoid_poly_t</code>, <code>hdr_arm_bp</code></td>
+<td style="text-align:left">Doench et al. (2016) <em>Nat Biotechnol</em> rule heuristics; standard vector overhang specs</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:left"><code>annotate</code></td>
+<td style="text-align:left">Fast plasmid feature discovery + custom TOML/FASTA feature import</td>
+<td style="text-align:left"><code>feature_libraries</code>, <code>min_identity</code>, <code>min_coverage</code>, <code>resolve_overlaps</code>, <code>search_protein</code></td>
+<td style="text-align:left">Exact k-mer / Aho-Corasick + banded seed extension inspired by McGuffie &amp; Barrick (<code>pLannotate</code>)</td>
+</tr>
+<tr>
+<td style="text-align:center">13</td>
+<td style="text-align:left"><code>connectors</code></td>
+<td style="text-align:left">Lightweight sequence/structure fetch (NCBI, UniProt, PDB, AlphaFold DB) &amp; remote BLAST</td>
+<td style="text-align:left"><code>provider</code>, <code>accession</code>, <code>blast_program</code>, <code>cache_ttl_hours</code>, <code>offline_fixture</code></td>
+<td style="text-align:left">Official REST APIs (NCBI E-utilities, UniProt REST, RCSB Data API, EBI AlphaFold API)</td>
+</tr>
+<tr>
+<td style="text-align:center">14</td>
+<td style="text-align:left"><code>render_figure</code></td>
+<td style="text-align:left">Headless SVG/PDF/PNG/JPG export for Circular/Linear maps, Sequence views &amp; Virtual Gels</td>
+<td style="text-align:left"><code>preset</code> (<code>figure_presets/*.toml</code>), <code>format</code> (<code>svg</code>/<code>pdf</code>/<code>png</code>/<code>jpg</code>), <code>dpi</code>, <code>show_enzymes</code>, <code>show_features</code>, <code>width_px</code></td>
+<td style="text-align:left">Declarative JSON <code>FigureSceneGraph</code> + greedy/force-repulsion angular label collision solver</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="62-future-heavy-plugin-extension-slots-plugins">6.2 Future Heavy-Plugin Extension Slots (<code>plugins/</code>)<a class="header-anchor" href="#62-future-heavy-plugin-extension-slots-plugins" aria-hidden="true">#</a></h3>
+<p>Because the plugin loader auto-exposes any compliant folder in <code>plugins/</code>, heavy tools stay cleanly out of v1 core dependencies and can be dropped in later without core refactoring:</p>
+<ul>
+<li><code>plugins/nanopore_verify</code> — Circular whole-plasmid long-read verification (Plasmidsaurus / ONT <code>.fastq</code>), dimer/IS-element rearrangement calling.</li>
+<li><code>plugins/sanger_ab1</code> — Sanger <code>.ab1</code> chromatogram alignment, Phred trace plotting, mixed-peak heterozygote detection.</li>
+<li><code>plugins/vienna_rna_fold</code> — Full RNA minimum-free-energy folding (<code>ViennaRNA</code>), interactive 2D secondary structure layout, RBS strength estimation.</li>
+<li><code>plugins/codon_optimize</code> — Multi-host codon optimization with locked interval constraints &amp; synthesis complexity screening.</li>
+<li><code>plugins/msa_align</code> — Multiple sequence alignment (MAFFT/Clustal wrapper) and phylogenetic/construct diffing.</li>
+<li><code>plugins/blast_local</code> — Local <code>BLAST+</code> database indexing for air-gapped networks.</li>
+</ul>
+<hr />
+<h2 id="7-high-throughput-declarative-cloning-campaign-engine">7. High-Throughput Declarative Cloning Campaign Engine<a class="header-anchor" href="#7-high-throughput-declarative-cloning-campaign-engine" aria-hidden="true">#</a></h2>
+<p>To construct <strong>hundreds of clones in parallel</strong> (e.g., cloning a 384-ORF library into a backbone vector via Gibson or Golden Gate) directly from text instructions, a <code>.nklplan.toml</code> file, CLI, or MCP:</p>
+<h3 id="71-example-declarative-plan-campaignnklplantoml">7.1 Example Declarative Plan (<code>campaign.nklplan.toml</code>)<a class="header-anchor" href="#71-example-declarative-plan-campaignnklplantoml" aria-hidden="true">#</a></h3>
+<pre><code class="language-toml"><span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"nklplan/1.0"</span>
+<span class="n">campaign_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pET28a_effector_library_384"</span>
+<span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="n">workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+
+<span class="k">[inputs]</span>
+<span class="n">backbone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vectors/pET-28a(+).dna"</span>
+<span class="n">inserts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"libraries/effectors_384.fasta"</span><span class="w">   </span><span class="c1"># Supports FASTA, GenBank, .nkl, .dna, or directory glob</span>
+
+<span class="k">[backbone_prep]</span>
+<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"digest"</span><span class="w">                             </span><span class="c1"># digest | inverse_pcr | cut_coords</span>
+<span class="n">enzymes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"NdeI"</span><span class="p">,</span><span class="w"> </span><span class="s2">"XhoI"</span><span class="p">]</span>
+<span class="n">keep_fragment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"largest"</span>
+
+<span class="k">[assembly]</span>
+<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"gibson"</span><span class="w">                             </span><span class="c1"># gibson | golden_gate | ligation</span>
+<span class="n">overlap_bp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span>
+<span class="n">in_frame_check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">feature</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"His6_Nterm"</span><span class="p">,</span><span class="w"> </span><span class="n">stop_codon_policy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"allow_one_terminal"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[primer_settings]</span>
+<span class="n">target_tm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">60.0</span>
+<span class="n">tm_method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"santalucia1998"</span>
+<span class="n">salt_correction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"owczarzy2004"</span>
+<span class="n">polymerase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Q5"</span>
+<span class="n">max_hairpin_tm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">45.0</span>
+<span class="n">plate_format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"384"</span><span class="w">                          </span><span class="c1"># 96 | 384 well coordinate assignment</span>
+
+<span class="k">[outputs]</span>
+<span class="n">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"out/effector_library/"</span>
+<span class="n">formats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"nkl"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dna"</span><span class="p">,</span><span class="w"> </span><span class="s2">"gb"</span><span class="p">]</span><span class="w">                </span><span class="c1"># Every construct embeds its full cloning history!</span>
+<span class="n">export_primers_tsv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="n">export_qc_tsv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="n">export_summary_report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">                  </span><span class="c1"># Writes campaign_report.md + campaign_report.html</span>
+</code></pre>
+<h3 id="72-execution-generated-artifacts">7.2 Execution &amp; Generated Artifacts<a class="header-anchor" href="#72-execution-generated-artifacts" aria-hidden="true">#</a></h3>
+<p>Running <code>nkl campaign run campaign.nklplan.toml</code> (or MCP tool <code>campaign_run</code>):</p>
+<ol>
+<li>Parses and validates the plan (<code>Pydantic v2</code>) and computes an input+settings <strong>campaign SHA-256 hash</strong>.</li>
+<li>Prepares the backbone once (retaining its upstream provenance history when <code>.nkl</code>/<code>.dna</code> was supplied).</li>
+<li>Dispatches insert primer design → PCR simulation → assembly → ORF/frame QC across <code>ProcessPoolExecutor(max_workers=workers)</code> while collecting results <strong>strictly sorted by input index</strong>.</li>
+<li>Writes deterministic outputs:
+<ul>
+<li><code>constructs/&lt;insert_id&gt;.nkl</code> &amp; <code>constructs/&lt;insert_id&gt;.dna</code> (and <code>.gb</code> if requested): <strong>Every file preserves the complete multi-step cloning history DAG</strong> (Backbone origin → Digest → Insert origin → Designed Primers → PCR Amplicon → Gibson Product).</li>
+<li><code>primers_order.tsv</code>: Ready-to-order 96/384-well plate layout (<code>Well</code>, <code>Oligo_Name</code>, <code>Construct_ID</code>, <code>Direction</code>, <code>Sequence_5_to_3</code>, <code>Length</code>, <code>Binding_Tm</code>, <code>Full_Tm</code>, <code>Hairpin_Tm</code>, <code>Dimer_dG</code>).</li>
+<li><code>campaign_qc.tsv</code>: Per-clone pass/fail table (<code>Construct_ID</code>, <code>Status</code>, <code>Vector_bp</code>, <code>Amplicon_bp</code>, <code>Final_bp</code>, <code>Frame_OK</code>, <code>Internal_Site_Warnings</code>, <code>Output_SHA256</code>).</li>
+<li><code>campaign_manifest.json</code> + <code>campaign_report.md</code> + <code>campaign_report.html</code>: Complete provenance ledger for audits, ELNs, or downstream robotic liquid handlers.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="8-fred-in-app-ai-prompt-window-structured-tool-logging-anti-bloat-storage">8. Fred In-App AI Prompt Window, Structured Tool Logging &amp; Anti-Bloat Storage<a class="header-anchor" href="#8-fred-in-app-ai-prompt-window-structured-tool-logging-anti-bloat-storage" aria-hidden="true">#</a></h2>
+<h3 id="81-fred-copilot-nkl-fred-cli-dockable-in-app-prompt-window">8.1 Fred Copilot (<code>nkl fred</code> CLI + Dockable In-App Prompt Window)<a class="header-anchor" href="#81-fred-copilot-nkl-fred-cli-dockable-in-app-prompt-window" aria-hidden="true">#</a></h3>
+<p>Named after <strong>Frederick Sanger</strong>, <strong><code>Fred</code></strong> gives bench scientists an interactive AI copilot <strong>directly inside the desktop/browser app</strong> and via <code>nkl fred</code> without leaving their plasmid maps, sequence editor, or 3D structures:</p>
+<ul>
+<li><strong>Provider-Agnostic OpenAI-Compatible Client (<code>packages/core/src/nuklain/agent/</code>):</strong>
+<ul>
+<li>Works with the standard <code>openai</code> Python SDK against <strong>any</strong> OpenAI-compatible chat/tool-calling endpoint (<code>base_url</code>, <code>model</code>, <code>temperature</code>, <code>max_tokens</code>, <code>max_steps</code>, <code>timeout_s</code>, and optional custom headers)—including OpenAI, Gemini OpenAI-compat, OpenRouter/Anthropic proxies, institutional vLLM clusters, Ollama, and LM Studio.</li>
+<li>Profiles live in <code>configs/llm_profiles.toml</code>. <strong>API keys are never written into <code>.nkl</code>, project configs, or git</strong>; they are stored strictly in the OS keyring (<code>keyring</code>) or read from environment variables / an untracked local credential store.</li>
+</ul>
+</li>
+<li><strong>Zero-Glue MCP Mounting &amp; Context-Aware System Prompt (<code>configs/prompts/fred_system.md</code>):</strong>
+<ul>
+<li>Fred mounts the exact in-process <code>ActionSpec</code> / MCP tool registry (every built-in tool, every drop-in plugin under <code>plugins/</code>, and every <code>nuklain://docs/&lt;tool&gt;</code> README resource).</li>
+<li>An editable plain-text system prompt (<code>configs/prompts/fred_system.md</code>) is automatically hydrated before each turn with <strong>compact live workspace context</strong>: currently opened construct tabs (names, molecule types, lengths, topologies), cursor/range selection <code>[start..end]</code>, selected features/codons, highlighted 3D Mol* residues, and recent errors.</li>
+<li>The prompt instructs Fred to consult tool docs when unsure, prefer deterministic <code>.nklplan.toml</code> campaigns for multi-construct tasks, validate reading frames/overhangs, and checkpoint sequence history before mutating state.</li>
+</ul>
+</li>
+<li><strong>Live Multi-Step Execution Stream &amp; Safety Controls:</strong>
+<ul>
+<li><code>nuklain-daemon</code> streams typed WebSocket/SSE events (<code>thinking_delta</code>, <code>tool_call_started</code>, <code>tool_call_progress</code>, <code>tool_call_finished</code>, <code>ui_focus_update</code>, <code>assistant_done</code>) to the dockable <strong>Fred Prompt Window</strong> (<code>packages/ui/src/components/fred/</code>).</li>
+<li>Multi-step tool calls render live as <strong>collapsible step cards</strong> showing tool name, arguments, elapsed ms, status badge (<code>running</code> / <code>ok</code> / <code>warning</code> / <code>error</code>), and artifact links, while open Circular/Linear/Sequence/Gel/3D tabs update in real time after each step.</li>
+<li>Includes a mid-run <strong>Stop</strong> button, configurable confirmation toggle before destructive writes, and <strong>one-click Revert to Pre-Prompt State</strong> using the reversible History DAG.</li>
+</ul>
+</li>
+</ul>
+<h3 id="82-structured-tool-execution-error-logs-for-agent-diagnostics-optimization">8.2 Structured Tool Execution &amp; Error Logs (For Agent Diagnostics &amp; Optimization)<a class="header-anchor" href="#82-structured-tool-execution-error-logs-for-agent-diagnostics-optimization" aria-hidden="true">#</a></h3>
+<p>Every tool invocation—regardless of surface (<code>gui</code>, <code>cli</code>, <code>mcp</code>, <code>fred</code>, <code>campaign</code>)—passes through <code>ExecutionRecorder</code>, emitting structured diagnostic records so coding agents and developers can pinpoint bugs, slow paths, and failure patterns automatically:</p>
+<ul>
+<li><strong>Recorded Event Fields:</strong>
+<ul>
+<li><code>run_id</code>, <code>parent_run_id</code> (links multi-step Fred/campaign calls to child tool runs), <code>timestamp_utc</code>, <code>surface</code>, <code>tool_id</code>, <code>tool_version</code>, <code>status</code> (<code>ok</code> | <code>validation_error</code> | <code>biological_failure</code> | <code>runtime_exception</code>), <code>duration_ms</code>, <code>peak_rss_mb</code> (optional), redacted <code>input_summary</code>, <code>effective_settings</code>, <code>settings_sha256</code>, <code>output_summary</code>, <code>error_code</code>, concise traceback frames, and deterministic <code>replay_spec</code>.</li>
+<li>Strict secret redaction strips <code>api_key</code>, <code>authorization</code>, and token fields before persisting any log entry.</li>
+</ul>
+</li>
+<li><strong>Agent- &amp; Developer-Friendly Inspection &amp; Replay (<code>nkl logs</code> + MCP <code>logs_*</code> tools):</strong>
+<ul>
+<li><code>nkl logs tail --errors --limit 25 --json</code> — inspect recent failures and validation errors.</li>
+<li><code>nkl logs stats --by-tool</code> — view failure rates, p50/p95 latencies, and slowest tools.</li>
+<li><code>nkl logs show &lt;run_id&gt;</code> &amp; <code>nkl logs replay &lt;run_id&gt;</code> (plus MCP equivalents <code>logs_query</code>, <code>logs_stats</code>, <code>logs_replay</code>) — reproduce any failed or slow run deterministically or export it straight into a regression test fixture so coding agents can iteratively fix and optimize code.</li>
+</ul>
+</li>
+</ul>
+<h3 id="83-pluggable-database-backed-history-log-storage-preventing-file-log-bloat">8.3 Pluggable Database-Backed History &amp; Log Storage (Preventing File &amp; Log Bloat)<a class="header-anchor" href="#83-pluggable-database-backed-history-log-storage-preventing-file-log-bloat" aria-hidden="true">#</a></h3>
+<p>To prevent multi-hundred-clone histories, deep editing sessions, and verbose tool logs from bloating <code>.nkl</code> sequence files or overflowing disk/git repositories, storage lives behind strict Python <code>Protocol</code> interfaces (<code>packages/core/src/nuklain/storage/</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Subsystem</th>
+<th style="text-align:left">Supported Backends (<code>configs/storage.toml</code> / <code>configs/logging.toml</code>)</th>
+<th style="text-align:left">Anti-Bloat &amp; Portability Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>HistoryStore</code></strong></td>
+<td style="text-align:left"><code>inline</code> (default for standalone single files) · <code>sqlite</code> (<code>.nuklain/history.sqlite</code> via stdlib <code>sqlite3</code> WAL) · <code>hybrid</code> (recent $N$ ops inline, older lineage + ancestors offloaded to SQLite) · <em>extensible seam for PostgreSQL / DuckDB</em></td>
+<td style="text-align:left">In <code>sqlite</code>/<code>hybrid</code> mode, <code>.nkl</code> stays tiny (<code>current</code> state + <code>head_op</code> pointer) while deep edit DAGs, 1,000-clone campaign trees, and deduplicated SHA-256 ancestors live indexed in SQLite. <code>nkl convert --embed-history</code> (or <code>.dna</code> export) re-embeds a construct's exact lineage slice whenever sharing a standalone file.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>LogStore</code></strong></td>
+<td style="text-align:left"><code>jsonl</code> (rotating flat logs with <code>max_mb</code> &amp; <code>backup_count</code>) · <code>sqlite</code> (<code>.nuklain/logs.sqlite</code> indexed by <code>ts</code>, <code>tool_id</code>, <code>status</code>, <code>error_code</code>) · <em>extensible seam for DuckDB / external DB</em></td>
+<td style="text-align:left">Enforces automatic pruning/compaction (<code>max_rows</code>, <code>max_age_days</code>, <code>vacuum_on_prune</code>) so high-volume batch runs and agent loops remain fast to query and bounded on disk. <code>.nuklain/</code> is gitignored by default.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-verification-determinism-testing-strategy-8-ci-gates">9. Verification, Determinism &amp; Testing Strategy (8 CI Gates)<a class="header-anchor" href="#9-verification-determinism-testing-strategy-8-ci-gates" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Gate</th>
+<th style="text-align:left">Scope &amp; Method</th>
+<th style="text-align:left">Pass Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. Circular-Origin Rotation Invariance</strong></td>
+<td style="text-align:left"><code>Hypothesis</code> property tests rotating circular plasmids by random offset $k \in [0, L)$ before running <code>digest</code>, <code>translate</code>, <code>pcr</code>, <code>primer_design</code>, <code>gibson</code>, <code>golden_gate</code>, and <code>annotate</code>.</td>
+<td style="text-align:left">Identical fragment sizes/sequences, translated proteins, primer binding offsets modulo $L$, and assembled plasmid sequences modulo rotation.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. Biochemical &amp; Thermodynamic Gold Suite</strong></td>
+<td style="text-align:left">Compare against published reference tables from Primer3, NEB <code>Tm</code> Calculator, REBASE, ExPASy ProtParam, and Potapov/Pryor <code>tatapov</code>.</td>
+<td style="text-align:left"><code>Tm</code> within $\pm 0.2;^\circ\text{C}$; <code>ΔG</code> within $\pm 0.2;\text{kcal/mol}$; protein MW within $\pm 0.01;\text{Da}$; pI within $\pm 0.02$; 100% exact REBASE overhang match.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 5-Path Determinism &amp; Override Matrix</strong></td>
+<td style="text-align:left">Execute every tool identically via: (a) <code>nkl</code> CLI flags, (b) <code>--settings file.toml</code>, (c) CLI flag overriding <code>.toml</code>, (d) live MCP <code>stdio</code> JSON-RPC request, (e) campaign <code>.nklplan.toml</code> step.</td>
+<td style="text-align:left">Canonical JSON outputs from (a), (b), (d), and (e) are <strong>byte-identical</strong>; (c) reflects exact override precedence cleanly.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. Multi-Worker Batch Determinism</strong></td>
+<td style="text-align:left">Run a 250-clone Gibson + Golden Gate campaign (<code>campaign_250</code>) with <code>--workers 1</code> vs. <code>--workers 8</code> across randomized chunk schedules.</td>
+<td style="text-align:left"><strong>Bit-for-bit identical SHA-256 hashes</strong> on all 250 <code>.nkl</code>/<code>.dna</code> construct files, cloning histories, <code>primers_order.tsv</code>, and <code>campaign_qc.tsv</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5. Multi-Format &amp; History Round-Trip</strong></td>
+<td style="text-align:left">Synthetic multi-generation <code>.nkl</code>/<code>.dna</code>/<code>.rna</code>/<code>.prot</code> + <code>join(complement(...))</code> origin-spanning GenBank/EMBL/GFF3/FASTA/OpenCloning fixtures in <code>tests/fixtures/</code>, plus an <strong>optional local anonymous sweep</strong> over <code>Examples/</code> when present on disk (<code>parse -&gt; .nkl -&gt; history checkout -&gt; re-export</code> generic checks only).</td>
+<td style="text-align:left">Lossless history tree translation into <code>.nkl</code>, exact ancestor state restoration, valid re-export preserving lineage, and zero recording or printing of any <code>Examples/</code> filenames, sequences, or metadata.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6. Attribution, Docs, HTML Sync, Doctests &amp; Zero-Leak Check</strong></td>
+<td style="text-align:left"><code>scripts/check_attribution_and_docs.py</code> + <code>scripts/md_to_html.py --check</code> + live <code>README.md</code> example runner + local confidentiality scan asserting tracked files contain zero stems/filenames present in <code>Examples/</code>.</td>
+<td style="text-align:left">0 missing attributions, 0 tools lacking <code>manifest.toml</code> citations or 4-part <code>README.md</code>, 0 stale <code>.html</code> files, 0 confidentiality leaks from <code>Examples/</code>, 100% passing doctested CLI/MCP snippets.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7. Visual Layout Collisions &amp; UI Speed</strong></td>
+<td style="text-align:left">Headless <code>render_figure</code> exports on dense 50-feature plasmids across all presets + Playwright E2E + Canvas frame benchmark.</td>
+<td style="text-align:left"><code>layout_diagnostics.collisions == 0</code>; valid magic bytes for SVG/PDF/PNG/JPG; <code>&lt; 8 ms/frame</code> pan/zoom on 50 kb plasmid in browser/Tauri UI.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>8. Fred Agent, Structured Logs &amp; DB Storage</strong></td>
+<td style="text-align:left">Mock OpenAI-compat SSE/tool-calling server multi-step stream + revert test; <code>ExecutionRecorder</code> redaction &amp; <code>nkl logs replay</code> check; <code>inline</code> ↔ <code>sqlite</code> <code>HistoryStore</code> parity + <code>LogStore</code> pruning/rotation tests.</td>
+<td style="text-align:left">Multi-step MCP calls stream &amp; revert cleanly; <code>nkl logs replay &lt;run_id&gt;</code> reproduces exact error/output; secrets redacted; <code>inline</code> and <code>sqlite</code> history restore yield bit-identical constructs; DB/log bounds enforced.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-github-v1-submission-open-source-release-preparation">10. GitHub v1 Submission &amp; Open-Source Release Preparation<a class="header-anchor" href="#10-github-v1-submission-open-source-release-preparation" aria-hidden="true">#</a></h2>
+<p>Preparing for GitHub publication from commit #1 ensures clean provenance, immediate usability for other labs, and academic reproducibility—while keeping the upload repository URL parameterized until v1 is ready:</p>
+<ol>
+<li><strong>Repository Metadata &amp; Governance Files:</strong>
+<ul>
+<li><code>LICENSE</code>: <strong>MIT License</strong> (selected; optional GPL wrappers isolated strictly as external user-installed plugins).</li>
+<li><code>CITATION.cff</code>: Machine-readable GitHub citation header listing <strong>Marek Basler</strong> (Biozentrum, University of Basel, <code>https://www.biozentrum.unibas.ch/basler</code>), with placeholder <code>repository-code: https://github.com/&lt;org&gt;/nuklain</code> updated at v1 upload, ready for Zenodo archival DOI minting and a <em>Journal of Open Source Software (JOSS)</em> or <em>Nucleic Acids Research</em> submission.</li>
+<li><code>CONTRIBUTING.md</code> &amp; <code>CONTRIBUTING.html</code>: Clear step-by-step instructions for human contributors and AI agents on adding new tools/plugins, using <code>nkl logs replay</code>, running <code>pixi run test &amp;&amp; pixi run check</code>, and maintaining HTML docs.</li>
+<li><code>SECURITY.md</code> &amp; <code>.gitignore</code>: Keyring/env-only LLM credential storage, safe HTTP connector defaults, ignoring <code>Examples/</code>, <code>.pixi/</code>, <code>.nuklain/</code>, <code>.venv/</code>, <code>node_modules/</code>, <code>target/</code>, <code>dist/</code>, <code>.pytest_cache/</code>, local <code>.env*</code> / <code>*.key</code>.</li>
+<li><code>.github/ISSUE_TEMPLATE/</code> &amp; <code>PULL_REQUEST_TEMPLATE.md</code>: Built-in checklist verifying determinism, tests, attribution, <code>Examples/</code> confidentiality, and <code>md_to_html.py --check</code>.</li>
+</ul>
+</li>
+<li><strong>GitHub Actions Workflows:</strong>
+<ul>
+<li><code>.github/workflows/ci.yml</code>: Runs via <code>pixi run</code> on <code>ubuntu-latest</code> and <code>windows-latest</code> on every PR/push (unit, property, parity, 250-clone determinism, render collision, Fred/log/storage, attribution, and <code>md_to_html.py --check</code>).</li>
+<li><code>.github/workflows/release.yml</code>: Triggered on <code>v*.*.*</code> git tags; builds and attaches <strong>Windows 11 <code>.msi</code>/<code>.exe</code></strong>, <strong>Linux <code>.AppImage</code>/<code>.deb</code></strong>, and Python wheels/sdist (<code>PyPI</code> publish-ready).</li>
+<li><code>.github/workflows/docs.yml</code>: Publishes all generated <code>.html</code> documentation (<code>plan.html</code>, <code>README.html</code>, and every <code>tools/*/README.html</code>) directly to GitHub Pages.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="11-coding-agent-swarm-execution-plan">11. Coding-Agent Swarm Execution Plan<a class="header-anchor" href="#11-coding-agent-swarm-execution-plan" aria-hidden="true">#</a></h2>
+<h3 id="111-phased-wave-rollout">11.1 Phased Wave Rollout<a class="header-anchor" href="#111-phased-wave-rollout" aria-hidden="true">#</a></h3>
+<ul>
+<li><strong>Wave 0 — Pixi Bootstrap &amp; Contract Spine (Sequential Gate, Single Lead Architect Agent):</strong>
+<ul>
+<li>Install <code>pixi</code> on host if absent, generate <code>pixi.toml</code> + <code>pixi.lock</code> (<code>python &gt;=3.12</code>, Node.js, Rust/Tauri toolchain), lock <code>identity.toml</code> (<code>NuklAIn</code>, <code>Fred</code>, <code>nkl</code>/<code>nuklain</code>, <code>.nkl</code>, <code>.nklplan.toml</code>), scaffold monorepo with <strong>MIT <code>LICENSE</code></strong>, Pydantic v2 base models (<code>SequenceRecord</code>, <code>CircularInterval</code>, <code>ActionSpec</code>, <code>HistoryNode</code>, <code>HistoryStore</code>/<code>LogStore</code> protocols, <code>ConfigResolver</code>), <code>scripts/check_attribution_and_docs.py</code> (including zero-leak guard for <code>Examples/</code>), <code>scripts/generate_ts_schemas.py</code>, <code>pytest</code>/<code>ruff</code>/<code>mypy</code> harness, and baseline CI.</li>
+<li><em>Exit Gate:</em> <code>pixi run test</code>, <code>pixi run check</code> (<code>ruff</code>, <code>mypy --strict</code>, <code>md_to_html.py --check</code>, <code>check_attribution_and_docs.py</code>) pass cleanly.</li>
+</ul>
+</li>
+<li><strong>Wave 1 — Core Sequence/History/Storage Engine, Multi-Format I/O, CLI, MCP &amp; Daemon (Parallel Pods):</strong>
+<ul>
+<li>Implement circular sequence engine + delta-only DAG restore, <code>.nkl</code> compact serializer, <code>SQLiteHistoryStore</code> &amp; <code>SQLiteLogStore</code>/<code>JsonlLogStore</code>, SnapGene (<code>sgffp</code>) + GenBank/EMBL/FASTA/GFF3/OpenCloning converters, <code>ActionSpec</code> plugin auto-loader + <code>ExecutionRecorder</code>, <code>Typer</code> CLI (<code>nkl</code> / <code>nuklain</code>, including <code>nkl logs</code> &amp; <code>nkl fred</code>), <code>FastMCP</code> server (<code>nuklain</code>), OpenAI-compatible <strong>Fred</strong> host, and <code>nuklain-daemon</code> FastAPI HTTP+WS IPC.</li>
+<li><em>Exit Gate:</em> Circular property tests, multi-format history round-trips (including optional anonymous <code>Examples/</code> round-trip check), <code>inline</code>↔<code>sqlite</code> storage parity, and 5-path CLI/MCP determinism tests pass.</li>
+</ul>
+</li>
+<li><strong>Wave 2 — All 14 Built-In Tools, Batch Campaign Engine &amp; Headless Figures (Parallel Pods):</strong>
+<ul>
+<li>Implement all remaining tools (<code>translate</code>, <code>protein_props</code>, <code>digest</code>, <code>primer_design</code>, <code>pcr</code>, <code>ligation</code>, <code>gibson</code>, <code>golden_gate</code>, <code>crispr_design</code>, <code>annotate</code>, <code>connectors</code>, <code>render_figure</code>), declarative <code>configs/*.toml</code>, <code>.nklplan.toml</code> Campaign Engine, and each tool's mandatory <code>manifest.toml</code> + <code>README.md</code> + <code>README.html</code>.</li>
+<li><em>Exit Gate:</em> All 8 CI gates green including 250-clone multi-worker SHA-256 determinism, <code>nkl logs replay</code>, and <code>collisions == 0</code> SVG/PDF/PNG/JPG renders.</li>
+</ul>
+</li>
+<li><strong>Wave 3 — Fast Tauri v2 Compact UI, Fred Prompt Dock, Mol* 3D Sync &amp; Packaging:</strong>
+<ul>
+<li>Build React + <code>Dockview</code> compact tabbed desktop/web app, 60–120 FPS Canvas/SVG Circular/Linear/Sequence/Gel/History DAG viewers, dockable <strong>Fred Prompt Window</strong> with live multi-step streaming cards + one-click revert, <strong>Mol*</strong> 3D sync, Tauri v2 Windows 11 &amp; Linux bundle scripts, Playwright E2E suite, and GitHub release prep (<code>CITATION.cff</code>, <code>CONTRIBUTING.md</code>, GitHub Actions).</li>
+<li><em>Exit Gate:</em> Cross-platform packages build cleanly, <code>&lt; 8 ms</code> UI render budget passes, Playwright E2E passes, and final v1.0 tag checklist passes.</li>
+</ul>
+</li>
+</ul>
+<h3 id="112-swarm-role-ownership-matrix-isolated-worktrees-zero-file-overlap">11.2 Swarm Role Ownership Matrix (Isolated Worktrees — Zero File Overlap)<a class="header-anchor" href="#112-swarm-role-ownership-matrix-isolated-worktrees-zero-file-overlap" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Agent Role</th>
+<th style="text-align:left">Owned Directories / Files</th>
+<th style="text-align:left">Primary Deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>0. Lead Architect &amp; Integrator</strong></td>
+<td style="text-align:left">Root manifests, <code>pixi.toml</code>, <code>identity.toml</code>, <code>pyproject.toml</code>, <code>LICENSE</code>, <code>scripts/</code>, <code>.github/</code></td>
+<td style="text-align:left">Pixi bootstrap, spine scaffold, schema TS codegen, merge integration, release tags</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>1. Core Model, History &amp; Storage Agent</strong></td>
+<td style="text-align:left"><code>packages/core/.../model/</code>, <code>.../history/</code>, <code>.../storage/</code>, <code>.../config.py</code>, <code>configs/storage.toml</code>, <code>configs/logging.toml</code></td>
+<td style="text-align:left">DNA/RNA/Protein models, circular math, <code>.nkl</code>, reversible DAG &amp; restore, <code>HistoryStore</code>/<code>LogStore</code> (Inline, JSONL, SQLite WAL), 4-layer config resolver</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. Format &amp; Provenance I/O Agent</strong></td>
+<td style="text-align:left"><code>packages/core/.../io/</code>, <code>.../tools/convert/</code>, <code>.../tools/seq_edit/</code></td>
+<td style="text-align:left"><code>sgffp</code> SnapGene <code>.dna</code>/<code>.rna</code>/<code>.prot</code> history reader/writer, GenBank/EMBL/FASTA/GFF3/OpenCloning converters</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. Registry, CLI, MCP, Fred &amp; Daemon Agent</strong></td>
+<td style="text-align:left"><code>packages/core/.../registry/</code>, <code>.../cli/</code>, <code>.../mcp/</code>, <code>.../agent/</code>, <code>.../daemon/</code>, <code>.../tools/logs/</code>, <code>plugins/example_*</code>, <code>configs/llm_profiles.toml</code>, <code>configs/prompts/</code></td>
+<td style="text-align:left"><code>ActionSpec</code> loader, <code>ExecutionRecorder</code> &amp; <code>nkl logs replay</code>, <code>FastMCP</code> server, <strong>Fred</strong> OpenAI-compat host (<code>nkl fred</code> + <code>fred_system.md</code>), persistent <code>nuklain-daemon</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. Primers, Thermodynamics &amp; PCR Agent</strong></td>
+<td style="text-align:left"><code>packages/core/.../tools/primer_design/</code>, <code>.../tools/pcr/</code>, <code>configs/cloning_standards/polymerases.toml</code></td>
+<td style="text-align:left">SantaLucia/Owczarzy <code>Tm</code>, <code>primer3-py</code> hairpins/dimers, overhang tail &amp; SDM design, circular/linear PCR</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5. Enzymes, Cloning &amp; Campaign Agent</strong></td>
+<td style="text-align:left"><code>packages/core/.../tools/{digest,ligation,gibson,golden_gate,crispr_design}/</code>, <code>.../pipeline/</code>, <code>configs/enzymes/</code></td>
+<td style="text-align:left">REBASE loader, virtual gel math, Gibson/Golden Gate (<code>tatapov</code> fidelity)/CRISPR, 100s-of-clones <code>.nklplan.toml</code> engine</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6. Annotation, Protein &amp; Connectors Agent</strong></td>
+<td style="text-align:left"><code>packages/core/.../tools/{translate,protein_props,annotate,connectors}/</code>, <code>configs/features/</code>, <code>configs/connectors/</code></td>
+<td style="text-align:left">Fast plasmid auto-annotation, translations/ORFs, protein <code>A280</code>/pI/proteases, NCBI/UniProt/PDB/AlphaFold/BLAST clients</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7. Headless Figure &amp; Gel Renderer Agent</strong></td>
+<td style="text-align:left"><code>packages/core/.../render/</code>, <code>.../tools/render_figure/</code>, <code>configs/figure_presets/</code></td>
+<td style="text-align:left">JSON <code>FigureSceneGraph</code>, angular collision-free label placer, virtual gel graphics, SVG/PDF/PNG/JPG export</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>8. Fast Tauri v2, Fred Dock &amp; Mol* UI Agent</strong></td>
+<td style="text-align:left"><code>packages/ui/</code>, <code>packages/desktop/</code></td>
+<td style="text-align:left"><code>Dockview</code> multi-tab layout, 60–120 FPS Canvas/SVG Circular/Linear/Sequence/Gel/History viewers, live streaming <strong>Fred Prompt Window</strong>, Mol* 1D↔3D sync, Win11/Linux bundles</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>9. Adversarial Bio-QA Verifier Agent</strong></td>
+<td style="text-align:left"><code>tests/</code> <em>(never edits production <code>packages/</code> code; never logs/commits <code>Examples/</code> metadata)</em></td>
+<td style="text-align:left"><code>Hypothesis</code> rotation fuzzers, thermodynamic gold checks, 5-path CLI/MCP determinism suite, 250-clone SHA-256 batch tests, anonymous <code>Examples/</code> round-trip hook, Fred/log/DB tests, Playwright E2E</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="113-mandatory-5-step-agent-coding-loop">11.3 Mandatory 5-Step Agent Coding Loop<a class="header-anchor" href="#113-mandatory-5-step-agent-coding-loop" aria-hidden="true">#</a></h3>
+<p>Every worker agent operates inside its own git worktree and repeats this strict loop per tool or module:</p>
+<ol>
+<li><strong>Test First:</strong> Write failing unit tests + circular-origin rotation property tests in <code>tests/</code> or <code>&lt;tool&gt;/tests/</code> using synthetic fixtures only.</li>
+<li><strong>Pure Core Implementation:</strong> Implement typed <code>schema.py</code> (<code>InputModel</code>, <code>SettingsModel</code>, <code>OutputModel</code>) + pure deterministic <code>tool.py</code> wired into <code>ExecutionRecorder</code> and the 4-layer config resolver (<code>seed = 0</code>).</li>
+<li><strong>Document &amp; Render HTML:</strong> Author <code>manifest.toml</code> (with scientific citations) and the 4-section <code>README.md</code> (with attribution banner), then run <code>pixi run docs</code> (<code>python3 scripts/md_to_html.py</code>) to produce <code>README.html</code>.</li>
+<li><strong>Local Verification Loop:</strong> Run <code>pixi run check</code>, <code>pixi run test</code>, the 5-path CLI/TOML/Override/MCP determinism check, <code>nkl logs replay</code> smoke check, and for visual/render changes assert <code>layout_diagnostics.collisions == 0</code> before proceeding.</li>
+<li><strong>Adversarial QA Gate:</strong> Hand off branch to the <strong>Bio-QA Verifier Agent</strong>; merge to <code>main</code> only when all 8 CI gates pass without skipped assertions.</li>
+</ol>
+<hr />
+<h2 id="12-ready-for-wave-0-kickoff">12. Ready for Wave 0 Kickoff<a class="header-anchor" href="#12-ready-for-wave-0-kickoff" aria-hidden="true">#</a></h2>
+<p>All core architectural and project decisions are now locked:</p>
+<ol>
+<li><strong>Project &amp; Agent Names:</strong> <strong><code>NuklAIn</code></strong> (<code>nuklain</code> package, <code>nkl</code>/<code>nuklain</code> CLI, <code>.nkl</code> sequences, <code>.nklplan.toml</code> campaigns, <code>.nuklain/</code> workspace) and <strong><code>Fred</code></strong> (in-app &amp; <code>nkl fred</code> AI assistant).</li>
+<li><strong>Environment Manager:</strong> <strong>Pixi</strong> (<code>pixi.toml</code> + <code>pixi.lock</code> across Python, Node.js, and Rust/Tauri v2).</li>
+<li><strong>License &amp; GitHub Target:</strong> <strong>MIT License</strong> confirmed; GitHub repository URL remains parameterized (<code>https://github.com/&lt;org&gt;/nuklain</code>) until v1 upload.</li>
+<li><strong>Local Corpus Confidentiality:</strong> <code>Examples/</code> is excluded via <code>.gitignore</code>, excluded from CI/release packaging, and guarded against filename/content leaks across code, tests, docs, and logs.</li>
+</ol>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

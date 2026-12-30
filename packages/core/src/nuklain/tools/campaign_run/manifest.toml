@@ -1,0 +1,32 @@
+id = "campaign_run"
+cli_name = "campaign"
+version = "0.1.0"
+category = "cloning"
+summary = "Execute deterministic parallel multi-construct cloning campaigns from `.nklplan.toml` specifications (backbone prep -> primer design -> PCR -> assembly -> QC & plate ordering)."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+
+[[scientific_sources]]
+title = "SantaLucia J Jr. (1998) — Nearest-neighbor nucleic acid thermodynamics, PNAS 95:1460-1465"
+doi = "10.1073/pnas.95.4.1460"
+url = "https://doi.org/10.1073/pnas.95.4.1460"
+year = 1998
+
+[[scientific_sources]]
+title = "Gibson DG et al. (2009) — Enzymatic assembly of DNA molecules up to several hundred kilobases, Nature Methods 6:343-345"
+doi = "10.1038/nmeth.1318"
+url = "https://doi.org/10.1038/nmeth.1318"
+year = 2009
+
+[[scientific_sources]]
+title = "Engler C et al. (2008) — A one-pot, one-step, precision cloning method with high throughput capability, PLoS ONE 3:e3647"
+doi = "10.1371/journal.pone.0003647"
+url = "https://doi.org/10.1371/journal.pone.0003647"
+year = 2008
+
+[[scientific_sources]]
+title = "Potapov V et al. (2018) — Optimization of Golden Gate assembly through profiling of T4 DNA ligase fidelity, ACS Synth Biol 7:2665-2674"
+doi = "10.1021/acssynbio.8b00333"
+url = "https://doi.org/10.1021/acssynbio.8b00333"
+year = 2018

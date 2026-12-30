@@ -1,0 +1,11 @@
+##gff-version 3
+##sequence-region syn_gff 1 120
+syn_gff	nuklain	region	1	120	.	+	.	ID=region1;Name=syn_gff;Is_circular=true
+syn_gff	nuklain	promoter	10	30	.	+	.	ID=f_prom;Name=Psyn;color=#a6e3a1
+syn_gff	nuklain	CDS	100	144	.	+	0	ID=f_cds;Name=synORF;color=#89b4fa
+syn_gff	nuklain	terminator	109	120	.	-	.	ID=f_term;Name=Tsyn;color=#f38ba8
+syn_gff	nuklain	terminator	1	12	.	-	.	ID=f_term;Name=Tsyn;color=#f38ba8
+##FASTA
+>syn_gff
+ATGCGTAAGCTTGACGTCAATGCCGGATCCTAGCGTAACCTTGGCATTAGCAACGTAGTC
+GTCAGCTAGTCGAATTCCATGCTAGACGTTGCAAGGTTACGAATTCGGATCCTAGCATGG

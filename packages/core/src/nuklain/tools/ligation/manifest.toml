@@ -1,0 +1,23 @@
+id = "ligation"
+cli_name = "ligate"
+version = "0.1.0"
+category = "cloning"
+summary = "Sticky-end, blunt, Klenow-fill, and 5'-phosphate-aware DNA ligation simulator with deterministic orientation resolution, feature remapping, and multi-parent DAG provenance."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "sequence_edit"
+
+[[scientific_sources]]
+title = "Lehman I.R. — DNA ligase: structure, mechanism, and function (Science 186:790-797)"
+doi = "10.1126/science.186.4166.790"
+year = 1974
+
+[[scientific_sources]]
+title = "Cohen S.N., Chang A.C.Y., Boyer H.W., Helling R.B. — Construction of biologically functional bacterial plasmids in vitro (PNAS 70:3240-3244)"
+doi = "10.1073/pnas.70.11.3240"
+year = 1973
+
+[[scientific_sources]]
+title = "Klenow H., Henningsen I. — Selective elimination of the exonuclease activity of the deoxyribonucleic acid polymerase from Escherichia coli B by limited proteolysis (PNAS 65:168-175)"
+doi = "10.1073/pnas.65.1.168"
+year = 1970

@@ -1,0 +1,23 @@
+# Plugin manifest for sliding-window GC content analyzer.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+id = "example_gc_window"
+cli_name = "example-gc-window"
+version = "0.1.0"
+category = "sequence_analysis"
+summary = "Compute deterministic sliding-window GC fraction over linear or circular nucleotide sequences."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+
+[[scientific_sources]]
+title = "Gardiner-Garden M. & Frommer M. (1987) CpG islands in vertebrate genomes, Journal of Molecular Biology 196(2):261-282"
+doi = "10.1016/0022-2836(87)90689-9"
+url = "https://doi.org/10.1016/0022-2836(87)90689-9"
+year = 1987
+
+[[scientific_sources]]
+title = "Chargaff E. (1950) Chemical specificity of nucleic acids and mechanism of their enzymatic degradation, Experientia 6:201-209"
+doi = "10.1007/BF02173653"
+url = "https://doi.org/10.1007/BF02173653"
+year = 1950

@@ -1,0 +1,106 @@
+# Wizard manifest for NuklAIn Sanger / Contig Sequence Verification Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "sequence_verification"
+title = "Sanger / Contig Verification Wizard"
+category = "verification"
+summary = "Align one or more Sanger .ab1/FASTA reads or assembled contigs against a reference construct in both forward and reverse-complement orientations, flagging SNPs, indels, and coverage gaps."
+version = "0.1.0"
+icon = "check-circle"
+driver = "builtin"
+handler = "sequence_verification"
+tags = ["sanger", "ab1", "verification", "alignment", "qc"]
+
+[[steps]]
+id = "reference"
+title = "Select Reference Construct"
+description = "Choose the expected reference plasmid or amplicon construct."
+field_ids = ["reference"]
+
+[[steps]]
+id = "traces"
+title = "Provide Sanger Reads / Contigs"
+description = "Supply one or more .ab1 trace files, FASTA reads, or raw DNA reads."
+field_ids = ["reads", "expected_junctions", "min_identity_pct"]
+
+[[fields]]
+id = "reference"
+label = "Reference Construct"
+type = "construct"
+required = true
+step_id = "reference"
+
+[[fields]]
+id = "reads"
+label = "Sanger Reads / Contigs (.ab1 / FASTA / DNA)"
+type = "sequence_list"
+required = true
+step_id = "traces"
+
+[[fields]]
+id = "expected_junctions"
+label = "Expected Junction Coordinates (optional)"
+type = "text"
+required = false
+default = ""
+step_id = "traces"
+
+[[fields]]
+id = "min_identity_pct"
+label = "Minimum Pass Identity (%)"
+type = "number"
+required = false
+min = 50.0
+max = 100.0
+step_id = "traces"
+
+[[outputs]]
+id = "reference_construct"
+title = "Verified Reference Construct"
+kind = "construct"
+
+[[outputs]]
+id = "read_alignments"
+title = "Trace Alignment Summary"
+kind = "table"
+
+[[outputs]]
+id = "variants"
+title = "Detected SNPs & Indels"
+kind = "table"
+
+[[outputs]]
+id = "coverage_gaps"
+title = "Uncovered Regions"
+kind = "table"
+
+[settings_schema.min_identity_pct]
+type = "number"
+min = 50.0
+max = 100.0
+unit = "%"
+
+[settings_schema.warn_identity_pct]
+type = "number"
+min = 50.0
+max = 100.0
+unit = "%"
+
+[settings_schema.trim_q_threshold]
+type = "integer"
+min = 0
+max = 60
+
+[settings_schema.allow_reverse_complement]
+type = "boolean"
+
+[settings_schema.junction_flank_bp]
+type = "integer"
+min = 5
+max = 200
+unit = "bp"
+
+[settings_schema.min_coverage_frac]
+type = "number"
+min = 0.0
+max = 1.0

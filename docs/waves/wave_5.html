@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wave 5 Implementation Record — UI Polish, TOML Controls, Pedigree &amp; Protocol Export, Whole-Genome Pilot-to-Scale, and Agentic MCP Integration</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/waves/wave_5.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#wave-5-implementation-record-ui-polish-toml-controls-pedigree-protocol-export-whole-genome-pilot-to-scale-and-agentic-mcp-integration">Wave 5 Implementation Record — UI Polish, TOML Controls, Pedigree &amp; Protocol Export, Whole-Genome Pilot-to-Scale, and Agentic MCP Integration</a></li>
+      <li class="toc-item toc-level-2"><a href="#1-wave-5-summary-six-core-pillars">1. Wave 5 Summary &amp; Six Core Pillars</a></li>
+      <li class="toc-item toc-level-2"><a href="#2-plain-text-ui-palette-controls">2. Plain-Text UI &amp; Palette Controls</a></li>
+      <li class="toc-item toc-level-2"><a href="#3-compact-workbench-chrome-context-menus-2-click-digest">3. Compact Workbench Chrome, Context Menus &amp; 2-Click Digest</a></li>
+      <li class="toc-item toc-level-2"><a href="#4-pedigree-subway-provenance-spans-wet-lab-protocol-export">4. Pedigree Subway, Provenance Spans &amp; Wet-Lab Protocol Export</a></li>
+      <li class="toc-item toc-level-2"><a href="#5-whole-genome-pilot-to-scale-library-cloning-genomeorflibrary">5. Whole-Genome Pilot-to-Scale Library Cloning (genome_orf_library)</a></li>
+      <li class="toc-item toc-level-2"><a href="#6-agentic-integration-live---attach-ui-mcp-visual-audit">6. Agentic Integration, Live --attach-ui MCP &amp; Visual Audit</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="wave-5-implementation-record-ui-polish-toml-controls-pedigree-protocol-export-whole-genome-pilot-to-scale-and-agentic-mcp-integration">Wave 5 Implementation Record — UI Polish, TOML Controls, Pedigree &amp; Protocol Export, Whole-Genome Pilot-to-Scale, and Agentic MCP Integration<a class="header-anchor" href="#wave-5-implementation-record-ui-polish-toml-controls-pedigree-protocol-export-whole-genome-pilot-to-scale-and-agentic-mcp-integration" aria-hidden="true">#</a></h1>
+<p><a href="../dev_history/progress.html">Development Progress Dashboard</a> · <a href="../dev_history/plan.html">Architecture &amp; Swarm Plan</a> · <a href="../dev_history/ui_plan.html">Wave 4 UI &amp; Wizards Plan</a> · <a href="wave_0.html">Wave 0 Record</a> · <a href="wave_1.html">Wave 1 Record</a> · <a href="wave_2.html">Wave 2 Record</a> · <a href="wave_3.html">Wave 3 Record</a> · <a href="wave_4_ui.html">Wave 4 Record</a> · <a href="../agentic_mcp_guide.html">Agentic &amp; MCP Guide</a> · <a href="../../README.html">Repository README</a></p>
+<hr />
+<h2 id="1-wave-5-summary-six-core-pillars">1. Wave 5 Summary &amp; Six Core Pillars<a class="header-anchor" href="#1-wave-5-summary-six-core-pillars" aria-hidden="true">#</a></h2>
+<p>Wave 5 elevates the <strong>NuklAIn</strong> workbench from a single-construct UI and tool server into a customizable, multi-agent, high-throughput cloning platform verified end-to-end across workflows <code>B11</code>–<code>B15</code> and an automated visual/settings audit cycle:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Scope</th>
+<th>Primary Modules / Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Plain-Text UI Customization</strong></td>
+<td>Hot-reloadable TOML config (<code>ui_settings.toml</code>, <code>ui_palettes.toml</code>, <code>ui_keybindings.toml</code>), 7-tab Settings modal with live TOML/JSON preview, &amp; <code>PATCH /api/ui/settings</code> WS sync</td>
+<td><code>packages/core/src/nuklain/ui_config.py</code>, <code>configs/ui_*.toml</code>, <code>packages/ui/src/components/shell/settings_modal.ts</code></td>
+</tr>
+<tr>
+<td><strong>2. Compact Workbench &amp; Context Actions</strong></td>
+<td>Collapsible activity rail (<code>44 px</code>) + left flyout + Fred dock, compact <code>24 px</code> toolbar strips, <code>9</code> right-click context targets, hidden-by-default complement strand (<code>Alt+C</code>), toast hover-pause auto-dismiss, &amp; 2-click enzyme digest</td>
+<td><code>packages/ui/src/state/store.ts</code>, <code>packages/ui/src/components/sequence/context_menu.ts</code>, <code>packages/ui/src/styles/workbench.css</code></td>
+</tr>
+<tr>
+<td><strong>3. Pedigree Subway &amp; Wet-Lab Protocol Export</strong></td>
+<td>Multi-parent <code>AncestorRef</code> / <code>HistoryNode</code> subway DAG, sequence provenance color spans, sibling node diffing, and Markdown/HTML/JSON cloning protocol export</td>
+<td><code>packages/core/src/nuklain/history/protocol.py</code>, <code>packages/ui/src/viewers/history_dag.ts</code>, <code>POST /api/history/{pedigree,protocol}</code></td>
+</tr>
+<tr>
+<td><strong>4. Pilot-to-Scale Whole-Genome ORF Library Wizard</strong></td>
+<td>Two-stage <code>pilot_one</code> QC -&gt; <code>batch_scale</code> cloning (<code>1,000+</code> CDS target scaling), declarative N/C-terminal modifiers, reading-frame checks, <code>96</code>/<code>384</code>-well <code>plate_heatmap</code>, &amp; <code>ChangeJournal</code> revert</td>
+<td><code>configs/wizards/genome_orf_library/</code>, <code>packages/core/src/nuklain/wizards/handlers.py</code>, <code>nkl wizard run ... --pilot/--scale</code></td>
+</tr>
+<tr>
+<td><strong>5. Live <code>--attach-ui</code> MCP, Agent Switcher &amp; Hardening</strong></td>
+<td><code>nkl mcp --attach-ui</code> daemon discovery &amp; construct name/<code>&quot;active&quot;</code> resolution, <code>6</code> declarative <code>.md</code> agents (<code>bwrap</code> subfolder isolation), <code>POST /api/fred/stop</code>, SHA-256 delta sync, <code>.nuklain/blobs/</code> &amp; <code>.nuklain/crashes.jsonl</code></td>
+<td><code>packages/core/src/nuklain/mcp/server.py</code>, <code>packages/core/src/nuklain/agents/</code>, <code>packages/core/src/nuklain/daemon/server.py</code></td>
+</tr>
+<tr>
+<td><strong>6. Visual Audit Cycle &amp; <code>B11</code>–<code>B15</code> E2E Verification</strong></td>
+<td>Ephemeral daemon + Node v22 TypeScript harness (<code>1024x768</code>, <code>1280x720</code>, <code>1920x1080</code>) + optional Playwright check (<code>nkl ui audit</code>) and deterministic E2E tests <code>B11</code>–<code>B15</code></td>
+<td><code>scripts/ui_visual_cycle.py</code>, <code>tests/e2e/test_wave5_workflows_b11_b15.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-plain-text-ui-palette-controls">2. Plain-Text UI &amp; Palette Controls<a class="header-anchor" href="#2-plain-text-ui-palette-controls" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong><code>configs/ui_settings.toml</code></strong>: <code>[layout]</code>, <code>[fred]</code>, <code>[sequence_view]</code>, <code>[primers]</code>, <code>[circular_map]</code>, <code>[linear_map]</code>, <code>[notifications]</code>, and <code>[fred_guards]</code> sections loaded into <code>UiConfigBundle</code>.</li>
+<li><strong><code>configs/ui_palettes.toml</code></strong>: Light/dark surface tokens, backbone strokes, selection highlight hex, <code>ancestor_palette</code> list, and <code>[feature_colors]</code> per feature type (<code>CDS</code>, <code>promoter</code>, <code>terminator</code>, <code>rep_origin</code>, <code>primer_bind</code>, <code>misc_feature</code>, <code>rbs</code>, <code>gene</code>, <code>regulatory</code>, <code>protein_bind</code>, <code>default</code>).</li>
+<li><strong><code>configs/ui_keybindings.toml</code></strong>: <code>[bindings]</code> mapping shortcuts (<code>Ctrl+K</code> palette, <code>Ctrl+J</code> Fred dock, <code>Ctrl+B</code> activity rail, <code>Alt+C</code> complement strand, <code>Ctrl+Z</code> undo transaction, <code>F1</code> help).</li>
+<li>Live updates via <code>PATCH /api/ui/settings</code>, <code>POST /api/ui/settings/reset</code>, or the <code>ui_control</code> tool (<code>update_settings</code>) broadcast <code>ui_settings_updated</code> over WebSocket so <code>WorkbenchStore.applyUiConfig</code> updates CSS custom properties (<code>--nkl-*</code>) and viewer state in real time.</li>
+</ul>
+<hr />
+<h2 id="3-compact-workbench-chrome-context-menus-2-click-digest">3. Compact Workbench Chrome, Context Menus &amp; 2-Click Digest<a class="header-anchor" href="#3-compact-workbench-chrome-context-menus-2-click-digest" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Collapsible Drawers &amp; Compact Layout</strong>: Default layout configures <code>activity_rail_width_px = 44</code>, <code>flyout_width_px = 260</code>, <code>fred_dock_width_px = 380</code> (with <code>&quot;right&quot;</code>, <code>&quot;bottom&quot;</code>, and <code>&quot;wide&quot;</code> dock modes), <code>24 px</code> compact controls inside <code>.nkl-layer-strip</code> and <code>.nkl-pcr-bar</code>, and clean workspace expansion when flyout or Fred dock widths collapse to <code>0 px</code>.</li>
+<li><strong>9 Context-Menu Targets (<code>context_menu.ts</code>)</strong>: <code>sequence</code>, <code>feature</code>, <code>primer</code>, <code>enzyme</code>, <code>circular_canvas</code>, <code>linear_canvas</code>, <code>gel_band</code>, <code>history_node</code>, and <code>construct_tab</code> each expose contextual actions (<code>Edit</code>, <code>PCR</code>, <code>Arm Digest</code>, <code>Copy</code>, <code>Inspect</code>, <code>Export</code>, <code>Checkout</code>).</li>
+<li><strong>Complement Strand &amp; Notifications</strong>: <code>sequence_view.show_complement_strand</code> defaults to <code>false</code> for higher vertical sequence density and toggles live via settings or <code>Alt+C</code>. Toast notifications enforce <code>auto_dismiss = true</code>, <code>info_timeout_ms = 4000</code>, <code>warning_timeout_ms = 6500</code>, <code>error_timeout_ms = 10000</code>, <code>max_visible = 3</code>, and <code>pause_on_hover = true</code>.</li>
+<li><strong>2-Click Enzyme Digest</strong>: Arming two restriction sites in circular/linear/sequence views or via <code>ui_control(action=&quot;arm_digest&quot;)</code> invokes deterministic <code>digest</code> simulation and virtual agarose gel fragment prediction.</li>
+</ul>
+<hr />
+<h2 id="4-pedigree-subway-provenance-spans-wet-lab-protocol-export">4. Pedigree Subway, Provenance Spans &amp; Wet-Lab Protocol Export<a class="header-anchor" href="#4-pedigree-subway-provenance-spans-wet-lab-protocol-export" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Pedigree &amp; Provenance (<code>POST /api/history/pedigree</code>)</strong>: Walks parent <code>AncestorRef</code> and <code>HistoryNode</code> edges (<code>build_construct_pedigree</code>, <code>compute_ancestor_provenance_spans</code>) to render multi-parent subway tracks in <code>history_dag.ts</code> alongside sequence origin intervals and sibling node diffing (<code>computeHistoryNodeDiff</code>).</li>
+<li><strong>Wet-Lab Protocol Export (<code>POST /api/history/protocol</code>)</strong>: <code>build_cloning_protocol</code> and <code>export_cloning_protocol</code> generate deterministic Materials &amp; Methods prose, per-step <code>reaction_mix</code> tables, incubation/thermocycling parameters, enzyme/primer tables, and predicted colony PCR amplicon checks in <code>markdown</code>, <code>html</code> (with full attribution header), and <code>json</code> — also exposed via CLI <code>--pedigree</code> and <code>--protocol</code>.</li>
+</ul>
+<hr />
+<h2 id="5-whole-genome-pilot-to-scale-library-cloning-genomeorflibrary">5. Whole-Genome Pilot-to-Scale Library Cloning (<code>genome_orf_library</code>)<a class="header-anchor" href="#5-whole-genome-pilot-to-scale-library-cloning-genomeorflibrary" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Stage A (<code>--pilot</code> / <code>mode=&quot;pilot_one&quot;</code>)</strong>: Clones one representative target (<code>pilot_target</code>) into a linearized entry or expression backbone (<code>gibson</code>, <code>golden_gate</code>, or <code>restriction_ligation</code>), returning <code>pilot_report</code> with 5'/3' DNA &amp; amino-acid junction translations, <code>in_frame_ok</code>, internal stop counts, internal enzyme site checks, and Primer3 thermodynamic QC.</li>
+<li><strong>Stage B (<code>--scale</code> / <code>mode=&quot;batch_scale&quot;</code>)</strong>: Scales across large multi-ORF sets (including <code>1,000</code>-CDS benchmarks verified in <code>tests/wizards/test_wizard_genome_orf_library.py</code>) with declarative modifiers (<code>normalize_alt_start_to_atg</code>, <code>strip_start_codon</code>, <code>strip_stop_codon</code>, <code>n_terminal_adapter</code>), <code>96</code>-/<code>384</code>-well <code>plate_heatmap</code>, primer ordering TSV exports, full parent pedigree DAGs, and atomic <code>ChangeJournal</code> rollback.</li>
+</ul>
+<hr />
+<h2 id="6-agentic-integration-live---attach-ui-mcp-visual-audit">6. Agentic Integration, Live <code>--attach-ui</code> MCP &amp; Visual Audit<a class="header-anchor" href="#6-agentic-integration-live---attach-ui-mcp-visual-audit" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Live UI Bridge (<code>nkl mcp --attach-ui</code>)</strong>: Discovers <code>.nuklain/daemon.json</code>, routes all <code>21</code> registered tool calls through <code>/api/mcp/call</code>, resolves open constructs by ID, display name, or <code>&quot;active&quot;</code>, and pushes <code>construct_updated</code> / <code>ui_command</code> broadcasts over WebSocket. See the <a href="../agentic_mcp_guide.html">Agentic &amp; MCP Integration Guide</a> for configuration details.</li>
+<li><strong>Declarative Agent Switcher (<code>GET /api/agents</code>, <code>POST /api/agents/select</code>, <code>POST /api/agents/{name}/run</code>)</strong>: Switches seamlessly between <code>fred-local</code>, <code>fred-cloud</code>, <code>agy-flash</code>, <code>agy-pro</code>, <code>opencode-local</code>, <code>opencode-scicore</code>, or workspace-local <code>.nuklain/agents/*.md</code> agents, enforcing subfolder <code>bwrap</code> confinement for CLI workers.</li>
+<li><strong>Out-of-Band Stop &amp; Delta Sync</strong>: <code>POST /api/fred/stop</code> aborts long-running turns (<code>stopped</code> + <code>assistant_done</code>), while <code>POST /api/constructs/sync</code> and WS <code>sync_state</code> exchange <code>construct_hashes</code> to skip unchanged records.</li>
+<li><strong>Blob Sidecars &amp; Crash Log</strong>: Tool outputs exceeding <code>32,768</code> bytes offload to <code>.nuklain/blobs/</code> while agent/daemon exceptions capture safely to <code>.nuklain/crashes.jsonl</code>.</li>
+<li><strong>Visual Audit Cycle (<code>scripts/ui_visual_cycle.py</code>, <code>nkl ui audit</code>)</strong>: Launches an ephemeral authenticated daemon in an isolated workspace, tests <code>GET/PATCH/POST /api/ui/settings(/reset)</code> + <code>/api/ui/diagnostics</code>, runs the Node v22 TypeScript workbench/viewer audit across <code>1024x768</code>, <code>1280x720</code>, and <code>1920x1080</code> (<code>clippedControls == 0</code>, <code>offscreenControls == 0</code>, <code>overlappingInteractivePairs == 0</code>, <code>zeroSizedVisiblePanes == 0</code>), verifies flyout/dock collapse expansion and hover-paused toast expiry, and supports optional Playwright Chromium checks when installed.</li>
+</ul>
+<hr />
+<p><strong>Attribution:</strong> Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler">https://www.biozentrum.unibas.ch/basler</a>)</p>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NuklAIn — Wave 0 Completion Record (Pixi Bootstrap &amp; Contract Spine)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-code: #f4f6f9;
+      --fg: #1f2328;
+      --fg-muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --header-bg: #f8fafc;
+      --note-border: #0969da;
+      --note-bg: #f0f7ff;
+      --tip-border: #1a7f37;
+      --tip-bg: #f0fbf4;
+      --important-border: #8250df;
+      --important-bg: #f6f2ff;
+      --warning-border: #9a6700;
+      --warning-bg: #fff8e5;
+      --caution-border: #cf222e;
+      --caution-bg: #fff0f1;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-code: #161b22;
+      --fg: #e6edf3;
+      --fg-muted: #8b949e;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent-soft: #13233a;
+      --header-bg: #11161d;
+      --note-border: #388bfd;
+      --note-bg: #0f1d2e;
+      --tip-border: #3fb950;
+      --tip-bg: #0f2418;
+      --important-border: #a371f7;
+      --important-bg: #1c162b;
+      --warning-border: #d29922;
+      --warning-bg: #272011;
+      --caution-border: #f85149;
+      --caution-bg: #2b1416;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .top-banner {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .source-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .attribution { color: var(--fg-muted); }
+    .theme-btn {
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .theme-btn:hover { background: var(--bg-subtle); }
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    .doc-layout.has-toc {
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: start;
+    }
+    .doc-layout.no-toc {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .toc-sidebar {
+      position: sticky;
+      top: 4rem;
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .toc-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item { margin: 0.25rem 0; line-height: 1.35; }
+    .toc-item a { color: var(--fg); display: block; padding: 0.1rem 0; }
+    .toc-item a:hover { color: var(--accent); }
+    .toc-level-1 { font-weight: 700; margin-top: 0.45rem; }
+    .toc-level-2 { padding-left: 0.5rem; font-weight: 600; }
+    .toc-level-3 { padding-left: 1.1rem; font-size: 0.82rem; color: var(--fg-muted); }
+    .toc-level-4 { padding-left: 1.7rem; font-size: 0.8rem; color: var(--fg-muted); }
+    .doc-content { min-width: 0; }
+    .doc-content h1, .doc-content h2, .doc-content h3, .doc-content h4 {
+      scroll-margin-top: 4.5rem;
+      line-height: 1.3;
+      margin-top: 1.8em;
+      margin-bottom: 0.65em;
+    }
+    .doc-content h1 {
+      margin-top: 0.2em;
+      font-size: 2rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .doc-content h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-content h3 { font-size: 1.18rem; }
+    .header-anchor {
+      opacity: 0;
+      margin-left: 0.45rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+      text-decoration: none;
+    }
+    h1:hover .header-anchor, h2:hover .header-anchor,
+    h3:hover .header-anchor, h4:hover .header-anchor { opacity: 1; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-code);
+      padding: 0.15em 0.38em;
+      border-radius: 5px;
+    }
+    .code-wrapper { position: relative; margin: 1rem 0; }
+    pre {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    pre code { background: transparent; padding: 0; font-size: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      cursor: pointer;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      opacity: 0.85;
+    }
+    .copy-btn:hover { opacity: 1; color: var(--fg); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    thead th { background: var(--bg-subtle); font-weight: 600; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-subtle) 55%, transparent); }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.4rem 1rem;
+      border-left: 4px solid var(--border);
+      color: var(--fg-muted);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    .alert {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .alert-note { border-left-color: var(--note-border); background: var(--note-bg); }
+    .alert-note .alert-title { color: var(--note-border); }
+    .alert-tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .alert-tip .alert-title { color: var(--tip-border); }
+    .alert-important { border-left-color: var(--important-border); background: var(--important-bg); }
+    .alert-important .alert-title { color: var(--important-border); }
+    .alert-warning { border-left-color: var(--warning-border); background: var(--warning-bg); }
+    .alert-warning .alert-title { color: var(--warning-border); }
+    .alert-caution { border-left-color: var(--caution-border); background: var(--caution-bg); }
+    .alert-caution .alert-title { color: var(--caution-border); }
+    .alert-body > :first-child { margin-top: 0; }
+    .alert-body > :last-child { margin-bottom: 0; }
+    .task-item { list-style: none; margin-left: -1.2rem; }
+    .visual-diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    .visual-diagram figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      text-align: center;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .doc-footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+    }
+    @media (max-width: 960px) {
+      .doc-layout.has-toc { grid-template-columns: minmax(0, 1fr); }
+      .toc-sidebar { position: static; max-height: none; }
+    }
+    @media print {
+      .top-banner, .toc-sidebar, .copy-btn, .header-anchor { display: none !important; }
+      .doc-layout { display: block; max-width: 100%; padding: 0; }
+      body { font-size: 11pt; background: #fff; color: #000; }
+      pre, .table-wrap, .alert { break-inside: avoid; }
+    }
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre code .hll { background-color: #ffffcc }
+pre code { background: #f0f0f0; }
+pre code .c { color: #60A0B0; font-style: italic } /* Comment */
+pre code .err { border: 1px solid #F00 } /* Error */
+pre code .k { color: #007020; font-weight: bold } /* Keyword */
+pre code .o { color: #666 } /* Operator */
+pre code .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+pre code .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+pre code .cp { color: #007020 } /* Comment.Preproc */
+pre code .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+pre code .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+pre code .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+pre code .gd { color: #A00000 } /* Generic.Deleted */
+pre code .ge { font-style: italic } /* Generic.Emph */
+pre code .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre code .gr { color: #F00 } /* Generic.Error */
+pre code .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre code .gi { color: #00A000 } /* Generic.Inserted */
+pre code .go { color: #888 } /* Generic.Output */
+pre code .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+pre code .gs { font-weight: bold } /* Generic.Strong */
+pre code .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre code .gt { color: #04D } /* Generic.Traceback */
+pre code .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+pre code .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+pre code .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+pre code .kp { color: #007020 } /* Keyword.Pseudo */
+pre code .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+pre code .kt { color: #902000 } /* Keyword.Type */
+pre code .m { color: #40A070 } /* Literal.Number */
+pre code .s { color: #4070A0 } /* Literal.String */
+pre code .na { color: #4070A0 } /* Name.Attribute */
+pre code .nb { color: #007020 } /* Name.Builtin */
+pre code .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+pre code .no { color: #60ADD5 } /* Name.Constant */
+pre code .nd { color: #555; font-weight: bold } /* Name.Decorator */
+pre code .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+pre code .ne { color: #007020 } /* Name.Exception */
+pre code .nf { color: #06287E } /* Name.Function */
+pre code .nl { color: #002070; font-weight: bold } /* Name.Label */
+pre code .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+pre code .nt { color: #062873; font-weight: bold } /* Name.Tag */
+pre code .nv { color: #BB60D5 } /* Name.Variable */
+pre code .ow { color: #007020; font-weight: bold } /* Operator.Word */
+pre code .w { color: #BBB } /* Text.Whitespace */
+pre code .mb { color: #40A070 } /* Literal.Number.Bin */
+pre code .mf { color: #40A070 } /* Literal.Number.Float */
+pre code .mh { color: #40A070 } /* Literal.Number.Hex */
+pre code .mi { color: #40A070 } /* Literal.Number.Integer */
+pre code .mo { color: #40A070 } /* Literal.Number.Oct */
+pre code .sa { color: #4070A0 } /* Literal.String.Affix */
+pre code .sb { color: #4070A0 } /* Literal.String.Backtick */
+pre code .sc { color: #4070A0 } /* Literal.String.Char */
+pre code .dl { color: #4070A0 } /* Literal.String.Delimiter */
+pre code .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+pre code .s2 { color: #4070A0 } /* Literal.String.Double */
+pre code .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+pre code .sh { color: #4070A0 } /* Literal.String.Heredoc */
+pre code .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+pre code .sx { color: #C65D09 } /* Literal.String.Other */
+pre code .sr { color: #235388 } /* Literal.String.Regex */
+pre code .s1 { color: #4070A0 } /* Literal.String.Single */
+pre code .ss { color: #517918 } /* Literal.String.Symbol */
+pre code .bp { color: #007020 } /* Name.Builtin.Pseudo */
+pre code .fm { color: #06287E } /* Name.Function.Magic */
+pre code .vc { color: #BB60D5 } /* Name.Variable.Class */
+pre code .vg { color: #BB60D5 } /* Name.Variable.Global */
+pre code .vi { color: #BB60D5 } /* Name.Variable.Instance */
+pre code .vm { color: #BB60D5 } /* Name.Variable.Magic */
+pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+[data-theme="dark"] pre code .hll { background-color: #6e7681 }
+[data-theme="dark"] pre code { background: #0d1117; color: #E6EDF3 }
+[data-theme="dark"] pre code .c { color: #8B949E; font-style: italic } /* Comment */
+[data-theme="dark"] pre code .err { color: #F85149 } /* Error */
+[data-theme="dark"] pre code .esc { color: #E6EDF3 } /* Escape */
+[data-theme="dark"] pre code .g { color: #E6EDF3 } /* Generic */
+[data-theme="dark"] pre code .k { color: #FF7B72 } /* Keyword */
+[data-theme="dark"] pre code .l { color: #A5D6FF } /* Literal */
+[data-theme="dark"] pre code .n { color: #E6EDF3 } /* Name */
+[data-theme="dark"] pre code .o { color: #FF7B72; font-weight: bold } /* Operator */
+[data-theme="dark"] pre code .x { color: #E6EDF3 } /* Other */
+[data-theme="dark"] pre code .p { color: #E6EDF3 } /* Punctuation */
+[data-theme="dark"] pre code .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+[data-theme="dark"] pre code .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+[data-theme="dark"] pre code .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+[data-theme="dark"] pre code .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+[data-theme="dark"] pre code .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+[data-theme="dark"] pre code .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+[data-theme="dark"] pre code .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+[data-theme="dark"] pre code .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+[data-theme="dark"] pre code .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+[data-theme="dark"] pre code .gr { color: #FFA198 } /* Generic.Error */
+[data-theme="dark"] pre code .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+[data-theme="dark"] pre code .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+[data-theme="dark"] pre code .go { color: #8B949E } /* Generic.Output */
+[data-theme="dark"] pre code .gp { color: #8B949E } /* Generic.Prompt */
+[data-theme="dark"] pre code .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+[data-theme="dark"] pre code .gu { color: #79C0FF } /* Generic.Subheading */
+[data-theme="dark"] pre code .gt { color: #FF7B72 } /* Generic.Traceback */
+[data-theme="dark"] pre code .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+[data-theme="dark"] pre code .kc { color: #79C0FF } /* Keyword.Constant */
+[data-theme="dark"] pre code .kd { color: #FF7B72 } /* Keyword.Declaration */
+[data-theme="dark"] pre code .kn { color: #FF7B72 } /* Keyword.Namespace */
+[data-theme="dark"] pre code .kp { color: #79C0FF } /* Keyword.Pseudo */
+[data-theme="dark"] pre code .kr { color: #FF7B72 } /* Keyword.Reserved */
+[data-theme="dark"] pre code .kt { color: #FF7B72 } /* Keyword.Type */
+[data-theme="dark"] pre code .ld { color: #79C0FF } /* Literal.Date */
+[data-theme="dark"] pre code .m { color: #A5D6FF } /* Literal.Number */
+[data-theme="dark"] pre code .s { color: #A5D6FF } /* Literal.String */
+[data-theme="dark"] pre code .na { color: #E6EDF3 } /* Name.Attribute */
+[data-theme="dark"] pre code .nb { color: #E6EDF3 } /* Name.Builtin */
+[data-theme="dark"] pre code .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+[data-theme="dark"] pre code .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+[data-theme="dark"] pre code .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+[data-theme="dark"] pre code .ni { color: #FFA657 } /* Name.Entity */
+[data-theme="dark"] pre code .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+[data-theme="dark"] pre code .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+[data-theme="dark"] pre code .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+[data-theme="dark"] pre code .nn { color: #FF7B72 } /* Name.Namespace */
+[data-theme="dark"] pre code .nx { color: #E6EDF3 } /* Name.Other */
+[data-theme="dark"] pre code .py { color: #79C0FF } /* Name.Property */
+[data-theme="dark"] pre code .nt { color: #7EE787 } /* Name.Tag */
+[data-theme="dark"] pre code .nv { color: #79C0FF } /* Name.Variable */
+[data-theme="dark"] pre code .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+[data-theme="dark"] pre code .pm { color: #E6EDF3 } /* Punctuation.Marker */
+[data-theme="dark"] pre code .w { color: #6E7681 } /* Text.Whitespace */
+[data-theme="dark"] pre code .mb { color: #A5D6FF } /* Literal.Number.Bin */
+[data-theme="dark"] pre code .mf { color: #A5D6FF } /* Literal.Number.Float */
+[data-theme="dark"] pre code .mh { color: #A5D6FF } /* Literal.Number.Hex */
+[data-theme="dark"] pre code .mi { color: #A5D6FF } /* Literal.Number.Integer */
+[data-theme="dark"] pre code .mo { color: #A5D6FF } /* Literal.Number.Oct */
+[data-theme="dark"] pre code .sa { color: #79C0FF } /* Literal.String.Affix */
+[data-theme="dark"] pre code .sb { color: #A5D6FF } /* Literal.String.Backtick */
+[data-theme="dark"] pre code .sc { color: #A5D6FF } /* Literal.String.Char */
+[data-theme="dark"] pre code .dl { color: #79C0FF } /* Literal.String.Delimiter */
+[data-theme="dark"] pre code .sd { color: #A5D6FF } /* Literal.String.Doc */
+[data-theme="dark"] pre code .s2 { color: #A5D6FF } /* Literal.String.Double */
+[data-theme="dark"] pre code .se { color: #79C0FF } /* Literal.String.Escape */
+[data-theme="dark"] pre code .sh { color: #79C0FF } /* Literal.String.Heredoc */
+[data-theme="dark"] pre code .si { color: #A5D6FF } /* Literal.String.Interpol */
+[data-theme="dark"] pre code .sx { color: #A5D6FF } /* Literal.String.Other */
+[data-theme="dark"] pre code .sr { color: #79C0FF } /* Literal.String.Regex */
+[data-theme="dark"] pre code .s1 { color: #A5D6FF } /* Literal.String.Single */
+[data-theme="dark"] pre code .ss { color: #A5D6FF } /* Literal.String.Symbol */
+[data-theme="dark"] pre code .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+[data-theme="dark"] pre code .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+[data-theme="dark"] pre code .vc { color: #79C0FF } /* Name.Variable.Class */
+[data-theme="dark"] pre code .vg { color: #79C0FF } /* Name.Variable.Global */
+[data-theme="dark"] pre code .vi { color: #79C0FF } /* Name.Variable.Instance */
+[data-theme="dark"] pre code .vm { color: #79C0FF } /* Name.Variable.Magic */
+[data-theme="dark"] pre code .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-meta">
+      <span class="source-pill">docs/waves/wave_0.md</span>
+    </div>
+    <button class="theme-btn" type="button" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <div class="doc-layout has-toc">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+  <nav class="toc-nav">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item toc-level-1"><a href="#nuklain-wave-0-completion-record-pixi-bootstrap-contract-spine">NuklAIn — Wave 0 Completion Record (Pixi Bootstrap &amp; Contract Spine)</a></li>
+      <li class="toc-item toc-level-2"><a href="#summary">Summary</a></li>
+      <li class="toc-item toc-level-2"><a href="#locked-environment-tooling">Locked Environment &amp; Tooling</a></li>
+      <li class="toc-item toc-level-2"><a href="#deliverables-landed-ed2eba8-47-files">Deliverables Landed (ed2eba8, 47 Files)</a></li>
+      <li class="toc-item toc-level-3"><a href="#1-identity-governance-documentation">1. Identity, Governance &amp; Documentation</a></li>
+      <li class="toc-item toc-level-3"><a href="#2-core-contract-spine-packagescoresrcnuklain-14-source-files">2. Core Contract Spine (packages/core/src/nuklain/ — 14 Source Files)</a></li>
+      <li class="toc-item toc-level-3"><a href="#3-automation-scripts-ts-codegen-baseline-tests">3. Automation Scripts, TS Codegen &amp; Baseline Tests</a></li>
+      <li class="toc-item toc-level-2"><a href="#verification-gate-results-baseline-ed2eba8">Verification Gate Results (Baseline ed2eba8)</a></li>
+    </ul>
+  </nav>
+</aside>
+    <main class="doc-content">
+      <h1 id="nuklain-wave-0-completion-record-pixi-bootstrap-contract-spine">NuklAIn — Wave 0 Completion Record (Pixi Bootstrap &amp; Contract Spine)<a class="header-anchor" href="#nuklain-wave-0-completion-record-pixi-bootstrap-contract-spine" aria-hidden="true">#</a></h1>
+<p><a href="../dev_history/progress.html">Development Progress Dashboard</a> · <a href="../dev_history/plan.html">Architecture &amp; Swarm Plan</a> · <a href="wave_5.html">Wave 5 Record</a> · <a href="../agentic_mcp_guide.html">Agentic &amp; MCP Guide</a> · <a href="../../README.html">Repository README</a></p>
+<hr />
+<h2 id="summary">Summary<a class="header-anchor" href="#summary" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Wave:</strong> Wave 0 — Pixi Bootstrap &amp; Contract Spine</li>
+<li><strong>Status:</strong> <code>COMPLETED</code></li>
+<li><strong>Git Commit:</strong> <code>ed2eba87fde98ff2e7e187dd3dd87a85c1312b2e</code> (<code>ed2eba8</code>)</li>
+<li><strong>Commit Date:</strong> <code>2026-11-14 16:50:55 +0100</code></li>
+<li><strong>Commit Message:</strong> <code>Wave 0: NuklAIn contract spine, Pixi lock, and CI gates</code></li>
+<li><strong>Repository Footprint:</strong> <code>47 files changed, 9909 insertions(+)</code></li>
+</ul>
+<p>Wave 0 locked the single-source project identity, cross-platform Pixi environment (<code>linux-64</code> and <code>win-64</code>), pure-Python contract spine (<code>SequenceRecord</code>, <code>CircularInterval</code>, <code>ActionSpec</code>, <code>HistoryStore</code>/<code>LogStore</code> protocols, <code>ConfigResolver</code>), TypeScript schema codegen, documentation-to-HTML sync tooling, and automated attribution/confidentiality CI gates.</p>
+<hr />
+<h2 id="locked-environment-tooling">Locked Environment &amp; Tooling<a class="header-anchor" href="#locked-environment-tooling" aria-hidden="true">#</a></h2>
+<ul>
+<li><strong>Pixi Manifest &amp; Lockfile:</strong> <a href="../../pixi.toml"><code>pixi.toml</code></a> and <code>pixi.lock</code> (1,949 lines) pinned for <code>linux-64</code> and <code>win-64</code> on <code>conda-forge</code> + PyPI editable installation:
+<ul>
+<li>Python <code>3.12.*</code></li>
+<li>Node.js <code>&gt;=20,&lt;23</code> and <code>pnpm &gt;=9</code></li>
+<li>Quality &amp; test tooling: <code>pytest &gt;=8.3</code>, <code>pytest-asyncio &gt;=0.24</code>, <code>hypothesis &gt;=6.112</code>, <code>ruff &gt;=0.7</code>, <code>mypy &gt;=1.13</code></li>
+<li>Standard Pixi tasks: <code>check</code>, <code>test</code>, <code>docs</code>, <code>nkl</code>, <code>ui</code>, <code>build-desktop</code></li>
+</ul>
+</li>
+<li><strong>Workspace &amp; Package Config:</strong> <a href="../../pyproject.toml"><code>pyproject.toml</code></a> (Ruff, <code>mypy --strict</code>, pytest <code>asyncio_mode = &quot;auto&quot;</code>) and <a href="../../packages/core/pyproject.toml"><code>packages/core/pyproject.toml</code></a> (Hatchling wheel build, runtime bio/MCP/OpenAI/FastAPI/rendering dependencies, entry points <code>nkl</code>, <code>nuklain</code>, <code>nuklain-daemon</code>).</li>
+</ul>
+<hr />
+<h2 id="deliverables-landed-ed2eba8-47-files">Deliverables Landed (<code>ed2eba8</code>, 47 Files)<a class="header-anchor" href="#deliverables-landed-ed2eba8-47-files" aria-hidden="true">#</a></h2>
+<h3 id="1-identity-governance-documentation">1. Identity, Governance &amp; Documentation<a class="header-anchor" href="#1-identity-governance-documentation" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>identity.toml</code> — Canonical single-source tokens (<code>NuklAIn</code>, <code>Fred</code>, <code>nuklain</code>, <code>nkl</code>, <code>nuklain-daemon</code>, <code>.nkl</code>, <code>.nklplan.toml</code>, <code>.nuklain</code>, <code>MIT</code>, <code>ch.unibas.biozentrum.basler.nuklain</code>, deferred <code>https://github.com/&lt;org&gt;/nuklain</code>).</li>
+<li><code>LICENSE</code> (MIT), <code>CITATION.cff</code>, <code>.gitignore</code> (excludes <code>Examples/</code>, <code>.pixi/</code>, <code>.nuklain/</code>, caches, secrets).</li>
+<li><code>README.md</code> + <code>README.html</code>, <code>plan.md</code> + <code>plan.html</code>, <code>CONTRIBUTING.md</code> + <code>CONTRIBUTING.html</code>, <code>SECURITY.md</code> + <code>SECURITY.html</code>, <code>packages/core/README.md</code> + <code>packages/core/README.html</code>.</li>
+<li><code>configs/storage.toml</code>, <code>configs/logging.toml</code>, <code>configs/llm_profiles.toml</code>, <code>configs/prompts/fred_system.md</code> + <code>configs/prompts/fred_system.html</code>.</li>
+<li>GitHub Actions workflows: <code>.github/workflows/ci.yml</code> (<code>ubuntu-latest</code> + <code>windows-latest</code>), <code>.github/workflows/docs.yml</code>, <code>.github/workflows/release.yml</code>.</li>
+</ul>
+<h3 id="2-core-contract-spine-packagescoresrcnuklain-14-source-files">2. Core Contract Spine (<code>packages/core/src/nuklain/</code> — 14 Source Files)<a class="header-anchor" href="#2-core-contract-spine-packagescoresrcnuklain-14-source-files" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Module</th>
+<th style="text-align:left">Role in Wave 0 Spine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/__init__.py</code></td>
+<td style="text-align:left">Root <code>nuklain</code> package exports</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/identity.py</code></td>
+<td style="text-align:left"><code>Identity</code> loader and <code>find_repo_root()</code> from <code>identity.toml</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/config.py</code></td>
+<td style="text-align:left"><code>ConfigResolver</code> implementing 4-layer precedence (<code>Defaults &lt; configs/*.toml &lt; --settings &lt; overrides</code>) and canonical SHA-256 hashing</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/model/__init__.py</code></td>
+<td style="text-align:left">Public model exports</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/model/intervals.py</code></td>
+<td style="text-align:left"><code>CircularInterval</code> origin-spanning math (<code>spans_origin</code>, <code>length</code>, <code>contains</code>, <code>extract</code>, <code>rotate</code>, <code>flip</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/model/sequence.py</code></td>
+<td style="text-align:left"><code>SequenceRecord</code> (<code>schema = &quot;nkl/1.0&quot;</code>), 80-column chunked sequence representation, <code>HistoryPatch</code> / <code>HistoryNode</code> / feature / primer models, <code>reverse_complement</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/registry/__init__.py</code></td>
+<td style="text-align:left">Public registry exports</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/registry/spec.py</code></td>
+<td style="text-align:left"><code>BaseToolSettings</code>, <code>ActionSpec</code>, and typed execution contracts</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/storage/__init__.py</code></td>
+<td style="text-align:left">Public storage protocol and redaction exports</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/storage/protocols.py</code></td>
+<td style="text-align:left"><code>HistoryStore</code> / <code>LogStore</code> <code>Protocol</code> interfaces and recursive <code>redact_secrets()</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/cli/__init__.py</code></td>
+<td style="text-align:left">CLI package init</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/cli/app.py</code></td>
+<td style="text-align:left">Skeleton Typer CLI preserving <code>--version</code> and attribution epilog</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/daemon/__init__.py</code></td>
+<td style="text-align:left">Daemon package init</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>packages/core/src/nuklain/daemon/server.py</code></td>
+<td style="text-align:left">Skeleton FastAPI localhost daemon (<code>/api/health</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-automation-scripts-ts-codegen-baseline-tests">3. Automation Scripts, TS Codegen &amp; Baseline Tests<a class="header-anchor" href="#3-automation-scripts-ts-codegen-baseline-tests" aria-hidden="true">#</a></h3>
+<ul>
+<li><code>scripts/md_to_html.py</code> — Deterministic offline Markdown-to-HTML renderer with <code>--check</code> sync verification, sticky TOC, GitHub alerts, and Pygments highlighting.</li>
+<li><code>scripts/check_attribution_and_docs.py</code> — Enforces mandatory attribution across <code>.py</code>/<code>.sh</code>/<code>.ps1</code>/<code>.ts</code>/<code>.tsx</code>/<code>.md</code>/<code>.html</code>, validates 5-file tool/plugin contracts, and scans tracked files for zero <code>Examples/</code> leaks.</li>
+<li><code>scripts/generate_ts_schemas.py</code> -&gt; generated <code>packages/ui/src/generated/schemas.ts</code> (567 lines).</li>
+<li><code>tests/__init__.py</code>, <code>tests/unit/__init__.py</code>, <code>tests/unit/test_wave0_spine.py</code> (5 unit tests covering locked identity, circular interval wrap/rotation/flip, <code>SequenceRecord</code> 80-col chunking &amp; schema alias, 4-layer config precedence &amp; hash stability, and recursive <code>redact_secrets</code>).</li>
+</ul>
+<hr />
+<h2 id="verification-gate-results-baseline-ed2eba8">Verification Gate Results (Baseline <code>ed2eba8</code>)<a class="header-anchor" href="#verification-gate-results-baseline-ed2eba8" aria-hidden="true">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Check</th>
+<th style="text-align:left">Scope</th>
+<th style="text-align:left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Unit Tests (<code>pytest</code>)</strong></td>
+<td style="text-align:left"><code>tests/unit/test_wave0_spine.py</code></td>
+<td style="text-align:left"><strong>PASSED (5/5 tests)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Static Typing (<code>mypy --strict</code>)</strong></td>
+<td style="text-align:left">All 14 source files in <code>packages/core/src/nuklain</code></td>
+<td style="text-align:left"><strong>PASSED (0 errors)</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Lint (<code>ruff check</code>)</strong></td>
+<td style="text-align:left"><code>packages</code>, <code>scripts</code>, <code>tests</code></td>
+<td style="text-align:left"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>HTML Sync (<code>md_to_html.py --check</code>)</strong></td>
+<td style="text-align:left">All Wave 0 Markdown + <code>.html</code> siblings</td>
+<td style="text-align:left"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Attribution &amp; Zero-Leak (<code>check_attribution_and_docs.py</code>)</strong></td>
+<td style="text-align:left">All non-ignored repository files</td>
+<td style="text-align:left"><strong>PASSED</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Cross-Platform Pixi Lock</strong></td>
+<td style="text-align:left"><code>pixi.lock</code> resolved for <code>linux-64</code> &amp; <code>win-64</code></td>
+<td style="text-align:left"><strong>PASSED</strong></td>
+</tr>
+</tbody>
+</table></div>
+
+      <footer class="doc-footer">Developed with Google Antigravity by <strong>Marek Basler</strong> — Biozentrum, University of Basel (<a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">https://www.biozentrum.unibas.ch/basler</a>)</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      try {
+        var saved = localStorage.getItem("doc-theme");
+        if (saved === "dark" || saved === "light") {
+          root.setAttribute("data-theme", saved);
+        }
+      } catch (_e) {}
+      function syncLabel() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (btn) btn.textContent = isDark ? "Light mode" : "Dark mode";
+      }
+      syncLabel();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("doc-theme", next); } catch (_e) {}
+          syncLabel();
+        });
+      }
+      document.querySelectorAll("pre").forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains("code-wrapper")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrapper";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", function () {
+          var text = pre.innerText || pre.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copy.textContent = "Copied";
+              setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+            });
+          }
+        });
+        wrap.appendChild(copy);
+      });
+    })();
+  </script>
+</body>
+</html>

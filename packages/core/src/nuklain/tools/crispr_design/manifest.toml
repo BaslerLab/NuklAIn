@@ -1,0 +1,28 @@
+id = "crispr_design"
+cli_name = "crispr"
+version = "0.1.0"
+category = "cloning"
+summary = "Deterministic PAM scanner, Doench-rule gRNA spacer ranker, local 0-3 bp mismatch indexer, BbsI/BsaI/BsmBI/SapI annealed oligo designer, and circular HDR homology arm builder."
+author = "Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)"
+deterministic = true
+ui_view = "table"
+
+[[scientific_sources]]
+title = "Doench J.G., Fusi N., Sullender M., Hegde M., Vaimberg E.W., Donovan K.F., Smith I., Tothova Z., Wilen C., Orchard R., Virgin H.W., Listgarten J., Root D.E. — Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9 (Nature Biotechnology 34:184-191)"
+doi = "10.1038/nbt.3437"
+year = 2016
+
+[[scientific_sources]]
+title = "Doench J.G., Hartenian E., Graham D.B., Tothova Z., Hegde M., Smith I., Sullender M., Ebert B.L., Xavier R.J., Root D.E. — Rational design of highly active sgRNAs for CRISPR-Cas9-mediated gene inactivation (Nature Biotechnology 32:1262-1267)"
+doi = "10.1038/nbt.3026"
+year = 2014
+
+[[scientific_sources]]
+title = "Ran F.A., Hsu P.D., Wright J., Agarwala V., Scott D.A., Zhang F. — Genome engineering using the CRISPR-Cas9 system (Nature Protocols 8:2281-2308)"
+doi = "10.1038/nprot.2013.143"
+year = 2013
+
+[[scientific_sources]]
+title = "Zetsche B., Gootenberg J.S., Abudayyeh O.O., Slaymaker I.M., Makarova K.S., Essletzbichler P., Volz S.E., Joung J., van der Oost J., Regev A., Koonin E.V., Zhang F. — Cpf1 is a single RNA-guided endonuclease of a class 2 CRISPR-Cas system (Cell 163:759-771)"
+doi = "10.1016/j.cell.2015.09.038"
+year = 2015

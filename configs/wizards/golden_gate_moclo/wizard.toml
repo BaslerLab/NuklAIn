@@ -1,0 +1,110 @@
+# Wizard manifest for NuklAIn Golden Gate / MoClo Assembly Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "golden_gate_moclo"
+title = "Golden Gate / MoClo Assembly Wizard"
+category = "cloning"
+summary = "Assemble Type IIS (BsaI/BsmBI/BbsI/BpiI/Esp3I) parts, validate 4-bp overhang fidelity and palindromic clashes, detect internal cut sites, and suggest silent domestication mutations."
+version = "0.1.0"
+icon = "puzzle"
+driver = "builtin"
+handler = "golden_gate_moclo"
+tags = ["golden_gate", "moclo", "ytk", "type_iis", "domestication"]
+
+[[steps]]
+id = "parts"
+title = "Select Type IIS Parts"
+description = "Provide 2 or more flanked parts and backbone."
+field_ids = ["parts"]
+
+[[steps]]
+id = "configure"
+title = "Configure Enzyme & Standard"
+description = "Select Type IIS restriction enzyme, cloning standard grammar, and domestication rules."
+field_ids = ["enzyme", "standard", "allow_flip", "require_domesticated", "product_name"]
+
+[[fields]]
+id = "parts"
+label = "Flanked DNA Parts (>=2)"
+type = "sequence_list"
+required = true
+step_id = "parts"
+
+[[fields]]
+id = "enzyme"
+label = "Type IIS Enzyme"
+type = "select"
+default = "BsaI"
+options = ["BsaI", "BsmBI", "BbsI", "BpiI", "Esp3I"]
+step_id = "configure"
+
+[[fields]]
+id = "standard"
+label = "Part Grammar Standard"
+type = "select"
+default = "none"
+options = ["none", "moclo", "ytk", "custom"]
+step_id = "configure"
+
+[[fields]]
+id = "allow_flip"
+label = "Allow Orientation Flip"
+type = "boolean"
+default = true
+step_id = "configure"
+
+[[fields]]
+id = "require_domesticated"
+label = "Reject Parts With Internal Sites"
+type = "boolean"
+default = false
+step_id = "configure"
+
+[[fields]]
+id = "product_name"
+label = "Assembled Construct Name"
+type = "text"
+default = "moclo_construct"
+step_id = "configure"
+
+[[outputs]]
+id = "moclo_construct"
+title = "Assembled MoClo Construct"
+kind = "construct"
+
+[[outputs]]
+id = "overhang_fidelity"
+title = "Overhang Fidelity & Clash Table"
+kind = "table"
+
+[[outputs]]
+id = "domestication_suggestions"
+title = "Domestication Suggestions"
+kind = "table"
+
+[settings_schema.enzyme]
+type = "string"
+options = ["BsaI", "BsmBI", "BbsI", "BpiI", "Esp3I"]
+
+[settings_schema.min_fidelity]
+type = "number"
+min = 0.0
+max = 1.0
+
+[settings_schema.fidelity_dataset]
+type = "string"
+options = ["auto", "potapov_bsai_18h_25c", "potapov_bsmbi_18h_25c"]
+
+[settings_schema.suggest_domestication]
+type = "boolean"
+
+[settings_schema.require_domesticated]
+type = "boolean"
+
+[settings_schema.circular_only]
+type = "boolean"
+
+[settings_schema.genetic_code]
+type = "integer"
+min = 1
+max = 33

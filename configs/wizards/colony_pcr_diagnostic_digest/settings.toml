@@ -1,0 +1,16 @@
+# Default settings for NuklAIn wizard 'colony_pcr_diagnostic_digest'
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+polymerase = "Taq"
+target_tm = 58.0
+min_primer_len = 18
+max_primer_len = 28
+max_hairpin_tm = 47.0
+min_dimer_dg = -6.0
+vector_anchor_max_bp = 450
+insert_anchor_max_bp = 450
+gel_percent = 1.0
+ladder = "1kb_plus"
+max_diagnostic_fragments = 8
+max_enzyme_candidates = 10
+enzyme_catalog = "configs/enzymes/rebase_commercial.toml"

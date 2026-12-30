@@ -1,0 +1,347 @@
+# Curated Protein Fusion Linkers, Protease Sites, Epitope/Fluorescent Tags, and Codon Usage Tables.
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+schema = "nkl-linkers-tags/1.0"
+description = "In-frame fusion linkers, protease cleavage sites, purification/fluorescent tags, and codon usage weights."
+
+# ---------------------------------------------------------------------------
+# Flexible & Rigid Peptide Linkers
+# ---------------------------------------------------------------------------
+
+[linkers.GGGGS]
+id = "GGGGS"
+aliases = ["(GGGGS)1", "1xGGGGS", "G4S"]
+label = "GGGGS flexible linker"
+category = "flexible_linker"
+dna_seq = "GGTGGAGGCGGTTCT"
+protein_seq = "GGGGS"
+length_bp = 15
+recommended_position = "internal"
+requires_linker = false
+steric_notes = "Minimal 5-aa flexible Gly-Ser linker for small domains or epitope tags."
+
+[linkers.GGGGS2]
+id = "GGGGS2"
+aliases = ["(GGGGS)2", "2xGGGGS", "G4S2"]
+label = "(GGGGS)2 flexible linker"
+category = "flexible_linker"
+dna_seq = "GGTGGAGGCGGTTCAGGCGGAGGTGGCTCT"
+protein_seq = "GGGGSGGGGS"
+length_bp = 30
+recommended_position = "internal"
+requires_linker = false
+steric_notes = "10-aa flexible Gly-Ser spacer separating globular fusion partners."
+
+[linkers.GGGGS3]
+id = "GGGGS3"
+aliases = ["(GGGGS)3", "3xGGGGS", "G4S3", "GS_linker_3xGGGGS"]
+label = "(GGGGS)3 flexible linker"
+category = "flexible_linker"
+dna_seq = "GGTGGAGGCGGTTCAGGCGGAGGTGGCTCTGGCGGTGGCGGATCG"
+protein_seq = "GGGGSGGGGSGGGGS"
+length_bp = 45
+recommended_position = "internal"
+requires_linker = false
+steric_notes = "Canonical 15-aa flexible linker minimizing steric interference in fluorescent or enzyme fusions."
+
+[linkers.EAAAK2]
+id = "EAAAK2"
+aliases = ["(EAAAK)2", "2xEAAAK"]
+label = "(EAAAK)2 rigid alpha-helical linker"
+category = "rigid_linker"
+dna_seq = "GAAGCAGCAGCTAAAGAAGCAGCTGCTAAA"
+protein_seq = "EAAAKEAAAK"
+length_bp = 30
+recommended_position = "internal"
+requires_linker = false
+steric_notes = "Salt-bridged alpha-helical rigid spacer preserving physical separation between functional domains."
+
+[linkers.GSG]
+id = "GSG"
+aliases = ["GSG_linker"]
+label = "GSG short flexible linker"
+category = "flexible_linker"
+dna_seq = "GGTTCTGGT"
+protein_seq = "GSG"
+length_bp = 9
+recommended_position = "internal"
+requires_linker = false
+steric_notes = "Compact 3-aa spacer commonly placed ahead of 2A peptides or short epitope tags."
+
+# ---------------------------------------------------------------------------
+# Protease Cleavage Sites
+# ---------------------------------------------------------------------------
+
+[protease_sites.TEV]
+id = "TEV"
+aliases = ["TEV_site"]
+label = "TEV protease cleavage site"
+category = "protease_site"
+dna_seq = "GAGAACCTGTACTTCCAGGGC"
+protein_seq = "ENLYFQG"
+length_bp = 21
+recommended_position = "internal"
+requires_linker = true
+steric_notes = "Cleaves between Q and G (ENLYFQ|G), leaving an N-terminal Gly scar after tag removal."
+
+[protease_sites.HRV_3C]
+id = "HRV_3C"
+aliases = ["HRV3C", "HRV3C_site", "PreScission"]
+label = "HRV 3C / PreScission cleavage site"
+category = "protease_site"
+dna_seq = "CTGGAAGTGCTGTTCCAGGGCCCC"
+protein_seq = "LEVLFQGP"
+length_bp = 24
+recommended_position = "internal"
+requires_linker = true
+steric_notes = "Cleaves between Q and G (LEVLFQ|GP) efficiently at 4 C; leaves GP scar on downstream domain."
+
+[protease_sites.Factor_Xa]
+id = "Factor_Xa"
+aliases = ["FactorXa", "FactorXa_site"]
+label = "Factor Xa cleavage site"
+category = "protease_site"
+dna_seq = "ATCGAAGGCCGT"
+protein_seq = "IEGR"
+length_bp = 12
+recommended_position = "internal"
+requires_linker = true
+steric_notes = "Cleaves immediately C-terminal to Arg (IEGR|), enabling scarless native N-terminus release."
+
+# ---------------------------------------------------------------------------
+# Affinity & Fluorescent Fusion Tags (Stop-Free Coding Frames)
+# ---------------------------------------------------------------------------
+
+[tags.His6]
+id = "His6"
+aliases = ["6xHis", "His6_tag"]
+label = "6xHis affinity tag"
+category = "affinity_tag"
+dna_seq = "CATCACCATCACCATCAC"
+protein_seq = "HHHHHH"
+length_bp = 18
+recommended_position = "N_or_C"
+requires_linker = false
+steric_notes = "Compact IMAC Ni-NTA purification tag; add a GSG/GGGGS spacer if near an active site or membrane domain."
+
+[tags.His8]
+id = "His8"
+aliases = ["8xHis", "His8_tag"]
+label = "8xHis affinity tag"
+category = "affinity_tag"
+dna_seq = "CATCACCATCACCATCACCATCAC"
+protein_seq = "HHHHHHHH"
+length_bp = 24
+recommended_position = "N_or_C"
+requires_linker = false
+steric_notes = "Higher-stringency IMAC wash compatibility compared to His6."
+
+[tags.Strep_II]
+id = "Strep_II"
+aliases = ["Strep-II", "StrepII", "StrepTagII"]
+label = "Strep-tag II"
+category = "affinity_tag"
+dna_seq = "TGGAGCCACCCGCAGTTCGAAAAA"
+protein_seq = "WSHPQFEK"
+length_bp = 24
+recommended_position = "N_or_C"
+requires_linker = true
+steric_notes = "Binds Strep-Tactin gently for native elution with desthiobiotin/biotin; pair with GSG or GGGGS spacer."
+
+[tags.3xFLAG]
+id = "3xFLAG"
+aliases = ["3xFLAG_tag"]
+label = "3xFLAG epitope tag"
+category = "affinity_tag"
+dna_seq = "GACTACAAAGACCATGACGGTGATTATAAAGATCATGACATCGATTACAAGGATGACGATGACAAG"
+protein_seq = "DYKDHDGDYKDHDIDYKDDDDK"
+length_bp = 66
+recommended_position = "N_or_C"
+requires_linker = true
+steric_notes = "Highly acidic 22-aa high-sensitivity epitope tag; include GGGGS spacer when fusing to small proteins."
+
+[tags.HA]
+id = "HA"
+aliases = ["HA_tag"]
+label = "HA epitope tag"
+category = "affinity_tag"
+dna_seq = "TACCCATACGATGTTCCAGATTACGCT"
+protein_seq = "YPYDVPDYA"
+length_bp = 27
+recommended_position = "N_or_C"
+requires_linker = false
+steric_notes = "Influenza hemagglutinin 9-aa immunodetection/IP tag."
+
+[tags.Myc]
+id = "Myc"
+aliases = ["Myc_tag", "c-Myc"]
+label = "Myc epitope tag"
+category = "affinity_tag"
+dna_seq = "GAACAAAAACTCATCTCAGAAGAGGATCTG"
+protein_seq = "EQKLISEEDL"
+length_bp = 30
+recommended_position = "N_or_C"
+requires_linker = false
+steric_notes = "10-aa human c-Myc 9E10 epitope tag."
+
+[tags.sfGFP]
+id = "sfGFP"
+aliases = ["superfolder_GFP"]
+label = "sfGFP fluorescent tag"
+category = "fluorescent_tag"
+dna_seq = "ATGAGCAAAGGCGAAGAACTGTTTACCGGCGTTGTTCCGATTCTGGTGGAACTGGATGGCGACGTGAACGGCCACAAATTCAGCGTGCGCGGCGAAGGTGAAGGCGATGCGACCAACGGCAAACTGACCCTGAAATTCATTTGCACCACCGGCAAACTGCCGGTGCCGTGGCCGACCCTGGTGACCACCCTGACCTACGGCGTGCAGTGCTTCAGCCGCTACCCGGACCATATGAAACGCCACGACTTCTTTAAAAGCGCGATGCCGGAAGGTTATGTGCAGGAACGCACCATTAGCTTCAAAGATGACGGCACCTATAAAACCCGCGCGGAGGTGAAATTCGAAGGCGACACCCTGGTGAACCGCATTGAACTGAAAGGCATCGACTTTAAAGAAGATGGCAACATCCTGGGCCACAAACTGGAATACAACTTCAACAGCCACAACGTGTATATCACCGCGGACAAACAGAAAAACGGCATCAAAGCGAACTTCAAAATTCGTCACAATGTGGAAGATGGTAGCGTGCAGCTGGCGGATCACTATCAGCAGAACACCCCGATTGGCGATGGCCCGGTGCTGCTGCCGGATAACCACTATCTGAGCACCCAGAGCGTTCTGAGCAAAGATCCGAACGAAAAACGCGATCACATGGTTCTGCTGGAATTTGTGACCGCGGCGGGCATTACCCACGGTATGGATGAACTGTATAAA"
+protein_seq = "MSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGTYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNFNSHNVYITADKQKNGIKANFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSVLSKDPNEKRDHMVLLEFVTAAGITHGMDELYK"
+length_bp = 714
+recommended_position = "N_or_C"
+requires_linker = true
+steric_notes = "238-aa superfolder GFP (stop-free). Always separate from fusion partner with (GGGGS)3 or (GGGGS)2 linker."
+
+[tags.mCherry]
+id = "mCherry"
+aliases = ["mCherry_tag"]
+label = "mCherry fluorescent tag"
+category = "fluorescent_tag"
+dna_seq = "ATGGTGAGCAAGGGCGAAGAGGACAACATGGCGATTATTAAAGAATTCATGCGCTTCAAAGTTCACATGGAAGGCAGCGTGAACGGTCACGAGTTTGAAGTGGAAGGCGAAGGCGAAGGCCGCCCGTACGAAGGTACCCAGACCGCGAAACTGAAAGTGACCAAAGGCGGTCCGCTGCCGTTTGCGTGGGACATCCTGAGCCCGCAGTTTATGTACGGCAGCAAAGCTTATGTGAAACACCCGGCGGATATTCCGGATTACCTGAAACTGAGCTTCCCGGAAGGGTTCAAATGGGAGCGCGTGATGAATTTCGAGGACGGTGGTGTGGTGACCGTGACCCAGGACAGCAGCCTGCAGGATGGCGAATTCATCTATAAAGTGAAACTGCGCGGCACCAACTTCCCGAGCGATGGCCCGGTGATGCAGAAAAAAACCATGGGCTGGGAAGCGAGCAGCGAACGTATGTATCCGGAAGACGGCGCGCTGAAAGGCGAAATTAAACAACGTCTGAAACTGAAAGACGGCGGCCACTACGATGCGGAAGTGAAAACCACCTACAAAGCGAAAAAACCGGTGCAGCTGCCGGGTGCGTACAACGTGAACATCAAACTGGACATCACCAGCCATAACGAGGACTATACCATTGTGGAACAATATGAGCGTGCGGAGGGCCGCCACAGCACCGGCGGTATGGACGAGCTGTACAAA"
+protein_seq = "MVSKGEEDNMAIIKEFMRFKVHMEGSVNGHEFEVEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFMYGSKAYVKHPADIPDYLKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQKKTMGWEASSERMYPEDGALKGEIKQRLKLKDGGHYDAEVKTTYKAKKPVQLPGAYNVNIKLDITSHNEDYTIVEQYERAEGRHSTGGMDELYK"
+length_bp = 708
+recommended_position = "N_or_C"
+requires_linker = true
+steric_notes = "236-aa monomeric red fluorescent protein (stop-free). Pair with (GGGGS)3 flexible linker to avoid folding interference."
+
+# ---------------------------------------------------------------------------
+# Relative Synonymous Codon Adaptiveness Weights (w = freq / max_freq_for_AA)
+# ---------------------------------------------------------------------------
+
+[codon_usage.ecoli]
+# Escherichia coli K-12 relative synonymous codon adaptiveness (0.0..1.0)
+TTT = 0.58
+TTC = 1.00
+TTA = 0.25
+TTG = 0.25
+CTT = 0.21
+CTC = 0.20
+CTA = 0.07
+CTG = 1.00
+ATT = 0.90
+ATC = 1.00
+ATA = 0.14
+ATG = 1.00
+GTT = 0.51
+GTC = 0.41
+GTA = 0.28
+GTG = 1.00
+TCT = 0.57
+TCC = 0.55
+TCA = 0.41
+TCG = 0.57
+AGT = 0.54
+AGC = 1.00
+CCT = 0.30
+CCC = 0.24
+CCA = 0.37
+CCG = 1.00
+ACT = 0.38
+ACC = 1.00
+ACA = 0.30
+ACG = 0.61
+GCT = 0.45
+GCC = 0.78
+GCA = 0.61
+GCG = 1.00
+TAT = 0.80
+TAC = 1.00
+TAA = 1.00
+TAG = 0.12
+TGA = 0.45
+CAT = 0.78
+CAC = 1.00
+CAA = 0.52
+CAG = 1.00
+AAT = 0.81
+AAC = 1.00
+AAA = 1.00
+AAG = 0.31
+GAT = 1.00
+GAC = 0.60
+GAA = 1.00
+GAG = 0.45
+TGT = 0.81
+TGC = 1.00
+TGG = 1.00
+CGT = 1.00
+CGC = 0.95
+CGA = 0.16
+CGG = 0.24
+AGA = 0.09
+AGG = 0.06
+GGT = 0.89
+GGC = 1.00
+GGA = 0.27
+GGG = 0.38
+
+[codon_usage.standard]
+# Balanced universal/eukaryotic relative synonymous codon weights (0.0..1.0)
+TTT = 0.85
+TTC = 1.00
+TTA = 0.18
+TTG = 0.32
+CTT = 0.32
+CTC = 0.48
+CTA = 0.18
+CTG = 1.00
+ATT = 0.76
+ATC = 1.00
+ATA = 0.35
+ATG = 1.00
+GTT = 0.40
+GTC = 0.52
+GTA = 0.25
+GTG = 1.00
+TCT = 0.78
+TCC = 0.90
+TCA = 0.60
+TCG = 0.24
+AGT = 0.62
+AGC = 1.00
+CCT = 0.88
+CCC = 1.00
+CCA = 0.85
+CCG = 0.35
+ACT = 0.68
+ACC = 1.00
+ACA = 0.76
+ACG = 0.32
+GCT = 0.70
+GCC = 1.00
+GCA = 0.58
+GCG = 0.28
+TAT = 0.78
+TAC = 1.00
+TAA = 0.70
+TAG = 0.55
+TGA = 1.00
+CAT = 0.72
+CAC = 1.00
+CAA = 0.36
+CAG = 1.00
+AAT = 0.88
+AAC = 1.00
+AAA = 0.76
+AAG = 1.00
+GAT = 0.86
+GAC = 1.00
+GAA = 0.74
+GAG = 1.00
+TGT = 0.82
+TGC = 1.00
+TGG = 1.00
+CGT = 0.42
+CGC = 0.90
+CGA = 0.52
+CGG = 1.00
+AGA = 0.95
+AGG = 0.92
+GGT = 0.48
+GGC = 1.00
+GGA = 0.72
+GGG = 0.70

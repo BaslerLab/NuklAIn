@@ -1,0 +1,164 @@
+# Wizard manifest for NuklAIn Colony PCR & Diagnostic Digest Wizard
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+wizard_id = "colony_pcr_diagnostic_digest"
+title = "Colony PCR & Diagnostic Digest Wizard"
+category = "verification"
+summary = "Design vector-insert junction colony PCR primers (predicting exact clone band vs NO_AMPLICON on empty vector) and score commercial restriction enzymes/pairs for agarose gel discrimination across Correct Clone, Empty Vector, and Inverted Insert."
+version = "0.1.0"
+icon = "flask"
+driver = "builtin"
+handler = "colony_pcr_diagnostic_digest"
+tags = ["colony_pcr", "diagnostic_digest", "screening", "gel", "verification"]
+
+[[steps]]
+id = "construct"
+title = "Select Cloned Construct & Insert"
+description = "Specify the cloned plasmid, insert feature label or coordinates, and optional empty vector."
+field_ids = ["construct", "insert_label", "insert_start", "insert_end", "empty_vector"]
+
+[[steps]]
+id = "options"
+title = "Screening Options"
+description = "Optionally constrain candidate commercial restriction enzymes or target colony PCR amplicon size."
+field_ids = ["candidate_enzymes", "target_amplicon_bp"]
+
+[[fields]]
+id = "construct"
+label = "Cloned Plasmid Construct"
+type = "construct"
+required = true
+step_id = "construct"
+
+[[fields]]
+id = "insert_label"
+label = "Insert Feature ID / Label"
+type = "text"
+required = false
+default = ""
+step_id = "construct"
+
+[[fields]]
+id = "insert_start"
+label = "Insert Start Coordinate (0-based; optional)"
+type = "integer"
+required = false
+default = 0
+min = 0
+step_id = "construct"
+
+[[fields]]
+id = "insert_end"
+label = "Insert End Coordinate (0-based; optional)"
+type = "integer"
+required = false
+default = 0
+min = 0
+step_id = "construct"
+
+[[fields]]
+id = "empty_vector"
+label = "Empty Vector Control (optional)"
+type = "construct"
+required = false
+step_id = "construct"
+
+[[fields]]
+id = "candidate_enzymes"
+label = "Candidate Restriction Enzymes (optional comma list)"
+type = "text"
+required = false
+default = ""
+step_id = "options"
+
+[[fields]]
+id = "target_amplicon_bp"
+label = "Target Colony PCR Band Size (bp)"
+type = "integer"
+required = false
+default = 550
+min = 120
+max = 3000
+step_id = "options"
+
+[[outputs]]
+id = "colony_pcr_primers"
+title = "Junction Colony PCR Primer Pair"
+kind = "table"
+
+[[outputs]]
+id = "diagnostic_digests"
+title = "Ranked Diagnostic Restriction Digests"
+kind = "table"
+
+[[outputs]]
+id = "diagnostic_gel"
+title = "Synthetic Screening Gel (PCR + Digest)"
+kind = "gel"
+
+[settings_schema.polymerase]
+type = "string"
+options = ["Taq", "Q5", "Phusion", "Platinum_II"]
+
+[settings_schema.target_tm]
+type = "number"
+min = 45.0
+max = 72.0
+unit = "C"
+
+[settings_schema.min_primer_len]
+type = "integer"
+min = 12
+max = 40
+
+[settings_schema.max_primer_len]
+type = "integer"
+min = 15
+max = 50
+
+[settings_schema.max_hairpin_tm]
+type = "number"
+min = 20.0
+max = 80.0
+unit = "C"
+
+[settings_schema.min_dimer_dg]
+type = "number"
+min = -25.0
+max = 0.0
+unit = "kcal/mol"
+
+[settings_schema.vector_anchor_max_bp]
+type = "integer"
+min = 100
+max = 1500
+unit = "bp"
+
+[settings_schema.insert_anchor_max_bp]
+type = "integer"
+min = 80
+max = 1500
+unit = "bp"
+
+[settings_schema.gel_percent]
+type = "number"
+min = 0.5
+max = 3.5
+unit = "%"
+
+[settings_schema.ladder]
+type = "string"
+options = ["1kb_plus", "1kb", "100bp"]
+
+[settings_schema.max_diagnostic_fragments]
+type = "integer"
+min = 2
+max = 20
+
+[settings_schema.max_enzyme_candidates]
+type = "integer"
+min = 1
+max = 50
+
+[settings_schema.enzyme_catalog]
+type = "string"

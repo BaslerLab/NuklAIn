@@ -1,0 +1,15 @@
+# Default settings for NuklAIn wizard 'soe_pcr'
+# Developed with Google Antigravity by Marek Basler — Biozentrum, University of Basel (https://www.biozentrum.unibas.ch/basler)
+
+polymerase = "Q5"
+target_tm = 60.0
+target_overlap_tm = 60.0
+min_overlap_bp = 18
+max_overlap_bp = 36
+max_hairpin_tm = 47.0
+min_dimer_dg = -6.0
+check_frame = true
+dmso_pct = 0.0
+cycles = 30
+gel_percent = 1.2
+ladder = "1kb_plus"
